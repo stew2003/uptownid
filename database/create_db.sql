@@ -1,0 +1,65 @@
+
+
+CREATE TABLE Colors (
+	cid INT UNSIGNED NOT NULL AUTO_INCREMENT,
+	strictName VARCHAR(255) NOT NULL,
+	friendlyName VARCHAR(255) NOT NULL,
+	iconPath VARCHAR(255),
+	PRIMARY KEY(cid)
+);
+
+CREATE TABLE Materials (
+	mid INT UNSIGNED NOT NULL AUTO_INCREMENT,
+	strictName VARCHAR(255) NOT NULL,
+	friendlyName VARCHAR(255) NOT NULL,
+	iconPath VARCHAR(255),
+	PRIMARY KEY(mid)
+);
+
+CREATE TABLE Shoes (
+	sid INT UNSIGNED NOT NULL AUTO_INCREMENT,
+	strictName VARCHAR(255) NOT NULL,
+	friendlyName VARCHAR(255) NOT NULL,
+	svgPath VARCHAR(255),
+	PRIMARY KEY(sid)
+);
+
+CREATE TABLE Parts (
+	shoeId INT UNSIGNED NOT NULL,
+	partId INT UNSIGNED NOT NULL,
+	strictName VARCHAR(255) NOT NULL,
+	friendlyName VARCHAR(255) NOT NULL,
+	defaultColor INT UNSIGNED NOT NULL,
+	defaultMaterial INT UNSIGNED NOT NULL,
+	defaultX VARCHAR(16),
+	defaultY VARCHAR(16),
+	defaultWidth VARCHAR(16),
+  UNIQUE KEY shoePartKey(shoeId, partId),
+	FOREIGN KEY (shoeId) REFERENCES Shoes(sid),
+	FOREIGN KEY (defaultColor) REFERENCES Colors(cid),
+	FOREIGN KEY (defaultMaterial) REFERENCES Materials(mid)
+);
+
+CREATE TABLE PartMeta (
+	metaId INT UNSIGNED NOT NULL AUTO_INCREMENT,
+	shoeId INT UNSIGNED NOT NULL,
+	partId INT UNSIGNED NOT NULL,
+	colorId INT UNSIGNED NOT NULL,
+	materialId INT UNSIGNED NOT NULL,
+	imgX VARCHAR(16) NOT NULL,
+	imgY VARCHAR(16) NOT NULL,
+	imgWidth VARCHAR(16) NOT NULL,
+	price VARCHAR(16) NOT NULL,
+	imgPath VARCHAR(255),
+	PRIMARY KEY(metaId),
+	FOREIGN KEY (shoeId, partId) REFERENCES Parts(shoeId, partId),
+	FOREIGN KEY (colorId) REFERENCES Colors(cid),
+	FOREIGN KEY (materialId) REFERENCES Materials(mid)
+);
+
+CREATE TABLE Admins (
+	uid INT UNSIGNED NOT NULL AUTO_INCREMENT,
+	name VARCHAR(255) NOT NULL,
+	email VARCHAR(255) NOT NULL,
+	PRIMARY KEY(uid)
+);
