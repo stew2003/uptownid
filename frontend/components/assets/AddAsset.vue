@@ -1,0 +1,108 @@
+<template>
+  <v-card>
+    <v-card-title class="grey lighten-2">
+      <div>Add {{ title }}</div>
+    </v-card-title>
+    <v-form ref="addForm" lazy-validation>
+      <v-card-text>
+        <v-text-field
+          v-model="friendlyName"
+          prepend-icon="mdi-eyedropper-variant"
+          :rules="nameRules"
+          :label="`${title} Name`"
+        ></v-text-field>
+        <v-file-input
+          v-model="file"
+          :rules="fileRules"
+          :accept="mimeType"
+          label="Choose File"
+        ></v-file-input>
+      </v-card-text>
+      <v-card-actions>
+        <v-avatar size="36" class="ml-2">
+          <v-img :src="filePreview" alt="preview"></v-img>
+        </v-avatar>
+        <v-spacer></v-spacer>
+        <v-btn class="success" @click="submitNew">New {{ title }}</v-btn>
+      </v-card-actions>
+    </v-form>
+  </v-card>
+</template>
+
+<script>
+export default {
+  name: 'AddAsset',
+  props: {
+    type: {
+      required: true,
+      validator(val) {
+        return ['material', 'color', 'shoe'].includes(val)
+      }
+    }
+  },
+  data() {
+    return {
+      friendlyName: '',
+      file: null,
+      filePreview: '',
+      nameRules: [(v) => !!v || `${this.title} name is required`],
+      fileRules: [
+        (v) => !!v || 'File is required',
+        (v) =>
+          (v !== null && v.type === this.mimeType) ||
+          'File must have proper extension'
+      ]
+    }
+  },
+  computed: {
+    title() {
+      return this.type.charAt(0).toUpperCase() + this.type.slice(1)
+    },
+    mimeType() {
+      return this.type === 'shoe' ? 'image/svg+xml' : 'image/png'
+    }
+  },
+  watch: {
+    file(fileInfo) {
+      if (fileInfo) {
+        const reader = new FileReader()
+        reader.readAsDataURL(this.file)
+        reader.onload = () => {
+          this.filePreview = reader.result
+        }
+        reader.onerror = () => {
+          this.filePreview = require('~/assets/error.jpg')
+        }
+      } else {
+        this.filePreview = ''
+      }
+    }
+  },
+  methods: {
+    async submitNew() {
+      if (this.$refs.addForm.validate()) {
+        try {
+          await this.$store.dispatch(`${this.type}s/add_${this.type}`, {
+            strictName: this.friendlyName
+              .toLowerCase()
+              .split(' ')
+              .join('_'),
+            friendlyName: this.friendlyName,
+            file: this.file
+          })
+          this.$emit('addAsset')
+          this.$refs.addForm.reset()
+          this.file = null
+        } catch (err) {
+          this.$nuxt.error({
+            message: err.response.data.message,
+            statusCode: err.response.status
+          })
+        }
+      }
+    }
+  }
+}
+</script>
+
+<style></style>

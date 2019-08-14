@@ -30,7 +30,7 @@ export default {
   /*
    ** Plugins to load before mounting the App
    */
-  plugins: [],
+  plugins: [{ src: '@/plugins/vue-draggable-resizable.js' }],
   /*
    ** Nuxt.js dev-modules
    */
@@ -51,10 +51,7 @@ export default {
    ** Axios module configuration
    ** See https://axios.nuxtjs.org/options
    */
-  axios: {
-    baseURL: 'http://api:8080/api/v1',
-    browserBaseURL: 'http://localhost:8080/api/v1'
-  },
+  axios: {},
 
   /*
    ** Auth module configuration
@@ -66,7 +63,7 @@ export default {
       }
     },
     redirect: {
-      home: '/verify'
+      home: '/admin'
     }
   },
   /*

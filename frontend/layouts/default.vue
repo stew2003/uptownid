@@ -1,6 +1,6 @@
 <template>
   <v-app dark>
-    <v-navigation-drawer v-model="drawer" fixed app>
+    <v-navigation-drawer v-model="drawer" fixed disable-resize-watcher app>
       <v-list>
         <v-list-item to="/" nuxt>
           <v-list-item-action>
