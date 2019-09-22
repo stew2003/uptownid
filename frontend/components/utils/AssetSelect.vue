@@ -3,31 +3,30 @@
     v-model="id"
     :rules="rules"
     :items="assets"
-    item-text="friendlyName"
     :item-value="selectValue"
     :label="`${title} Name`"
+    :disabled="disabled"
     dense
     solo
     @input="change"
   >
-    <template slot="selection" slot-scope="data">
-      <v-col cols="1">
-        <v-avatar size="25">
-          <v-img :src="path(data.item)"></v-img>
-        </v-avatar>
-      </v-col>
-      <v-spacer></v-spacer>
-      <v-col cols="10">
-        {{ data.item.friendlyName }}
-      </v-col>
-    </template>
-    <template slot="item" slot-scope="data">
-      <v-list-item-avatar size="25">
-        <v-img :src="path(data.item)"></v-img>
+    <template v-slot:selection="{ item }">
+      <v-list-item-avatar :size="size" :tile="tile">
+        <ServerImage :contain="contain" :src="item[imageKey]" />
       </v-list-item-avatar>
       <v-list-item-content justify-center>
-        <v-list-item-title class="subheading">
-          {{ data.item.friendlyName }}
+        <v-list-item-title v-if="hasName" class="subheading">
+          {{ item.friendlyName }}
+        </v-list-item-title>
+      </v-list-item-content>
+    </template>
+    <template v-slot:item="{ item }">
+      <v-list-item-avatar :size="size" :tile="tile">
+        <ServerImage :contain="contain" :src="item[imageKey]" />
+      </v-list-item-avatar>
+      <v-list-item-content justify-center>
+        <v-list-item-title v-if="hasName" class="subheading">
+          {{ item.friendlyName }}
         </v-list-item-title>
       </v-list-item-content>
     </template>
@@ -35,13 +34,18 @@
 </template>
 
 <script>
+import ServerImage from '@/components/utils/ServerImage.vue'
+
 export default {
   name: 'AssetSelect',
+  components: {
+    ServerImage
+  },
   props: {
     type: {
       required: true,
       validator(val) {
-        return ['material', 'color', 'shoe'].includes(val)
+        return ['material', 'color', 'shoe', 'partMeta'].includes(val)
       }
     },
     value: {
@@ -51,32 +55,74 @@ export default {
     rules: {
       type: Array,
       default: null
+    },
+    disabled: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
-    return {
-      id: this.value
+    const data = {}
+    switch (this.type) {
+      case 'color':
+        data.selectValue = 'cid'
+        data.imageKey = 'iconPath'
+        data.title = 'Color'
+        data.hasName = true
+        data.contain = false
+        data.tile = false
+        data.size = '25px'
+        break
+      case 'material':
+        data.selectValue = 'mid'
+        data.imageKey = 'iconPath'
+        data.title = 'Material'
+        data.hasName = true
+        data.contain = false
+        data.tile = false
+        data.size = '25px'
+        break
+      case 'shoe':
+        data.selectValue = 'sid'
+        data.imageKey = 'svgPath'
+        data.title = 'Shoe'
+        data.hasName = true
+        data.contain = true
+        data.tile = true
+        data.size = '72px'
+        break
+      case 'partMeta':
+        data.selectValue = 'pmid'
+        data.imageKey = 'imgPath'
+        data.title = 'Meta'
+        data.hasName = false
+        data.contain = true
+        data.tile = false
+        data.size = '36px'
+        break
     }
+    data.id = this.value
+    return data
   },
   computed: {
     assets() {
-      console.log(this.$store.state[`${this.type}s`].all)
-      return this.$store.state[`${this.type}s`].all
-    },
-    title() {
-      return this.type.charAt(0).toUpperCase() + this.type.slice(1)
-    },
-    selectValue() {
-      return `${this.type.charAt(0)}id`
+      switch (this.type) {
+        case 'color':
+          return this.$store.state.colors.all
+        case 'material':
+          return this.$store.state.materials.all
+        case 'shoe':
+          return this.$store.state.shoes.all
+        case 'partMeta':
+          return this.$store.state.partMeta.all
+        default:
+          return []
+      }
     }
   },
   methods: {
     change() {
       this.$emit('input', this.id)
-    },
-    path(asset) {
-      const path = this.type === 'shoe' ? asset.svgPath : asset.iconPath
-      return `http://localhost:8080/${path.replace('/app/', '')}`
     }
   }
 }

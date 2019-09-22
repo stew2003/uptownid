@@ -18,12 +18,6 @@
 
 <script>
 export default {
-  middleware: ['verify', 'auth'],
-  methods: {
-    async test() {
-      const colors = await this.$nuxt.$axios.$get('/get/colors')
-      console.log(colors)
-    }
-  }
+  middleware: ['verify', 'auth']
 }
 </script>

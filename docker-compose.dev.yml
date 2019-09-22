@@ -57,9 +57,8 @@ services:
       NUXT_HOST: 0.0.0.0
       NODE_ENV: development
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
-      API_HOST: api
-      API_PORT: ${API_PORT}
-      API_PREFIX: ${API_PREFIX}
+      API_URL: ${API_URL}
+      API_URL_BROWSER: ${API_URL_BROWSER}
     expose:
       - 3000
     ports:

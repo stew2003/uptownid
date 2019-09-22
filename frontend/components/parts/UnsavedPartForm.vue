@@ -30,14 +30,14 @@
                 <v-row>
                   <v-col cols="12" lg="6">
                     <AssetSelect
-                      v-model="defaultColor"
+                      v-model="defaultPartMeta.cid"
                       type="color"
                       :rules="selectRules"
                     />
                   </v-col>
                   <v-col cols="12" lg="6">
                     <AssetSelect
-                      v-model="defaultMaterial"
+                      v-model="defaultPartMeta.mid"
                       type="material"
                       :rules="selectRules"
                     />
@@ -46,7 +46,7 @@
                 <v-row>
                   <v-col cols="12">
                     <v-text-field
-                      v-model="defaultPrice"
+                      v-model="defaultPartMeta.price"
                       prepend-icon="mdi-currency-usd"
                       label="Baseline Price"
                       :rules="priceRules"
@@ -57,7 +57,7 @@
                 <v-row>
                   <v-col cols="12">
                     <v-file-input
-                      v-model="defaultImg"
+                      v-model="defaultPartMeta.image"
                       :rules="imgRules"
                       accept="image/png"
                       label="Choose Part Image"
@@ -68,16 +68,20 @@
                   <div
                     style="height:auto; width:600px; position:relative; display:flex;"
                   >
-                    <v-img
-                      width="100%"
-                      :src="path(this.$store.state.shoes.curShoe.svgPath)"
-                    ></v-img>
+                    <SvgImage
+                      :id="part.htmlId"
+                      :src="this.$store.state.shoes.curShoe.svgPath"
+                    />
                     <vue-draggable-resizable
-                      v-if="defaultImgPreview"
+                      v-if="imgPreview"
+                      :x="defaultPartMeta.imgX"
+                      :y="defaultPartMeta.imgY"
+                      :w="defaultPartMeta.imgWidth"
+                      :h="defaultPartMeta.imgWidth"
                       @dragging="onDrag"
                       @resizing="onResize"
                     >
-                      <v-img :src="defaultImgPreview"></v-img>
+                      <v-img :src="imgPreview"></v-img>
                     </vue-draggable-resizable>
                   </div>
                 </v-row>
@@ -96,11 +100,13 @@
 
 <script>
 import AssetSelect from '@/components/utils/AssetSelect.vue'
+import SvgImage from '@/components/utils/SvgImage.vue'
 
 export default {
   name: 'UnsavedPartsForm',
   components: {
-    AssetSelect
+    AssetSelect,
+    SvgImage
   },
   props: {
     part: {
@@ -111,17 +117,17 @@ export default {
   data() {
     return {
       dialog: false,
-      shoeId: this.$store.state.shoes.curShoe.sid,
-      partId: this.part.partId,
       friendlyName: this.part.friendlyName,
-      defaultColor: 0,
-      defaultMaterial: 0,
-      defaultImg: null,
-      defaultImgPreview: '',
-      defaultX: 0,
-      defaultY: 0,
-      defaultWidth: 0,
-      defaultPrice: 0,
+      defaultPartMeta: {
+        cid: 0,
+        mid: 0,
+        imgX: 0,
+        imgY: 0,
+        imgWidth: 50,
+        price: 0,
+        image: null
+      },
+      imgPreview: '',
       nameRules: [(v) => !!v || `Part name is required`],
       imgRules: [
         (v) => !!v || 'File is required',
@@ -135,43 +141,33 @@ export default {
     }
   },
   watch: {
-    defaultImg(fileInfo) {
+    'defaultPartMeta.image'(fileInfo) {
       if (fileInfo) {
         const reader = new FileReader()
-        reader.readAsDataURL(this.defaultImg)
+        reader.readAsDataURL(this.defaultPartMeta.image)
         reader.onload = () => {
-          this.defaultImgPreview = reader.result
+          this.imgPreview = reader.result
         }
         reader.onerror = () => {
-          this.defaultImgPreview = require('~/assets/error.jpg')
+          this.imgPreview = require('~/assets/error.jpg')
         }
       } else {
-        this.defaultImgPreview = ''
+        this.imgPreview = ''
       }
     }
   },
   methods: {
-    path(path) {
-      return `http://localhost:8080/${path.replace('/app/', '')}`
-    },
     async submitNewPart() {
       if (this.$refs.newPart.validate()) {
         try {
-          await this.$store.dispatch('shoes/add_part', {
-            shoeId: this.shoeId,
-            partId: this.partId,
+          await this.$store.dispatch('parts/add_part', {
+            pid: this.part.pid,
             strictName: this.friendlyName
               .toLowerCase()
               .split(' ')
               .join('_'),
             friendlyName: this.friendlyName,
-            defaultColor: this.defaultColor,
-            defaultMaterial: this.defaultMaterial,
-            defaultX: this.defaultX,
-            defaultY: this.defaultY,
-            defaultWidth: this.defaultWidth,
-            defaultPrice: this.defaultPrice,
-            defaultImg: this.defaultImg
+            ...this.defaultPartMeta
           })
         } catch (err) {
           this.$nuxt.error({
@@ -182,14 +178,23 @@ export default {
       }
     },
     onResize(x, y, width) {
-      this.defaultX = x
-      this.defaultY = y
-      this.defaultWidth = width
+      this.defaultPartMeta.imgX = x
+      this.defaultPartMeta.imgY = y
+      this.defaultPartMeta.imgWidth = width
     },
     onDrag(x, y) {
-      this.defaultX = x
-      this.defaultY = y
+      this.defaultPartMeta.imgX = x
+      this.defaultPartMeta.imgY = y
     }
+    // svgClick(event) {
+    //   console.log('Yooo')
+    //   const allPath = document.getElementsByTagName('path')
+    //   for (let i = 0; i < allPath.length; i++) {
+    //     allPath[i].style['stroke-width'] = '1px'
+    //   }
+    //   const path = document.getElementById(event.target.id)
+    //   path.style['stroke-width'] = '10px'
+    // }
   }
 }
 </script>

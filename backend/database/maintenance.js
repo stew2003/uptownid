@@ -2,346 +2,285 @@ const pool = require('./database')
 const Errors = require('../utils/errors')
 
 module.exports = {
+  // set an admin token by uid
+  setAdminToken: async (uid, token) => {
+    try {
+      await pool.query('UPDATE Admins SET token = ? WHERE uid = ?;', [
+        token,
+        uid
+      ])
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
   // add a new color to the database
-  newColor: async (strictName, friendlyName, iconPath) => {
-    if (strictName && friendlyName) {
-      try {
-        const newColor = await pool.query(
-          'INSERT INTO Colors (strictName, friendlyName, iconPath) VALUES (?,?,?); SELECT * FROM Colors WHERE cid = LAST_INSERT_ID();',
-          [strictName, friendlyName, iconPath]
-        )
-        // if the new_color isn't null
-        if (!newColor[1][0]) {
-          throw new Errors.InternalServerError(
-            'The color was not added correctly.'
-          )
-        }
-
-        return newColor[1][0]
-      } catch (err) {
-        throw new Errors.InternalServerError(err.message)
-      }
-    } else {
-      throw new Errors.InternalServerError(
-        'Please fill out all required fields.'
+  newColor: async ({ strictName, friendlyName }) => {
+    try {
+      const newColor = await pool.query(
+        'INSERT INTO Colors (strictName, friendlyName) VALUES (?,?); SELECT * FROM Colors WHERE cid = LAST_INSERT_ID();',
+        [strictName, friendlyName]
       )
+      // if the new_color isn't null
+      if (!newColor[1][0]) {
+        throw new Errors.InternalServerError(
+          'The color was not added correctly.'
+        )
+      }
+
+      return newColor[1][0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
     }
   },
 
   // remove an existing color by UID
   removeColor: async (cid) => {
-    // ensure color UID given
-    if (cid) {
+    try {
       // apply deletion to colors table
       const queryRes = await pool.query(
         'SELECT iconPath FROM Colors WHERE cid = ?; DELETE FROM Colors WHERE cid = ?;',
         [cid, cid]
       )
 
-      // return status based on OkPacket
-      if (!queryRes[1] || !queryRes[0][0].iconPath) {
-        throw new Errors.InternalServerError(
-          'Color was not deleted succesfully.'
-        )
+      // if the iconPath is not defined
+      if (!queryRes[0][0].iconPath) {
+        throw new Error('Color was not deleted succesfully.')
       }
 
       return queryRes[0][0].iconPath
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
     }
-    throw new Errors.InternalServerError(
-      'Please indicate a UID for the color to remove.'
-    )
   },
 
   // edit an existing color's path by cid
   editColorPath: async (cid, iconPath) => {
-    // emsure cid and icon_path given
-    if (cid && iconPath) {
+    try {
       // apply edit to colors table
-      const queryRes = await pool.query(
-        'UPDATE Colors SET iconPath = ? WHERE cid = ?;',
-        [iconPath, cid]
-      )
-
-      // return status based on OkPacket
-      if (!queryRes) {
-        throw new Errors.InternalServerError(
-          'Color icon path not updated correctly.'
-        )
-      }
-    } else {
-      throw new Errors.InternalServerError(
-        'Please indicate a UID for the color and icon path for the icon'
-      )
+      await pool.query('UPDATE Colors SET iconPath = ? WHERE cid = ?;', [
+        iconPath,
+        cid
+      ])
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
     }
   },
 
   // add a new material to the database
-  newMaterial: async (strictName, friendlyName, iconPath) => {
-    if (strictName && friendlyName) {
-      try {
-        const newMaterial = await pool.query(
-          'INSERT INTO Materials (strictName, friendlyName, iconPath) VALUES (?,?,?); SELECT * FROM Materials WHERE mid = LAST_INSERT_ID();',
-          [strictName, friendlyName, iconPath]
-        )
-        // if the new_color isn't null
-        if (!newMaterial[1][0]) {
-          throw new Errors.InternalServerError(
-            'The material was not added correctly.'
-          )
-        }
-
-        return newMaterial[1][0]
-      } catch (err) {
-        throw new Errors.InternalServerError(err.message)
-      }
-    } else {
-      throw new Errors.InternalServerError(
-        'Please fill out all required fields.'
+  newMaterial: async ({ strictName, friendlyName }) => {
+    try {
+      const newMaterial = await pool.query(
+        'INSERT INTO Materials (strictName, friendlyName) VALUES (?,?); SELECT * FROM Materials WHERE mid = LAST_INSERT_ID();',
+        [strictName, friendlyName]
       )
+      // if the new_color isn't null
+      if (!newMaterial[1][0]) {
+        throw new Error('The material was not added correctly.')
+      }
+
+      return newMaterial[1][0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
     }
   },
 
   // remove an existing material by UID
   removeMaterial: async (mid) => {
-    // ensure color UID given
-    if (mid) {
+    try {
       // apply deletion to colors table
       const queryRes = await pool.query(
         'SELECT iconPath FROM Materials WHERE mid = ?; DELETE FROM Materials WHERE mid = ?;',
         [mid, mid]
       )
 
-      // return status based on OkPacket
-      if (!queryRes[1] || !queryRes[0][0].iconPath) {
-        throw new Errors.InternalServerError(
-          'Material was not deleted succesfully.'
-        )
+      // if the icon path is not defined
+      if (!queryRes[0][0].iconPath) {
+        throw new Error('Material was not deleted succesfully.')
       }
 
       return queryRes[0][0].iconPath
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
     }
-    throw new Errors.InternalServerError(
-      'Please indicate a UID for the material to remove.'
-    )
   },
 
   // edit an existing material's path by mid
   editMaterialPath: async (mid, iconPath) => {
-    // emsure cid and icon_path given
-    if (mid && iconPath) {
+    try {
       // apply edit to colors table
-      const queryRes = await pool.query(
-        'UPDATE Materials SET iconPath = ? WHERE mid = ?;',
-        [iconPath, mid]
-      )
-
-      // return status based on OkPacket
-      if (!queryRes) {
-        throw new Errors.InternalServerError(
-          'Material icon path not updated correctly.'
-        )
-      }
-
-      return
+      await pool.query('UPDATE Materials SET iconPath = ? WHERE mid = ?;', [
+        iconPath,
+        mid
+      ])
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
     }
-    throw new Errors.InternalServerError(
-      'Please indicate a UID for the material and icon path for the icon'
-    )
   },
 
   // add a new shoe to the database
-  newShoe: async (strictName, friendlyName, svgPath) => {
-    if (strictName && friendlyName) {
-      try {
-        const newShoe = await pool.query(
-          'INSERT INTO Shoes (strictName, friendlyName, svgPath) VALUES (?,?,?); SELECT * FROM Shoes WHERE sid = LAST_INSERT_ID();',
-          [strictName, friendlyName, svgPath]
-        )
-        // if the new_color isn't null
-        if (!newShoe[1][0]) {
-          throw new Errors.InternalServerError(
-            'The shoe was not added correctly.'
-          )
-        }
-
-        return newShoe[1][0]
-      } catch (err) {
-        throw new Errors.InternalServerError(err.message)
-      }
-    } else {
-      throw new Errors.InternalServerError(
-        'Please fill out all required fields.'
+  newShoe: async ({ strictName, friendlyName }) => {
+    try {
+      const newShoe = await pool.query(
+        'INSERT INTO Shoes (strictName, friendlyName) VALUES (?,?); SELECT * FROM Shoes WHERE sid = LAST_INSERT_ID();',
+        [strictName, friendlyName]
       )
+      // if the the new shoe isn't null
+      if (!newShoe[1][0]) {
+        throw new Error('The shoe was not added correctly.')
+      }
+
+      return newShoe[1][0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  editShoe: async ({ sid, strictName, friendlyName, isReady }) => {
+    try {
+      const editedShoe = await pool.query(
+        'UPDATE Shoes SET strictName = ?, friendlyName = ?, isReady = ? WHERE sid = ?; SELECT * FROM Shoes WHERE sid = ?;',
+        [strictName, friendlyName, isReady, sid, sid]
+      )
+
+      if (!editedShoe[1][0]) {
+        throw new Error('The shoe was not edited correctly.')
+      }
+
+      return editedShoe[1][0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
     }
   },
 
   // remove an existing shoe by UID
   removeShoe: async (sid) => {
-    // ensure shoe UID given
-    if (sid) {
+    try {
       // apply deletion to colors table
       const queryRes = await pool.query(
         'SELECT svgPath FROM Shoes WHERE sid = ?; DELETE FROM Shoes WHERE sid = ?;',
         [sid, sid]
       )
 
-      // return status based on OkPacket
-      if (!queryRes[1] || !queryRes[0][0].svgPath) {
-        throw new Errors.InternalServerError(
-          'Shoe was not deleted succesfully.'
-        )
+      // if the svg path is not defined
+      if (!queryRes[0][0].svgPath) {
+        throw new Error('Shoe was not deleted succesfully.')
       }
 
       return queryRes[0][0].svgPath
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
     }
-    throw new Errors.InternalServerError(
-      'Please indicate a UID for the shoe to remove.'
-    )
   },
 
   // edit an existing shoe's path by sid
   editShoePath: async (sid, svgPath) => {
-    // emsure sid and svg_path given
-    if (sid && svgPath) {
+    try {
       // apply edit to  shoes table
-      const queryRes = await pool.query(
-        'UPDATE Shoes SET svgPath = ? WHERE sid = ?;',
-        [svgPath, sid]
-      )
-
-      // return status based on OkPacket
-      if (!queryRes) {
-        throw new Errors.InternalServerError(
-          'Shoe svg path not updated correctly.'
-        )
-      }
+      await pool.query('UPDATE Shoes SET svgPath = ? WHERE sid = ?;', [
+        svgPath,
+        sid
+      ])
 
       return
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
     }
-    throw new Errors.InternalServerError(
-      'Please indicate a UID for the shoe and svg path for the svg'
-    )
   },
 
   // add a new part
-  newPart: async (
-    shoeId,
-    partId,
-    strictName,
-    friendlyName,
-    defaultColor,
-    defaultMaterial,
-    defaultX,
-    defaultY,
-    defaultWidth
-  ) => {
-    if (
-      shoeId &&
-      partId &&
-      strictName &&
-      friendlyName &&
-      defaultColor &&
-      defaultMaterial &&
-      defaultX &&
-      defaultY &&
-      defaultWidth
-    ) {
+  newPart: async ({ sid, htmlId, strictName, friendlyName }) => {
+    try {
       const newPart = await pool.query(
-        'INSERT INTO Parts (shoeId, partId, strictName, friendlyName, defaultColor, defaultMaterial, defaultX, defaultY, defaultWidth) VALUES (?,?,?,?,?,?,?,?,?); SELECT * FROM Parts WHERE shoeId=? AND partId=?;',
-        [
-          shoeId,
-          partId,
-          strictName,
-          friendlyName,
-          defaultColor,
-          defaultMaterial,
-          defaultX,
-          defaultY,
-          defaultWidth,
-          shoeId,
-          partId
-        ]
+        'INSERT INTO Parts (sid, htmlId, strictName, friendlyName) VALUES (?, ?, ?,?); SELECT * FROM Parts WHERE pid = LAST_INSERT_ID()',
+        [sid, htmlId, strictName, friendlyName]
       )
-      // if the new part does indeed exist
+      // if the new part does not exist
       if (!newPart[1][0]) {
-        throw new Errors.InternalServerError(
-          'The part was not added correctly.'
-        )
+        throw new Error('The part was not added correctly.')
       }
 
       return newPart[1][0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
     }
-    throw new Errors.InternalServerError('Please fill out all required fields.')
+  },
+
+  editPart: async ({ pid, strictName, friendlyName, defaultPmid }) => {
+    try {
+      const editedPart = await pool.query(
+        'UPDATE Parts SET strictName = ?, friendlyName = ?, defaultPmid = ?, isFinished = 1 WHERE pid = ?; SELECT * FROM Parts WHERE pid = ?;',
+        [strictName, friendlyName, defaultPmid, pid, pid]
+      )
+      // if the new part does not exist
+      if (!editedPart[1][0]) {
+        throw new Error('The part was not edited correctly.')
+      }
+
+      return editedPart[1][0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
   },
 
   // add a new part meta
-  newPartMeta: async (
-    shoeId,
-    partId,
-    colorId,
-    materialId,
-    imgX,
-    imgY,
-    imgWidth,
-    price,
-    imgPath
-  ) => {
-    if (
-      shoeId &&
-      partId &&
-      colorId &&
-      materialId &&
-      imgX &&
-      imgY &&
-      imgWidth &&
-      price
-    ) {
+  newPartMeta: async ({ pid, cid, mid, imgX, imgY, imgWidth, price }) => {
+    try {
       const newPartMeta = await pool.query(
-        'INSERT INTO PartMeta (shoeId, partId, colorId, materialId, imgX, imgY, imgWidth, price, imgPath) VALUES (?,?,?,?,?,?,?,?,?); SELECT * FROM PartMeta WHERE metaId = LAST_INSERT_ID();',
-        [
-          shoeId,
-          partId,
-          colorId,
-          materialId,
-          imgX,
-          imgY,
-          imgWidth,
-          price,
-          imgPath
-        ]
+        'INSERT INTO PartMeta (pid, cid, mid, imgX, imgY, imgWidth, price) VALUES (?,?,?,?,?,?,?); SELECT pm.*, p.sid AS sid FROM PartMeta pm JOIN Parts p ON pm.pid = p.pid WHERE pmid = LAST_INSERT_ID();',
+        [pid, cid, mid, imgX, imgY, imgWidth, price]
       )
 
       if (!newPartMeta[1][0]) {
-        throw new Errors.InternalServerError(
-          'The part meta was not added correctly.'
-        )
+        throw new Error('The part meta was not added correctly.')
       }
 
       return newPartMeta[1][0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
     }
-    throw new Errors.InternalServerError('Please fill out all required fields')
   },
-
-  // edit the img_path attribute of a part_meta
-  editPartMetaPath: async (metaId, imgPath) => {
-    // ensure that meta_id and img_path are given
-    if (metaId && imgPath) {
-      // apply edit within the part_meta table
-      const queryRes = await pool.query(
-        'UPDATE PartMeta SET imgPath = ? WHERE metaId = ?;',
-        [imgPath, metaId]
+  // edit part meta
+  editPartMeta: async ({ pmid, imgX, imgY, imgWidth, price }) => {
+    try {
+      const editedPartMeta = await pool.query(
+        'UPDATE PartMeta SET imgX = ?, imgY = ?, imgWidth = ?, price = ? WHERE pmid = ?; SELECT pm.*, p.sid AS sid FROM PartMeta pm JOIN Parts p ON pm.pid = p.pid WHERE pmid = ?;',
+        [imgX, imgY, imgWidth, price, pmid, pmid]
       )
 
-      // return status baes on OkPackets
-      if (!queryRes) {
-        throw new Errors.InternalServerError(
-          'Part meta image path not update correctly.'
-        )
+      if (!editedPartMeta[1][0]) {
+        throw new Error('The part meta was not edited correctly.')
       }
-    } else {
-      throw new Errors.InternalServerError(
-        'Please fill out all required fields'
+
+      return editedPartMeta[1][0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+  // edit the img_path attribute of a part_meta
+  editPartMetaPath: async (pmid, imgPath) => {
+    try {
+      // apply edit within the part_meta table
+      await pool.query('UPDATE PartMeta SET imgPath = ? WHERE pmid = ?;', [
+        imgPath,
+        pmid
+      ])
+
+      return
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+  // delete a part meta by its primary keys
+  removePartMeta: async (pmid) => {
+    try {
+      // apply deletion
+      const deletedPath = await pool.query(
+        'SELECT imgPath FROM PartMeta WHERE pmid = ?; DELETE FROM PartMeta WHERE pmid = ?;',
+        [pmid, pmid]
       )
+      return deletedPath[0][0].imgPath
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
     }
   }
 }

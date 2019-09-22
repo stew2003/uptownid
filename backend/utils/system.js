@@ -8,8 +8,5 @@ module.exports = {
   materialIconPath: path.join(__dirname, '..', 'static/material_icons'),
 
   // the base path for shoes
-  shoePath: path.join(__dirname, '..', 'static/shoes'),
-
-  // the base path for the parts
-  partPath: path.join(__dirname, '..', 'static/parts')
+  shoePath: path.join(__dirname, '..', 'static/shoes')
 }

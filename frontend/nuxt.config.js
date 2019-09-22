@@ -30,7 +30,10 @@ export default {
   /*
    ** Plugins to load before mounting the App
    */
-  plugins: [{ src: '@/plugins/vue-draggable-resizable.js' }],
+  plugins: [
+    { src: '@/plugins/vue-draggable-resizable.js' },
+    { src: '@/plugins/hashids.js' }
+  ],
   /*
    ** Nuxt.js dev-modules
    */

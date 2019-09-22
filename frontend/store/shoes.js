@@ -1,13 +1,10 @@
-const globalStates = {
-  ADD_SHOE: 'addShoe',
-  ADD_PART: 'addPart'
-}
+import formData from '@/plugins/FormData'
 
 export const state = () => ({
   all: [],
-  states: globalStates,
-  curState: globalStates.ADD_SHOE,
-  curShoe: null
+  curShoe: null,
+  addStep: 0,
+  editStep: 0
 })
 
 export const mutations = {
@@ -15,37 +12,60 @@ export const mutations = {
     state.all = shoes
   },
 
-  SET_CUR_SHOE(state, shoe) {
-    state.curShoe = shoe
-  },
-
   REMOVE_SHOE(state, deletedSid) {
     state.all = state.all.filter((shoe) => shoe.sid !== deletedSid)
   },
 
-  SAVE_PART(state, savedPart) {
-    state.curShoe.unsavedParts = state.curShoe.unsavedParts.filter(
-      (part) => part.partId !== savedPart.partId
-    )
-    state.cur_shoe.saved_parts.push(savedPart)
+  SET_CUR_SHOE(state, shoe) {
+    state.curShoe = shoe
   },
 
-  SET_STATE(state, newState) {
-    state.curState = newState
+  EDIT_SHOE(state, shoe) {
+    if (shoe.sid === state.curShoe.sid) {
+      state.curShoe = shoe
+    }
+
+    for (let i = 0; i < state.all.length; i++) {
+      if (state.all[i].sid === shoe.sid) {
+        state.all[i] = shoe
+      }
+    }
+  },
+
+  INCREMENT_ADD_STEP(state) {
+    state.addStep = state.addStep + 1
+  },
+
+  RESET_ADD_STEP(state) {
+    state.addStep = 0
+  },
+
+  INCREMENT_EDIT_STEP(state) {
+    state.editStep = state.editStep + 1
+  },
+
+  SET_EDIT_STEP(state, val) {
+    state.editStep = val
+  },
+
+  RESET_EDIT_STEP(state) {
+    state.editStep = 0
   }
 }
 
 export const actions = {
   async add_shoe({ commit }, shoe) {
     try {
-      const formData = new FormData()
-      formData.append('strictName', shoe.strictName)
-      formData.append('friendlyName', shoe.friendlyName)
-      formData.append('shoeSvg', shoe.file)
-      const newShoe = await this.$axios.$post('/upload/shoe', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      })
+      const { newShoe, unsavedParts } = await this.$axios.$post(
+        '/upload/shoe',
+        formData(shoe),
+        {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        }
+      )
       commit('SET_CUR_SHOE', newShoe)
+      commit('parts/SET_UNSAVED_PARTS', unsavedParts, { root: true })
+      return
     } catch (err) {
       throw err
     }
@@ -55,6 +75,17 @@ export const actions = {
     try {
       await this.$axios.$post('/delete/shoe', shoe)
       commit('REMOVE_SHOE', shoe.sid)
+      return
+    } catch (err) {
+      throw err
+    }
+  },
+
+  async edit_shoe({ commit }, shoe) {
+    try {
+      const editedShoe = await this.$axios.$post('/edit/shoe', shoe)
+      commit('EDIT_SHOE', editedShoe)
+      return
     } catch (err) {
       throw err
     }
@@ -64,29 +95,7 @@ export const actions = {
     try {
       const shoes = await this.$axios.$get('/get/shoes')
       commit('SET_SHOES', shoes)
-    } catch (err) {
-      throw err
-    }
-  },
-
-  async add_part({ commit }, part) {
-    try {
-      const formData = new FormData()
-      formData.append('shoeId', part.shoeId)
-      formData.append('partId', part.partId)
-      formData.append('strictName', part.strictName)
-      formData.append('friendlyName', part.friendlyName)
-      formData.append('defaultColor', part.defaultColor)
-      formData.append('defaultMaterial', part.defaultMaterial)
-      formData.append('defaultX', part.defaultX)
-      formData.append('defaultY', part.defaultY)
-      formData.append('defaultWidth', part.defaultWidth)
-      formData.append('defaultPrice', part.defaultPrice)
-      formData.append('defaultImg', part.defaultImg)
-      const newPart = await this.$axios.$post('upload/part', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      })
-      commit('SAVE_PART', newPart)
+      return
     } catch (err) {
       throw err
     }

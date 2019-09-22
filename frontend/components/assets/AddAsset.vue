@@ -7,7 +7,7 @@
       <v-card-text>
         <v-text-field
           v-model="friendlyName"
-          prepend-icon="mdi-eyedropper-variant"
+          :prepend-icon="icon"
           :rules="nameRules"
           :label="`${title} Name`"
         ></v-text-field>
@@ -19,8 +19,8 @@
         ></v-file-input>
       </v-card-text>
       <v-card-actions>
-        <v-avatar size="36" class="ml-2">
-          <v-img :src="filePreview" alt="preview"></v-img>
+        <v-avatar :size="size" class="ml-2" :tile="tile">
+          <v-img :src="filePreview" alt="preview" contain></v-img>
         </v-avatar>
         <v-spacer></v-spacer>
         <v-btn class="success" @click="submitNew">New {{ title }}</v-btn>
@@ -60,6 +60,31 @@ export default {
     },
     mimeType() {
       return this.type === 'shoe' ? 'image/svg+xml' : 'image/png'
+    },
+    // eslint-disable-next-line vue/return-in-computed-property
+    icon() {
+      switch (this.type) {
+        case 'color':
+          return 'mdi-eyedropper-variant'
+        case 'material':
+          return 'mdi-spray'
+        case 'shoe':
+          return 'mdi-shoe-formal'
+      }
+    },
+    tile() {
+      if (this.type === 'shoe') {
+        return true
+      } else {
+        return false
+      }
+    },
+    size() {
+      if (this.type === 'shoe') {
+        return 72
+      } else {
+        return 36
+      }
     }
   },
   watch: {
@@ -90,7 +115,7 @@ export default {
             friendlyName: this.friendlyName,
             file: this.file
           })
-          this.$emit('addAsset')
+          this.$emit('add-asset')
           this.$refs.addForm.reset()
           this.file = null
         } catch (err) {

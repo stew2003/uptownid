@@ -1,3 +1,5 @@
+import formData from '@/plugins/FormData'
+
 export const state = () => ({
   all: []
 })
@@ -24,13 +26,13 @@ export const mutations = {
 export const actions = {
   async add_color({ commit }, color) {
     try {
-      const formData = new FormData()
-      formData.append('strictName', color.strictName)
-      formData.append('friendlyName', color.friendlyName)
-      formData.append('icon', color.file)
-      const newColor = await this.$axios.$post('/upload/color', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      })
+      const newColor = await this.$axios.$post(
+        '/upload/color',
+        formData(color),
+        {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        }
+      )
       commit('ADD_COLOR', newColor)
       return
     } catch (err) {

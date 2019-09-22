@@ -34,7 +34,6 @@ export default {
       await store.dispatch('colors/get_colors')
       await store.dispatch('materials/get_materials')
     } catch (err) {
-      console.error(err.response.data)
       error({
         message: err.response.data.message,
         statusCode: err.response.status

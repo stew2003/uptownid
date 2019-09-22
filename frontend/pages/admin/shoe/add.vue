@@ -1,26 +1,58 @@
 <template>
-  <v-container fluid grid-list-xl>
+  <v-container fluid>
     <v-row>
-      <v-col v-if="curState === states.ADD_SHOE" cols="12">
-        <AddAsset type="shoe" @addAsset="setState(states.ADD_PART)" />
-      </v-col>
-      <v-col v-else-if="curState === states.ADD_PART" cols="12">
-        <v-card>
+      <v-col cols="12">
+        <AddAsset
+          v-if="step === 0"
+          type="shoe"
+          @add-asset="$store.commit('shoes/INCREMENT_ADD_STEP')"
+        />
+        <v-card v-if="step >= 1">
           <v-card-title class="grey lighten-2">
-            <div>{{ curShoe.friendlyName }}</div>
+            <div>
+              {{ shoeName }}
+            </div>
           </v-card-title>
-          <v-card-text>
-            <v-container grid-list-xs>
-              <v-row>
-                <v-col cols="12" lg="6">
-                  <Parts type="unsaved" />
-                </v-col>
-              </v-row>
-            </v-container>
-          </v-card-text>
+          <template v-if="step === 1">
+            <v-card-text>
+              <v-container grid-list-xs>
+                <v-row>
+                  <v-col cols="12" lg="6">
+                    <Parts type="unsaved" />
+                  </v-col>
+                  <v-col cols="12" lg="6">
+                    <Parts type="saved" />
+                  </v-col>
+                </v-row>
+              </v-container>
+            </v-card-text>
+            <v-card-actions class="grey lighten-2">
+              <v-spacer></v-spacer>
+              <v-btn class="success" @click="next">Next</v-btn>
+            </v-card-actions>
+          </template>
+          <template v-if="step == 2">
+            <v-card-text>
+              <v-switch
+                v-model="isReady"
+                label="Is this shoe ready to sell?"
+              ></v-switch>
+            </v-card-text>
+            <v-card-actions class="grey lighten-2">
+              <v-spacer></v-spacer>
+              <v-btn class="success" @click="finish">Done</v-btn>
+            </v-card-actions>
+          </template>
         </v-card>
       </v-col>
     </v-row>
+
+    <v-snackbar v-model="snackbar" color="error" :top="true">
+      {{ snackbarText }}
+      <v-btn dark text @click="snackbar = false">
+        Close
+      </v-btn>
+    </v-snackbar>
   </v-container>
 </template>
 
@@ -34,15 +66,21 @@ export default {
     AddAsset,
     Parts
   },
+  data() {
+    return {
+      snackbar: false,
+      snackbarText: '',
+      isReady: false
+    }
+  },
   computed: {
-    states() {
-      return this.$store.state.shoes.states
-    },
-    curState() {
-      return this.$store.state.shoes.curState
-    },
-    curShoe() {
+    shoeName() {
       return this.$store.state.shoes.curShoe
+        ? this.$store.state.shoes.curShoe.friendlyName
+        : 'Shoe'
+    },
+    step() {
+      return this.$store.state.shoes.addStep
     }
   },
   async fetch({ store, error }) {
@@ -50,7 +88,6 @@ export default {
       await store.dispatch('colors/get_colors')
       await store.dispatch('materials/get_materials')
     } catch (err) {
-      console.error(err.response.data)
       error({
         message: err.response.data.message,
         statusCode: err.response.status
@@ -58,8 +95,31 @@ export default {
     }
   },
   methods: {
-    setState(state) {
-      this.$store.commit('shoes/SET_STATE', state)
+    next() {
+      if (
+        this.$store.state.parts.unsaved.length === 0 &&
+        this.$store.state.parts.saved.length > 0
+      ) {
+        this.$store.commit('shoes/INCREMENT_ADD_STEP')
+      } else {
+        this.snackbarText =
+          'You need to finish configuring this shoe before you can finish'
+        this.snackbar = true
+      }
+    },
+    async finish() {
+      try {
+        await this.$store.dispatch('shoes/edit_shoe', {
+          ...this.$store.state.shoes.curShoe,
+          isReady: +this.isReady // convert to 0/1
+        })
+        this.$store.commit('shoes/RESET_ADD_STEP')
+      } catch (err) {
+        this.$nuxt.error({
+          message: err.response.data.message,
+          statusCode: err.response.status
+        })
+      }
     }
   }
 }

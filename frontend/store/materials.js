@@ -1,3 +1,5 @@
+import formData from '@/plugins/FormData'
+
 export const state = () => ({
   all: []
 })
@@ -24,13 +26,9 @@ export const mutations = {
 export const actions = {
   async add_material({ commit }, material) {
     try {
-      const formData = new FormData()
-      formData.append('strictName', material.strictName)
-      formData.append('friendlyName', material.friendlyName)
-      formData.append('icon', material.file)
       const newMaterial = await this.$axios.$post(
         '/upload/material',
-        formData,
+        formData(material),
         {
           headers: { 'Content-Type': 'multipart/form-data' }
         }
