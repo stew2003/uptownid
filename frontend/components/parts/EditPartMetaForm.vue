@@ -19,18 +19,10 @@
             <v-container>
               <v-form ref="editMeta" lazy-validation>
                 <v-row>
-                  <v-col cols="12" lg="6">
+                  <v-col cols="12">
                     <AssetSelect
-                      v-model="cid"
-                      type="color"
-                      :rules="selectRules"
-                      :disabled="true"
-                    />
-                  </v-col>
-                  <v-col cols="12" lg="6">
-                    <AssetSelect
-                      v-model="mid"
-                      type="material"
+                      v-model="oid"
+                      type="option"
                       :rules="selectRules"
                       :disabled="true"
                     />
@@ -118,9 +110,8 @@ export default {
     return {
       dialog: false,
       pmid: this.meta.pmid,
-      pid: this.meta.cid,
-      cid: this.meta.cid,
-      mid: this.meta.mid,
+      pid: this.meta.pid,
+      oid: this.meta.oid,
       imgX: this.meta.imgX,
       imgY: this.meta.imgY,
       imgWidth: this.meta.imgWidth,
@@ -188,9 +179,7 @@ export default {
     },
     async deletePartMeta() {
       try {
-        await this.$store.dispatch('partMeta/delete_part_meta', {
-          pmid: this.pmid
-        })
+        await this.$store.dispatch('partMeta/delete_part_meta', this.pmid)
         this.dialog = false
       } catch (err) {
         this.$nuxt.error({

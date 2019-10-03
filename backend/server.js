@@ -2,10 +2,10 @@ const express = require('express')
 const bodyParser = require('body-parser')
 const cookieParser = require('cookie-parser')
 const cors = require('cors')
-const uploadRoutes = require('./routes/uploads')
-const editRoutes = require('./routes/edits')
-const deleteRoutes = require('./routes/deletions')
-const getRoutes = require('./routes/gets')
+const optionRoutes = require('./routes/options')
+const shoeRoutes = require('./routes/shoes')
+const partRoutes = require('./routes/parts')
+const partMetaRoutes = require('./routes/partMeta')
 const authRoutes = require('./routes/auths')
 
 const app = express()
@@ -24,11 +24,11 @@ app.use(bodyParser.json())
 app.use(cookieParser())
 
 // configure the router
-app.use('/api/v1/upload', uploadRoutes)
-app.use('/api/v1/edit', editRoutes)
-app.use('/api/v1/delete', deleteRoutes)
-app.use('/api/v1/get', getRoutes)
-app.use('/api/v1/auth', authRoutes)
+app.use('/api/v1', optionRoutes)
+app.use('/api/v1', shoeRoutes)
+app.use('/api/v1', partRoutes)
+app.use('/api/v1', partMetaRoutes)
+app.use('/api/v1', authRoutes)
 
 // create an error middleware!
 // eslint-disable-next-line no-unused-vars

@@ -28,17 +28,10 @@
                   </v-col>
                 </v-row>
                 <v-row>
-                  <v-col cols="12" lg="6">
+                  <v-col cols="12">
                     <AssetSelect
-                      v-model="defaultPartMeta.cid"
-                      type="color"
-                      :rules="selectRules"
-                    />
-                  </v-col>
-                  <v-col cols="12" lg="6">
-                    <AssetSelect
-                      v-model="defaultPartMeta.mid"
-                      type="material"
+                      v-model="defaultPartMeta.oid"
+                      type="option"
                       :rules="selectRules"
                     />
                   </v-col>
@@ -119,8 +112,7 @@ export default {
       dialog: false,
       friendlyName: this.part.friendlyName,
       defaultPartMeta: {
-        cid: 0,
-        mid: 0,
+        oid: 0,
         imgX: 0,
         imgY: 0,
         imgWidth: 50,
@@ -186,15 +178,6 @@ export default {
       this.defaultPartMeta.imgX = x
       this.defaultPartMeta.imgY = y
     }
-    // svgClick(event) {
-    //   console.log('Yooo')
-    //   const allPath = document.getElementsByTagName('path')
-    //   for (let i = 0; i < allPath.length; i++) {
-    //     allPath[i].style['stroke-width'] = '1px'
-    //   }
-    //   const path = document.getElementById(event.target.id)
-    //   path.style['stroke-width'] = '10px'
-    // }
   }
 }
 </script>

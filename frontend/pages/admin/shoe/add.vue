@@ -33,10 +33,13 @@
           </template>
           <template v-if="step == 2">
             <v-card-text>
-              <v-switch
-                v-model="isReady"
-                label="Is this shoe ready to sell?"
-              ></v-switch>
+              <v-form ref="isReady" lazy-validation>
+                <v-switch
+                  v-model="isReady"
+                  label="Is this shoe ready to sell?"
+                  :rules="switchRules"
+                ></v-switch>
+              </v-form>
             </v-card-text>
             <v-card-actions class="grey lighten-2">
               <v-spacer></v-spacer>
@@ -70,7 +73,12 @@ export default {
     return {
       snackbar: false,
       snackbarText: '',
-      isReady: false
+      isReady: false,
+      switchRules: [
+        (v) =>
+          !(v && this.$store.state.parts.unsaved.length > 0) ||
+          'The shoe needs to be fully configured before you can sell it'
+      ]
     }
   },
   computed: {
@@ -85,8 +93,7 @@ export default {
   },
   async fetch({ store, error }) {
     try {
-      await store.dispatch('colors/get_colors')
-      await store.dispatch('materials/get_materials')
+      await store.dispatch('options/get_options')
     } catch (err) {
       error({
         message: err.response.data.message,
@@ -108,17 +115,19 @@ export default {
       }
     },
     async finish() {
-      try {
-        await this.$store.dispatch('shoes/edit_shoe', {
-          ...this.$store.state.shoes.curShoe,
-          isReady: +this.isReady // convert to 0/1
-        })
-        this.$store.commit('shoes/RESET_ADD_STEP')
-      } catch (err) {
-        this.$nuxt.error({
-          message: err.response.data.message,
-          statusCode: err.response.status
-        })
+      if (this.$refs.isReady.validate()) {
+        try {
+          await this.$store.dispatch('shoes/edit_shoe', {
+            ...this.$store.state.shoes.curShoe,
+            isReady: +this.isReady // convert to 0/1
+          })
+          this.$store.commit('shoes/RESET_ADD_STEP')
+        } catch (err) {
+          this.$nuxt.error({
+            message: err.response.data.message,
+            statusCode: err.response.status
+          })
+        }
       }
     }
   }

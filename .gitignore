@@ -1,8 +1,7 @@
 # Created by .ignore support plugin (hsz.mobi)
 
 # Backend user uploaded files
-backend/static/color_icons
-backend/static/material_icons
+backend/static/option_icons
 backend/static/shoes
 
 ### Node template

@@ -36,7 +36,7 @@ export default {
     type: {
       required: true,
       validator(val) {
-        return ['material', 'color', 'shoe'].includes(val)
+        return ['option', 'shoe'].includes(val)
       }
     }
   },
@@ -64,10 +64,8 @@ export default {
     // eslint-disable-next-line vue/return-in-computed-property
     icon() {
       switch (this.type) {
-        case 'color':
+        case 'option':
           return 'mdi-eyedropper-variant'
-        case 'material':
-          return 'mdi-spray'
         case 'shoe':
           return 'mdi-shoe-formal'
       }

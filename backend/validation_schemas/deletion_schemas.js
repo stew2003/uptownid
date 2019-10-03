@@ -1,15 +1,9 @@
 const Joi = require('@hapi/joi')
 const global = require('./global_schemas')
 
-const color = Joi.object()
+const option = Joi.object()
   .keys({
-    cid: global.idSchema
-  })
-  .required()
-
-const material = Joi.object()
-  .keys({
-    mid: global.idSchema
+    oid: global.idSchema
   })
   .required()
 
@@ -26,8 +20,7 @@ const partMeta = Joi.object()
   .required()
 
 module.exports = {
-  color,
-  material,
+  option,
   shoe,
   partMeta
 }

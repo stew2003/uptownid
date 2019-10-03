@@ -1,6 +1,6 @@
 export default async function({ app, error }) {
   try {
-    await app.$axios.$get('/auth/verify')
+    await app.$axios.$get('/verify')
     return
   } catch (err) {
     await app.$auth.logout()

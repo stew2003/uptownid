@@ -27,7 +27,7 @@ export default {
     type: {
       required: true,
       validator(val) {
-        return ['material', 'color', 'shoe'].includes(val)
+        return ['option', 'shoe'].includes(val)
       }
     }
   },
@@ -39,10 +39,13 @@ export default {
   },
   computed: {
     assets() {
-      if (this.type === 'color') {
-        return this.$store.state.colors.all
-      } else {
-        return this.$store.state.materials.all
+      switch (this.type) {
+        case 'option':
+          return this.$store.state.options.all
+        case 'shoe':
+          return this.$store.state.shoes.all
+        default:
+          return []
       }
     },
     title() {
@@ -53,14 +56,15 @@ export default {
     async submitRemove() {
       if (this.$refs.removeForm.validate()) {
         try {
-          if (this.type === 'color') {
-            await this.$store.dispatch('colors/remove_color', {
-              cid: this.removeId
-            })
-          } else if (this.type === 'material') {
-            await this.$store.dispatch('materials/remove_material', {
-              mid: this.removeId
-            })
+          switch (this.type) {
+            case 'option':
+              await this.$store.dispatch('options/remove_option', this.removeId)
+              break
+            case 'shoe':
+              await this.$store.dispatch('shoes/remove_shoe', this.removeId)
+              break
+            default:
+              break
           }
           this.$refs.removeForm.reset()
           this.removeId = null

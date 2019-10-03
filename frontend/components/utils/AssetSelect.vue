@@ -45,7 +45,7 @@ export default {
     type: {
       required: true,
       validator(val) {
-        return ['material', 'color', 'shoe', 'partMeta'].includes(val)
+        return ['option', 'shoe', 'partMeta'].includes(val)
       }
     },
     value: {
@@ -64,19 +64,10 @@ export default {
   data() {
     const data = {}
     switch (this.type) {
-      case 'color':
-        data.selectValue = 'cid'
+      case 'option':
+        data.selectValue = 'oid'
         data.imageKey = 'iconPath'
-        data.title = 'Color'
-        data.hasName = true
-        data.contain = false
-        data.tile = false
-        data.size = '25px'
-        break
-      case 'material':
-        data.selectValue = 'mid'
-        data.imageKey = 'iconPath'
-        data.title = 'Material'
+        data.title = 'Option'
         data.hasName = true
         data.contain = false
         data.tile = false
@@ -107,10 +98,8 @@ export default {
   computed: {
     assets() {
       switch (this.type) {
-        case 'color':
-          return this.$store.state.colors.all
-        case 'material':
-          return this.$store.state.materials.all
+        case 'option':
+          return this.$store.state.options.all
         case 'shoe':
           return this.$store.state.shoes.all
         case 'partMeta':

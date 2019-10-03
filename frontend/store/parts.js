@@ -37,7 +37,7 @@ export const mutations = {
 export const actions = {
   async add_part({ commit }, part) {
     try {
-      const newPart = await this.$axios.$post('/upload/part', formData(part))
+      const newPart = await this.$axios.$post('/part', formData(part))
       commit('SAVE_PART', newPart)
       return
     } catch (err) {
@@ -48,7 +48,7 @@ export const actions = {
   async edit_part({ commit, state, rootState }, part) {
     try {
       // edit part
-      const editedPart = await this.$axios.$post('/edit/part', part)
+      const editedPart = await this.$axios.$put('/part', part)
       commit('EDIT_PART', editedPart)
 
       // if we are editing the current part
@@ -73,7 +73,7 @@ export const actions = {
   async get_parts({ commit }, sid) {
     try {
       // get the parts
-      const { unsaved, saved } = await this.$axios.$get(`/get/parts?sid=${sid}`)
+      const { unsaved, saved } = await this.$axios.$get(`/parts?sid=${sid}`)
       commit('SET_UNSAVED_PARTS', unsaved)
       commit('SET_SAVED_PARTS', saved)
       return

@@ -54,10 +54,25 @@ export const mutations = {
 }
 
 export const actions = {
+  async set_shoe({ dispatch, commit, state }, sid) {
+    try {
+      await dispatch('parts/get_parts', sid, { root: true })
+      await dispatch('partMeta/get_default_meta', sid, { root: true })
+      commit(
+        'SET_CUR_SHOE',
+        state.all.find((shoe) => {
+          return shoe.sid === sid
+        })
+      )
+    } catch (err) {
+      throw err
+    }
+  },
+
   async add_shoe({ commit }, shoe) {
     try {
       const { newShoe, unsavedParts } = await this.$axios.$post(
-        '/upload/shoe',
+        '/shoe',
         formData(shoe),
         {
           headers: { 'Content-Type': 'multipart/form-data' }
@@ -71,10 +86,10 @@ export const actions = {
     }
   },
 
-  async remove_shoe({ commit }, shoe) {
+  async remove_shoe({ commit }, sid) {
     try {
-      await this.$axios.$post('/delete/shoe', shoe)
-      commit('REMOVE_SHOE', shoe.sid)
+      await this.$axios.$delete(`/shoe?sid=${sid}`)
+      commit('REMOVE_SHOE', sid)
       return
     } catch (err) {
       throw err
@@ -83,7 +98,7 @@ export const actions = {
 
   async edit_shoe({ commit }, shoe) {
     try {
-      const editedShoe = await this.$axios.$post('/edit/shoe', shoe)
+      const editedShoe = await this.$axios.$put('/shoe', shoe)
       commit('EDIT_SHOE', editedShoe)
       return
     } catch (err) {
@@ -93,7 +108,17 @@ export const actions = {
 
   async get_shoes({ commit }) {
     try {
-      const shoes = await this.$axios.$get('/get/shoes')
+      const shoes = await this.$axios.$get('/shoes')
+      commit('SET_SHOES', shoes)
+      return
+    } catch (err) {
+      throw err
+    }
+  },
+
+  async get_available_shoes({ commit }) {
+    try {
+      const shoes = await this.$axios.$get('/shoes/available')
       commit('SET_SHOES', shoes)
       return
     } catch (err) {

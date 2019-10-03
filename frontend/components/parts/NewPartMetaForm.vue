@@ -10,15 +10,8 @@
         <v-container>
           <v-form ref="newMeta" lazy-validation>
             <v-row>
-              <v-col cols="12" lg="6">
-                <AssetSelect v-model="cid" type="color" :rules="selectRules" />
-              </v-col>
-              <v-col cols="12" lg="6">
-                <AssetSelect
-                  v-model="mid"
-                  type="material"
-                  :rules="selectRules"
-                />
+              <v-col cols="12">
+                <AssetSelect v-model="oid" type="option" :rules="selectRules" />
               </v-col>
             </v-row>
             <v-row>
@@ -88,8 +81,7 @@ export default {
     return {
       dialog: false,
       pid: this.$store.state.parts.curPart.pid,
-      cid: 0,
-      mid: 0,
+      oid: 0,
       imgX: this.$store.state.partMeta.defaultPartMeta.imgX,
       imgY: this.$store.state.partMeta.defaultPartMeta.imgY,
       imgWidth: this.$store.state.partMeta.defaultPartMeta.imgWidth,
@@ -134,8 +126,7 @@ export default {
         try {
           await this.$store.dispatch('partMeta/add_part_meta', {
             pid: this.pid,
-            cid: this.cid,
-            mid: this.mid,
+            oid: this.oid,
             imgX: this.imgX,
             imgY: this.imgY,
             imgWidth: this.imgWidth,

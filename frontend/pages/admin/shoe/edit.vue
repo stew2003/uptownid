@@ -1,82 +1,63 @@
 <template>
-  <v-stepper v-model="editStep">
-    <v-stepper-header>
-      <v-stepper-step :complete="editStep > 0" step="0"
-        >Select Shoe
-      </v-stepper-step>
-      <v-divider></v-divider>
-      <v-stepper-step complete editable step="1">Edit Shoe</v-stepper-step>
-      <v-divider></v-divider>
-      <v-stepper-step complete editable step="2">Edit Parts</v-stepper-step>
-    </v-stepper-header>
-    <v-stepper-items>
-      <v-stepper-content step="0">
-        <v-card>
-          <v-card-text>
-            <v-container>
-              <v-row>
-                <v-col cols="12">
-                  <AssetSelect v-model="sid" type="shoe" :rules="selectRules" />
-                </v-col>
-              </v-row>
-              <v-row>
-                <v-spacer></v-spacer>
-                <v-btn class="success" @click="selectShoe">Edit Shoe</v-btn>
-              </v-row>
-            </v-container>
-          </v-card-text>
-        </v-card>
-      </v-stepper-content>
-      <v-stepper-content step="1">
-        <v-card>
-          <v-card-text>
-            <v-container>
-              <v-row>
-                <v-col cols="12">
-                  <v-text-field
-                    v-model="friendlyName"
-                    prepend-icon="mdi-shoe-formal"
-                    :rules="nameRules"
-                    label="Shoe Name"
-                  ></v-text-field>
-                </v-col>
-                <v-col cols="12">
-                  <v-switch
-                    v-model="isReady"
-                    label="Is this shoe ready to sell?"
-                  ></v-switch>
-                </v-col>
-              </v-row>
-            </v-container>
-          </v-card-text>
-          <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn class="success" @click="edit">Edit</v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-stepper-content>
-      <v-stepper-content step="2">
-        <v-card>
-          <v-card-text>
-            <v-container grid-list-xs>
-              <v-row>
-                <v-col cols="12" lg="6">
-                  <Parts type="unsaved" />
-                </v-col>
-                <v-col cols="12" lg="6">
-                  <Parts type="saved" />
-                </v-col>
-              </v-row>
-            </v-container>
-          </v-card-text>
-          <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn class="success" @click="done">Done</v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-stepper-content>
-    </v-stepper-items>
-  </v-stepper>
+  <v-card>
+    <v-card-title class="grey lighten-2">
+      <div>{{ heading }}</div>
+      <v-spacer></v-spacer>
+      <v-btn v-if="step === 1" class="success" @click="edit">Edit</v-btn>
+    </v-card-title>
+    <v-card-text>
+      <v-container v-if="step === 0">
+        <v-form ref="selectShoe" lazy-validation>
+          <v-row>
+            <v-col cols="12">
+              <AssetSelect v-model="sid" type="shoe" :rules="selectRules" />
+            </v-col>
+          </v-row>
+        </v-form>
+      </v-container>
+
+      <v-container v-if="step === 1">
+        <v-form ref="editShoe" lazy-validation>
+          <v-row>
+            <v-col cols="12">
+              <v-text-field
+                v-model="friendlyName"
+                prepend-icon="mdi-shoe-formal"
+                :rules="nameRules"
+                label="Shoe Name"
+              ></v-text-field>
+            </v-col>
+            <v-col cols="12">
+              <v-switch
+                v-model="isReady"
+                :rules="switchRules"
+                label="Is this shoe ready to sell?"
+              ></v-switch>
+            </v-col>
+          </v-row>
+        </v-form>
+      </v-container>
+
+      <v-container v-if="step === 2" grid-list-xs>
+        <v-row>
+          <v-col cols="12" lg="6">
+            <Parts type="unsaved" />
+          </v-col>
+          <v-col cols="12" lg="6">
+            <Parts type="saved" />
+          </v-col>
+        </v-row>
+      </v-container>
+    </v-card-text>
+    <v-card-actions class="grey lighten-2">
+      <v-btn v-if="step > 0" class="error" @click="step -= 1">Back</v-btn>
+      <v-spacer></v-spacer>
+      <!-- eslint-disable-next-line prettier/prettier -->
+      <v-btn v-if="step === 0" class="success" @click="selectShoe">Select Shoe</v-btn>
+      <v-btn v-if="step === 1" class="success" @click="step++">Next</v-btn>
+      <v-btn v-if="step === 2" class="success" @click="step = 0">Done</v-btn>
+    </v-card-actions>
+  </v-card>
 </template>
 
 <script>
@@ -84,30 +65,41 @@ import AssetSelect from '@/components/utils/AssetSelect.vue'
 import Parts from '@/components/parts/Parts.vue'
 
 export default {
+  middleware: ['verify', 'auth'],
   components: {
     AssetSelect,
     Parts
   },
   data() {
     return {
+      step: 0,
       sid: 0,
       isReady: 0,
       friendlyName: '',
       selectRules: [(v) => !!v || 'Selection is required'],
-      nameRules: [(v) => !!v || `Shoe name is required`]
+      nameRules: [(v) => !!v || `Shoe name is required`],
+      switchRules: [
+        (v) =>
+          !(v && this.$store.state.parts.unsaved.length > 0) ||
+          'The shoe needs to be fully configured before you can sell it'
+      ]
     }
   },
   computed: {
-    editStep: {
-      get() {
-        return this.$store.state.shoes.editStep
-      },
-      set(val) {
-        this.$store.commit('shoes/SET_EDIT_STEP', val)
-      }
-    },
     curShoe() {
       return this.$store.state.shoes.curShoe
+    },
+    heading() {
+      switch (this.step) {
+        case 0:
+          return 'Select Shoe'
+        case 1:
+          return 'Edit Shoe'
+        case 2:
+          return 'Edit Parts'
+        default:
+          return ''
+      }
     }
   },
   watch: {
@@ -118,8 +110,7 @@ export default {
   },
   async fetch({ store, error }) {
     try {
-      await store.dispatch('colors/get_colors')
-      await store.dispatch('materials/get_materials')
+      await store.dispatch('options/get_options')
       await store.dispatch('shoes/get_shoes')
     } catch (err) {
       error({
@@ -129,36 +120,37 @@ export default {
     }
   },
   methods: {
-    selectShoe() {
-      this.$store.commit(
-        'shoes/SET_CUR_SHOE',
-        this.$store.state.shoes.all.find((shoe) => {
-          return shoe.sid === this.sid
-        })
-      )
-      this.$store.dispatch('parts/get_parts', this.sid)
-      this.$store.commit('shoes/INCREMENT_EDIT_STEP')
-    },
-    async edit() {
-      try {
-        await this.$store.dispatch('shoes/edit_shoe', {
-          sid: this.curShoe.sid,
-          friendlyName: this.friendlyName,
-          strictName: this.friendlyName
-            .toLowerCase()
-            .split(' ')
-            .join('_'),
-          isReady: +this.isReady // convert to 0/1
-        })
-      } catch (err) {
-        this.$nuxt.error({
-          message: err.response.data.message,
-          statusCode: err.response.status
-        })
+    async selectShoe() {
+      if (this.$refs.selectShoe.validate()) {
+        this.$store.commit(
+          'shoes/SET_CUR_SHOE',
+          this.$store.state.shoes.all.find((shoe) => {
+            return shoe.sid === this.sid
+          })
+        )
+        await this.$store.dispatch('parts/get_parts', this.sid)
+        this.step = 1
       }
     },
-    done() {
-      this.$store.commit('shoes/RESET_EDIT_STEP')
+    async edit() {
+      if (this.$refs.editShoe.validate()) {
+        try {
+          await this.$store.dispatch('shoes/edit_shoe', {
+            sid: this.curShoe.sid,
+            friendlyName: this.friendlyName,
+            strictName: this.friendlyName
+              .toLowerCase()
+              .split(' ')
+              .join('_'),
+            isReady: +this.isReady // convert to 0/1
+          })
+        } catch (err) {
+          this.$nuxt.error({
+            message: err.response.data.message,
+            statusCode: err.response.status
+          })
+        }
+      }
     }
   }
 }

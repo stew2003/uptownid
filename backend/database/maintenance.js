@@ -13,38 +13,39 @@ module.exports = {
       throw new Errors.InternalServerError(err.message)
     }
   },
-  // add a new color to the database
-  newColor: async ({ strictName, friendlyName }) => {
+
+  // add a new option to the database
+  newOption: async ({ strictName, friendlyName }) => {
     try {
-      const newColor = await pool.query(
-        'INSERT INTO Colors (strictName, friendlyName) VALUES (?,?); SELECT * FROM Colors WHERE cid = LAST_INSERT_ID();',
+      const newOption = await pool.query(
+        'INSERT INTO Options (strictName, friendlyName) VALUES (?,?); SELECT * FROM Options WHERE oid = LAST_INSERT_ID();',
         [strictName, friendlyName]
       )
-      // if the new_color isn't null
-      if (!newColor[1][0]) {
+      // if the new_option isn't null
+      if (!newOption[1][0]) {
         throw new Errors.InternalServerError(
-          'The color was not added correctly.'
+          'The option was not added correctly.'
         )
       }
 
-      return newColor[1][0]
+      return newOption[1][0]
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
     }
   },
 
-  // remove an existing color by UID
-  removeColor: async (cid) => {
+  // remove an existing option by oid
+  removeOption: async (oid) => {
     try {
-      // apply deletion to colors table
+      // apply deletion to options table
       const queryRes = await pool.query(
-        'SELECT iconPath FROM Colors WHERE cid = ?; DELETE FROM Colors WHERE cid = ?;',
-        [cid, cid]
+        'SELECT iconPath FROM Options WHERE oid = ?; DELETE FROM Options WHERE oid = ?;',
+        [oid, oid]
       )
 
       // if the iconPath is not defined
       if (!queryRes[0][0].iconPath) {
-        throw new Error('Color was not deleted succesfully.')
+        throw new Error('Option was not deleted succesfully.')
       }
 
       return queryRes[0][0].iconPath
@@ -53,64 +54,13 @@ module.exports = {
     }
   },
 
-  // edit an existing color's path by cid
-  editColorPath: async (cid, iconPath) => {
+  // edit an existing option's path by oid
+  editOptionPath: async (oid, iconPath) => {
     try {
-      // apply edit to colors table
-      await pool.query('UPDATE Colors SET iconPath = ? WHERE cid = ?;', [
+      // apply edit options table
+      await pool.query('UPDATE Options SET iconPath = ? WHERE oid = ?;', [
         iconPath,
-        cid
-      ])
-    } catch (err) {
-      throw new Errors.InternalServerError(err.message)
-    }
-  },
-
-  // add a new material to the database
-  newMaterial: async ({ strictName, friendlyName }) => {
-    try {
-      const newMaterial = await pool.query(
-        'INSERT INTO Materials (strictName, friendlyName) VALUES (?,?); SELECT * FROM Materials WHERE mid = LAST_INSERT_ID();',
-        [strictName, friendlyName]
-      )
-      // if the new_color isn't null
-      if (!newMaterial[1][0]) {
-        throw new Error('The material was not added correctly.')
-      }
-
-      return newMaterial[1][0]
-    } catch (err) {
-      throw new Errors.InternalServerError(err.message)
-    }
-  },
-
-  // remove an existing material by UID
-  removeMaterial: async (mid) => {
-    try {
-      // apply deletion to colors table
-      const queryRes = await pool.query(
-        'SELECT iconPath FROM Materials WHERE mid = ?; DELETE FROM Materials WHERE mid = ?;',
-        [mid, mid]
-      )
-
-      // if the icon path is not defined
-      if (!queryRes[0][0].iconPath) {
-        throw new Error('Material was not deleted succesfully.')
-      }
-
-      return queryRes[0][0].iconPath
-    } catch (err) {
-      throw new Errors.InternalServerError(err.message)
-    }
-  },
-
-  // edit an existing material's path by mid
-  editMaterialPath: async (mid, iconPath) => {
-    try {
-      // apply edit to colors table
-      await pool.query('UPDATE Materials SET iconPath = ? WHERE mid = ?;', [
-        iconPath,
-        mid
+        oid
       ])
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
@@ -155,7 +105,7 @@ module.exports = {
   // remove an existing shoe by UID
   removeShoe: async (sid) => {
     try {
-      // apply deletion to colors table
+      // apply deletion to options table
       const queryRes = await pool.query(
         'SELECT svgPath FROM Shoes WHERE sid = ?; DELETE FROM Shoes WHERE sid = ?;',
         [sid, sid]
@@ -205,6 +155,7 @@ module.exports = {
     }
   },
 
+  // edit a part
   editPart: async ({ pid, strictName, friendlyName, defaultPmid }) => {
     try {
       const editedPart = await pool.query(
@@ -223,11 +174,11 @@ module.exports = {
   },
 
   // add a new part meta
-  newPartMeta: async ({ pid, cid, mid, imgX, imgY, imgWidth, price }) => {
+  newPartMeta: async ({ pid, oid, imgX, imgY, imgWidth, price }) => {
     try {
       const newPartMeta = await pool.query(
-        'INSERT INTO PartMeta (pid, cid, mid, imgX, imgY, imgWidth, price) VALUES (?,?,?,?,?,?,?); SELECT pm.*, p.sid AS sid FROM PartMeta pm JOIN Parts p ON pm.pid = p.pid WHERE pmid = LAST_INSERT_ID();',
-        [pid, cid, mid, imgX, imgY, imgWidth, price]
+        'INSERT INTO PartMeta (pid, oid, imgX, imgY, imgWidth, price) VALUES (?,?,?,?,?,?); SELECT pm.*, p.sid AS sid FROM PartMeta pm JOIN Parts p ON pm.pid = p.pid WHERE pmid = LAST_INSERT_ID();',
+        [pid, oid, imgX, imgY, imgWidth, price]
       )
 
       if (!newPartMeta[1][0]) {

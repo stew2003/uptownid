@@ -52,21 +52,24 @@ module.exports = {
     }
   },
 
-  // get all of the colors
-  getColors: async () => {
+  // get all of the options
+  getOptions: async () => {
     try {
-      const colors = await pool.query('SELECT * FROM Colors;')
-      return colors
+      const options = await pool.query('SELECT * FROM Options;')
+      return options
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
     }
   },
 
-  // get all of the materials
-  getMaterials: async () => {
+  // get all of the options associated with a pid
+  getOptionsByPid: async (pid) => {
     try {
-      const materials = await pool.query('SELECT * FROM Materials;')
-      return materials
+      const options = await pool.query(
+        'SELECT * FROM Options WHERE oid IN (SELECT oid FROM PartMeta WHERE pid = ?);',
+        [pid]
+      )
+      return options
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
     }
@@ -76,6 +79,16 @@ module.exports = {
   getShoes: async () => {
     try {
       const shoes = await pool.query('SELECT * FROM Shoes;')
+      return shoes
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // get all of the availible shoes
+  getAvailableShoes: async () => {
+    try {
+      const shoes = await pool.query('SELECT * FROM Shoes WHERE isReady = 1;')
       return shoes
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
@@ -127,9 +140,22 @@ module.exports = {
     try {
       const defaultPartMeta = await pool.query(
         'SELECT * FROM PartMeta WHERE pmid IN (SELECT defaultPmid FROM Parts WHERE pid = ?);',
-        [pid]
+        [pid, pid]
       )
       return defaultPartMeta[0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // get all default part metas for a shoe
+  getDefaultPartMetaBySid: async (sid) => {
+    try {
+      const defaultPartMeta = await pool.query(
+        'SELECT pm.*, p.htmlId FROM PartMeta pm JOIN Parts p ON p.pid = pm.pid WHERE pmid IN (SELECT defaultPmid FROM Parts WHERE sid = ?);',
+        [sid]
+      )
+      return defaultPartMeta
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
     }
@@ -141,6 +167,19 @@ module.exports = {
       const partMeta = await pool.query(
         'SELECT * FROM PartMeta WHERE pmid = ?;',
         [pmid]
+      )
+      return partMeta[0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // get a partMeta by its different foreign keys
+  getPartMetaByKeys: async ({ pid, oid }) => {
+    try {
+      const partMeta = await pool.query(
+        'SELECT pm.*, p.htmlId FROM PartMeta pm JOIN Parts p ON p.pid = pm.pid WHERE pm.pid = ? AND pm.oid = ?;',
+        [pid, oid]
       )
       return partMeta[0]
     } catch (err) {

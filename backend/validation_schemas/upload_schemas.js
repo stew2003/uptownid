@@ -34,8 +34,7 @@ const part = Joi.object()
     friendlyName: global.friendlyNameSchema,
 
     // default part meta info
-    cid: global.idSchema,
-    mid: global.idSchema,
+    oid: global.idSchema,
     imgX: global.floatSchema,
     imgY: global.floatSchema,
     imgWidth: global.floatSchema.min(0),
@@ -47,8 +46,7 @@ const part = Joi.object()
 const partMeta = Joi.object()
   .keys({
     pid: global.idSchema,
-    cid: global.idSchema,
-    mid: global.idSchema,
+    oid: global.idSchema,
     imgX: global.floatSchema,
     imgY: global.floatSchema,
     imgWidth: global.floatSchema.min(0),
