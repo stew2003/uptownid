@@ -55,7 +55,9 @@ module.exports = {
   // get all of the options
   getOptions: async () => {
     try {
-      const options = await pool.query('SELECT * FROM Options;')
+      const options = await pool.query(
+        'SELECT * FROM Options ORDER BY row ASC, position ASC;'
+      )
       return options
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
@@ -66,7 +68,7 @@ module.exports = {
   getOptionsByPid: async (pid) => {
     try {
       const options = await pool.query(
-        'SELECT * FROM Options WHERE oid IN (SELECT oid FROM PartMeta WHERE pid = ?);',
+        'SELECT * FROM Options WHERE oid IN (SELECT oid FROM PartMeta WHERE pid = ?) ORDER BY row ASC, position ASC;',
         [pid]
       )
       return options

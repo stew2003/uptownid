@@ -32,7 +32,7 @@ export default {
    */
   plugins: [
     { src: '@/plugins/vue-draggable-resizable.js' },
-    { src: '@/plugins/hashids.js' }
+    { src: '@/plugins/vuedraggable.js' }
   ],
   /*
    ** Nuxt.js dev-modules

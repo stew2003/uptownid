@@ -5,18 +5,35 @@
     </v-card-title>
     <v-form ref="addForm" lazy-validation>
       <v-card-text>
-        <v-text-field
-          v-model="friendlyName"
-          :prepend-icon="icon"
-          :rules="nameRules"
-          :label="`${title} Name`"
-        ></v-text-field>
-        <v-file-input
-          v-model="file"
-          :rules="fileRules"
-          :accept="mimeType"
-          label="Choose File"
-        ></v-file-input>
+        <v-container fluid>
+          <v-row>
+            <v-col cols="12" :md="`${type === 'option' ? 11 : 12}`">
+              <v-text-field
+                v-model="friendlyName"
+                :prepend-icon="icon"
+                :rules="nameRules"
+                :label="`${title} Name`"
+              ></v-text-field>
+            </v-col>
+            <v-col v-if="type === 'option'" cols="12" md="1">
+              <v-text-field
+                v-model="row"
+                :rules="rowRules"
+                label="Row"
+              ></v-text-field>
+            </v-col>
+          </v-row>
+          <v-row>
+            <v-col cols="12">
+              <v-file-input
+                v-model="file"
+                :rules="fileRules"
+                :accept="mimeType"
+                label="Choose File"
+              ></v-file-input>
+            </v-col>
+          </v-row>
+        </v-container>
       </v-card-text>
       <v-card-actions>
         <v-avatar :size="size" class="ml-2" :tile="tile">
@@ -45,12 +62,17 @@ export default {
       friendlyName: '',
       file: null,
       filePreview: '',
+      row: 0,
       nameRules: [(v) => !!v || `${this.title} name is required`],
       fileRules: [
         (v) => !!v || 'File is required',
         (v) =>
           (v !== null && v.type === this.mimeType) ||
           'File must have proper extension'
+      ],
+      rowRules: [
+        (v) => !!v || `Row # is required`,
+        (v) => parseInt(v) <= 5 || 'There is a maximum of 5 rows'
       ]
     }
   },
@@ -111,7 +133,8 @@ export default {
               .split(' ')
               .join('_'),
             friendlyName: this.friendlyName,
-            file: this.file
+            file: this.file,
+            row: this.row !== 0 ? this.row : undefined
           })
           this.$emit('add-asset')
           this.$refs.addForm.reset()

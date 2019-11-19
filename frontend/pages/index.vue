@@ -1,69 +1,66 @@
 <template>
-  <v-container fluid>
-    <v-form ref="selectShoe" lazy-validation>
-      <v-row>
-        <v-col cols="11">
-          <AssetSelect v-model="sid" type="shoe" :rules="selectRules" />
-        </v-col>
-        <v-col cols="1">
-          <v-btn class="success" block height="48" @click="selectShoe"
-            >Select</v-btn
-          >
-        </v-col>
-      </v-row>
-    </v-form>
+  <v-container fluid style="height: 100%;">
     <v-row>
-      <v-col cols="12" lg="8">
-        <div
-          style="height:auto; width:600px; position:relative; display:flex;"
-          @click="svgClick"
-        >
-          <ServerImage
-            v-for="meta in $store.state.partMeta.all"
-            :id="`${meta.htmlId}-img`"
-            :key="meta.pmid"
-            class="shoeImg"
-            :src="meta.imgPath"
-            :style="
-              `position: absolute; top: ${meta.imgY}px; left: ${meta.imgX}px; width: ${meta.imgWidth}px; height: auto; pointer-events: none;`
-            "
-          />
-          <SvgImage
-            v-if="step > 0"
-            :src="$store.state.shoes.curShoe.svgPath"
-            style="pointer-events: all;"
-          />
-        </div>
-      </v-col>
-      <v-col cols="12" lg="4">
-        <v-card>
-          <v-container fluid>
-            <v-row>
-              <v-col
-                v-for="option in $store.state.options.all"
-                :key="option.oid"
-                cols="1"
-                lg="2"
-                @click="optionClick(option.oid)"
+      <v-form ref="selectShoe" style="width:100%;">
+        <v-container fluid>
+          <v-row>
+            <v-col cols="11">
+              <AssetSelect v-model="sid" type="shoe" :rules="selectRules" />
+            </v-col>
+            <v-col cols="1">
+              <v-btn class="success" block height="48" @click="selectShoe"
+                >Select</v-btn
               >
-                <ServerImage
-                  :id="`${option.oid}-oid`"
-                  :src="option.iconPath"
-                  :class="
-                    `optionIcon ${option.oid === curOid ? 'activeIcon' : ''}`
-                  "
-                />
-              </v-col>
-            </v-row>
-          </v-container>
-        </v-card>
-      </v-col>
+            </v-col>
+          </v-row>
+        </v-container>
+      </v-form>
     </v-row>
-    <v-card> </v-card>
+    <div
+      style="position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%);"
+    >
+      <div
+        id="editor"
+        :style="`height:auto; width:${600 * scale}px; position:relative;`"
+        @click="svgClick"
+      >
+        <ServerImage
+          v-for="meta in $store.state.partMeta.all"
+          :id="`${meta.htmlId}-img`"
+          :key="meta.pmid"
+          class="shoeImg"
+          :src="meta.imgPath"
+          :style="
+            `position: absolute; top: ${meta.imgY *
+              scale}px; left: ${meta.imgX * scale}px; width: ${meta.imgWidth *
+              scale}px; height: auto; pointer-events: none;`
+          "
+        />
+        <SvgImage
+          v-if="step > 0"
+          :src="$store.state.shoes.curShoe.svgPath"
+          style="pointer-events: all;"
+        />
+      </div>
+    </div>
+    <div
+      v-for="option in $store.state.options.all"
+      :key="option.oid"
+      :style="iconStyle(option)"
+      @click="optionClick(option.oid)"
+    >
+      <ServerImage
+        :id="`${option.oid}-oid`"
+        :src="option.iconPath"
+        :class="`optionIcon ${option.oid === curOid ? 'activeIcon' : ''}`"
+      />
+    </div>
+    <v-btn class="success" @click="download">Download</v-btn>
   </v-container>
 </template>
-
 <script>
+import domtoimage from 'dom-to-image'
+import { saveAs } from 'file-saver'
 import AssetSelect from '@/components/utils/AssetSelect.vue'
 import SvgImage from '@/components/utils/SvgImage.vue'
 import ServerImage from '@/components/utils/ServerImage.vue'
@@ -80,6 +77,10 @@ export default {
       sid: 0,
       curPid: 0,
       curOid: 0,
+      scale: 2 / 3,
+      radius: 175,
+      rowSize: 60,
+      iconSize: 50,
       selectRules: [(v) => !!v || 'Selection is required']
     }
   },
@@ -137,6 +138,7 @@ export default {
 
         // find all options associated with the part
         await this.$store.dispatch('options/get_part_options', pid)
+        this.$store.commit('options/PARSE_ROWS')
       }
     },
     async optionClick(oid) {
@@ -156,6 +158,44 @@ export default {
           oid: this.curOid
         })
       }
+    },
+    circleX(row) {
+      const circleX =
+        (this.radius + this.rowSize * row) *
+        Math.cos(
+          this.$store.state.options.rows[row].curIndex *
+            ((2 * Math.PI) / this.$store.state.options.rows[row].length)
+        )
+      return circleX
+    },
+    circleY(row) {
+      const circleY =
+        (this.radius + this.rowSize * row) *
+        Math.sin(
+          this.$store.state.options.rows[row].curIndex *
+            ((2 * Math.PI) / this.$store.state.options.rows[row].length)
+        )
+
+      return circleY
+    },
+    iconStyle(option) {
+      if (this.$store.state.options.rows[option.row]) {
+        const style =
+          'width: ' +
+          this.iconSize +
+          'px; position: absolute; top: 60%; left: 50%; transform: translate(-50%, -50%) translate(' +
+          this.circleX(option.row) +
+          'px, ' +
+          this.circleY(option.row) +
+          'px);'
+        this.$store.commit('options/INCREMENT_INDEX', option.row)
+        return style
+      }
+    },
+    download() {
+      domtoimage.toBlob(document.getElementById('editor')).then(function(blob) {
+        saveAs(blob, 'uptownid.png')
+      })
     }
   }
 }
@@ -164,5 +204,6 @@ export default {
 <style scoped>
 .activeIcon {
   filter: drop-shadow(0 0 0.5rem rgb(57, 167, 204));
+  -webkit-filter: drop-shadow(0 0 0.5rem rgb(57, 167, 204));
 }
 </style>

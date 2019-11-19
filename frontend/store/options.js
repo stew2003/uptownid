@@ -1,7 +1,8 @@
 import formData from '@/plugins/FormData'
 
 export const state = () => ({
-  all: []
+  all: [],
+  rows: {}
 })
 
 export const mutations = {
@@ -20,6 +21,21 @@ export const mutations = {
 
   REMOVE_OPTION(state, deletedOid) {
     state.all = state.all.filter((option) => option.oid !== deletedOid)
+  },
+
+  PARSE_ROWS(state) {
+    state.rows = {}
+    for (let i = 0; i < state.all.length; i++) {
+      if (state.rows[state.all[i].row] !== undefined) {
+        state.rows[state.all[i].row].length += 1
+      } else {
+        state.rows[state.all[i].row] = { length: 1, curIndex: 0 }
+      }
+    }
+  },
+
+  INCREMENT_INDEX(state, row) {
+    state.rows[row].curIndex += 1
   }
 }
 
@@ -61,6 +77,14 @@ export const actions = {
       const options = await this.$axios.$get(`/options?pid=${pid}`)
       commit('SET_OPTIONS', options)
       return
+    } catch (err) {
+      throw err
+    }
+  },
+
+  async reorder({ commit, state }) {
+    try {
+      await this.$axios.put('/options/reorder', state.all)
     } catch (err) {
       throw err
     }

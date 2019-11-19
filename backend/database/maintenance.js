@@ -15,11 +15,11 @@ module.exports = {
   },
 
   // add a new option to the database
-  newOption: async ({ strictName, friendlyName }) => {
+  newOption: async ({ strictName, friendlyName, row }) => {
     try {
       const newOption = await pool.query(
-        'INSERT INTO Options (strictName, friendlyName) VALUES (?,?); SELECT * FROM Options WHERE oid = LAST_INSERT_ID();',
-        [strictName, friendlyName]
+        'INSERT INTO Options (strictName, friendlyName, row) VALUES (?,?,?); SELECT * FROM Options WHERE oid = LAST_INSERT_ID();',
+        [strictName, friendlyName, row]
       )
       // if the new_option isn't null
       if (!newOption[1][0]) {
@@ -62,6 +62,21 @@ module.exports = {
         iconPath,
         oid
       ])
+      return
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // edit the order of options
+  editOptionOrder: async (oid, position) => {
+    try {
+      // apply edit options table
+      await pool.query('UPDATE Options SET position = ? WHERE oid = ?;', [
+        position,
+        oid
+      ])
+      return
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
     }

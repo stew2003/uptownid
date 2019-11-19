@@ -8,9 +8,7 @@ const { parse } = require('svgson')
 
 const auth = require('../middleware/auth')
 const { validate } = require('../middleware/validator')
-const uploadSchemas = require('../validation_schemas/upload_schemas')
-const editSchemas = require('../validation_schemas/edit_schemas')
-const deletionSchemas = require('../validation_schemas/deletion_schemas')
+const schemas = require('../validation_schemas/shoe_schemas')
 
 const sys = require('../utils/system')
 const Errors = require('../utils/errors')
@@ -46,8 +44,8 @@ router.post(
   '/shoe',
   auth.verifyToken,
   fileUpload(),
-  validate('body', uploadSchemas.asset),
-  validate('files', uploadSchemas.svg),
+  validate('body', schemas.newShoe),
+  validate('files', schemas.svg),
   async (req, res, next) => {
     try {
       // create the new shoe in the db and make a preliminary path based off of the resulting UID
@@ -109,7 +107,7 @@ router.post(
 router.put(
   '/shoe',
   auth.verifyToken,
-  validate('body', editSchemas.shoe),
+  validate('body', schemas.editShoe),
   async (req, res, next) => {
     try {
       // edit the shoe in the database
@@ -124,7 +122,7 @@ router.put(
 // handle request to remove an existing shoe
 router.delete(
   '/shoe',
-  validate('query', deletionSchemas.shoe),
+  validate('query', schemas.deleteShoe),
   async (req, res, next) => {
     try {
       // apply deletion to database

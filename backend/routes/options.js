@@ -6,8 +6,7 @@ const fs = require('fs').promises
 const fileUpload = require('express-fileupload')
 
 const { validate } = require('../middleware/validator')
-const deletionSchemas = require('../validation_schemas/deletion_schemas')
-const uploadSchemas = require('../validation_schemas/upload_schemas')
+const schemas = require('../validation_schemas/option_schemas')
 
 const sys = require('../utils/system')
 const auth = require('../middleware/auth')
@@ -36,9 +35,10 @@ router.get('/options', async (req, res, next) => {
 // handle request to add a new option
 router.post(
   '/option',
+  auth.verifyToken,
   fileUpload(),
-  validate('body', uploadSchemas.asset),
-  validate('files', uploadSchemas.icon),
+  validate('body', schemas.newOption),
+  validate('files', schemas.icon),
   async (req, res, next) => {
     try {
       // create the new option in the db and make a preliminary path based off of the resulting UID
@@ -62,11 +62,25 @@ router.post(
   }
 )
 
+// handle request to re-order the options
+router.put('/options/reorder', auth.verifyToken, async (req, res, next) => {
+  try {
+    const asyncStatements = []
+    for (let i = 0; i < req.body.length; i += 1) {
+      asyncStatements.push(maintenance.editOptionOrder(req.body[i].oid, i))
+    }
+    await Promise.all(asyncStatements)
+    res.send()
+  } catch (err) {
+    next(new Errors.InternalServerError(err.message))
+  }
+})
+
 // handle request to remove an existing option
 router.delete(
   '/option',
   auth.verifyToken,
-  validate('query', deletionSchemas.option),
+  validate('query', schemas.deleteOption),
   async (req, res, next) => {
     try {
       // apply deletion

@@ -24,11 +24,14 @@
     "@nuxtjs/auth": "^4.8.1",
     "@nuxtjs/axios": "^5.3.6",
     "cookieparser": "^0.1.0",
+    "dom-to-image": "^2.6.0",
+    "file-saver": "^2.0.2",
     "hashids": "^1.2.2",
     "js-cookie": "^2.2.0",
     "nuxt": "^2.0.0",
     "svgson": "^4.0.0",
-    "vue-draggable-resizable": "^2.0.0-rc2"
+    "vue-draggable-resizable": "^2.0.0-rc2",
+    "vuedraggable": "^2.23.2"
   },
   "devDependencies": {
     "@nuxtjs/vuetify": "^1.0.0",

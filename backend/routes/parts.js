@@ -7,8 +7,7 @@ const fs = require('fs').promises
 
 const auth = require('../middleware/auth')
 const { validate } = require('../middleware/validator')
-const uploadSchemas = require('../validation_schemas/upload_schemas')
-const editSchemas = require('../validation_schemas/edit_schemas')
+const schemas = require('../validation_schemas/part_schemas')
 
 const sys = require('../utils/system')
 const Errors = require('../utils/errors')
@@ -34,8 +33,8 @@ router.post(
   '/part',
   auth.verifyToken,
   fileUpload(),
-  validate('body', uploadSchemas.part),
-  validate('files', uploadSchemas.png),
+  validate('body', schemas.newPart),
+  validate('files', schemas.png),
   async (req, res, next) => {
     try {
       // create the part meta with the posted information
@@ -74,7 +73,7 @@ router.post(
 router.put(
   '/part',
   auth.verifyToken,
-  validate('body', editSchemas.part),
+  validate('body', schemas.editPart),
   async (req, res, next) => {
     try {
       // edit the part in the database.

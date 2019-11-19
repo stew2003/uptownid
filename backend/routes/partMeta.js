@@ -7,9 +7,7 @@ const fs = require('fs').promises
 
 const auth = require('../middleware/auth')
 const { validate } = require('../middleware/validator')
-const uploadSchemas = require('../validation_schemas/upload_schemas')
-const editSchemas = require('../validation_schemas/edit_schemas')
-const deletionSchemas = require('../validation_schemas/deletion_schemas')
+const schemas = require('../validation_schemas/partMeta_schemas')
 
 const sys = require('../utils/system')
 const Errors = require('../utils/errors')
@@ -60,8 +58,8 @@ router.post(
   '/partMeta',
   auth.verifyToken,
   fileUpload(),
-  validate('body', uploadSchemas.partMeta),
-  validate('files', uploadSchemas.png),
+  validate('body', schemas.newPartMeta),
+  validate('files', schemas.png),
   async (req, res, next) => {
     try {
       // create the part meta with the posted information
@@ -92,8 +90,8 @@ router.put(
   '/partMeta',
   auth.verifyToken,
   fileUpload(),
-  validate('body', editSchemas.partMeta),
-  validate('files', editSchemas.png),
+  validate('body', schemas.editPartMeta),
+  validate('files', schemas.editPng),
   async (req, res, next) => {
     try {
       const editedPartMeta = await maintenance.editPartMeta(req.body)
@@ -135,7 +133,7 @@ router.put(
 router.delete(
   '/partMeta',
   auth.verifyToken,
-  validate('query', deletionSchemas.partMeta),
+  validate('query', schemas.deletePartMeta),
   async (req, res, next) => {
     try {
       // apply deletion
