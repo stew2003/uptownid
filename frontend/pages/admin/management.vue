@@ -2,6 +2,14 @@
   <v-container grid-list-xl fluid>
     <v-row>
       <v-col cols="12" lg="6">
+        <AddAsset type="ring" />
+      </v-col>
+      <v-col cols="12" lg="6">
+        <RemoveAsset type="ring" />
+      </v-col>
+    </v-row>
+    <v-row>
+      <v-col cols="12" lg="6">
         <AddAsset type="option" />
       </v-col>
       <v-col cols="12" lg="6">
@@ -21,9 +29,9 @@
                   <v-list-item-avatar size="24px" :tile="false">
                     <ServerImage :contain="false" :src="option.iconPath" />
                   </v-list-item-avatar>
-                  <v-list-item-content>{{
-                    option.friendlyName
-                  }}</v-list-item-content>
+                  <v-list-item-content>
+                    {{ option.friendlyName }}
+                  </v-list-item-content>
                 </v-list-item>
               </draggable>
             </v-list>
@@ -63,6 +71,7 @@ export default {
   async fetch({ store, error }) {
     try {
       await store.dispatch('options/get_options')
+      await store.dispatch('rings/get_rings')
     } catch (err) {
       error({
         message: err.response.data.message,

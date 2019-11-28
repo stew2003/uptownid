@@ -1,0 +1,105 @@
+const pool = require('./database')
+const Errors = require('../utils/errors')
+
+module.exports = {
+  // add a new shoe to the database
+  new: async ({ strictName, friendlyName }) => {
+    try {
+      const newShoe = await pool.query(
+        'INSERT INTO Shoes (strictName, friendlyName) VALUES (?,?); SELECT * FROM Shoes WHERE sid = LAST_INSERT_ID();',
+        [strictName, friendlyName]
+      )
+      // if the the new shoe isn't null
+      if (!newShoe[1][0]) {
+        throw new Error('The shoe was not added correctly.')
+      }
+
+      return newShoe[1][0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // edit a shoe
+  edit: async ({ sid, strictName, friendlyName, isReady }) => {
+    try {
+      const editedShoe = await pool.query(
+        'UPDATE Shoes SET strictName = ?, friendlyName = ?, isReady = ? WHERE sid = ?; SELECT * FROM Shoes WHERE sid = ?;',
+        [strictName, friendlyName, isReady, sid, sid]
+      )
+
+      if (!editedShoe[1][0]) {
+        throw new Error('The shoe was not edited correctly.')
+      }
+
+      return editedShoe[1][0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // edit an existing shoe's path by sid
+  editPath: async (sid, svgPath) => {
+    try {
+      // apply edit to  shoes table
+      await pool.query('UPDATE Shoes SET svgPath = ? WHERE sid = ?;', [
+        svgPath,
+        sid
+      ])
+
+      return
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // delete an existing shoe by sid
+  delete: async (sid) => {
+    try {
+      // apply deletion to options table
+      const queryRes = await pool.query(
+        'SELECT svgPath FROM Shoes WHERE sid = ?; DELETE FROM Shoes WHERE sid = ?;',
+        [sid, sid]
+      )
+
+      // if the svg path is not defined
+      if (!queryRes[0][0].svgPath) {
+        throw new Error('Shoe was not deleted succesfully.')
+      }
+
+      return queryRes[0][0].svgPath
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // get a specific shoe
+  get: async (sid) => {
+    try {
+      const shoe = await pool.query('SELECT * FROM Shoes WHERE sid = ?;', [sid])
+      return shoe[0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // get all of the shoes
+  getAll: async () => {
+    try {
+      const shoes = await pool.query('SELECT * FROM Shoes;')
+      return shoes
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // get all of the availible shoes
+  getAvailable: async () => {
+    try {
+      const shoes = await pool.query('SELECT * FROM Shoes WHERE isReady = 1;')
+      return shoes
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  }
+}

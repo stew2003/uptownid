@@ -3,11 +3,11 @@ const global = require('./global_schemas')
 
 const newOption = Joi.object()
   .keys({
-    strictName: global.strictNameSchema,
-    friendlyName: global.friendlyNameSchema,
-    row: Joi.number()
+    rid: Joi.number()
       .min(1)
-      .required()
+      .required(),
+    strictName: global.strictNameSchema,
+    friendlyName: global.friendlyNameSchema
   })
   .required()
 
@@ -16,6 +16,13 @@ const icon = Joi.object()
     file: global.pngSchema
   })
   .required()
+
+const editOption = Joi.array().items(
+  Joi.object().keys({
+    oid: global.idSchema,
+    position: Joi.number().min(0)
+  })
+)
 
 const deleteOption = Joi.object()
   .keys({
@@ -26,5 +33,6 @@ const deleteOption = Joi.object()
 module.exports = {
   newOption,
   icon,
+  editOption,
   deleteOption
 }

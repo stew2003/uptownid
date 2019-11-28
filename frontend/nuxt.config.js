@@ -6,8 +6,7 @@ export default {
    ** Headers of the page
    */
   head: {
-    titleTemplate: '%s - ' + process.env.npm_package_name,
-    title: process.env.npm_package_name || '',
+    title: 'UptownID',
     meta: [
       { charset: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
@@ -54,7 +53,13 @@ export default {
    ** Axios module configuration
    ** See https://axios.nuxtjs.org/options
    */
-  axios: {},
+  axios: {
+    baseURL: 'http://api:8080',
+    browserBaseURL:
+      process.env.NODE_ENV === 'development'
+        ? 'http://localhost/api/v1'
+        : 'http://wwww.uptownidlab.com/api/v1'
+  },
 
   /*
    ** Auth module configuration

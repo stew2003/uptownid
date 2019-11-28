@@ -2,7 +2,7 @@ version: "3.3"
 
 services:
   mysql:
-    container_name: mysql
+    container_name: mysql_uptownid
     image: mysql:5.7
     environment:
       MYSQL_USER: ${MYSQL_DEV_USER}
@@ -18,7 +18,7 @@ services:
       - ./database/insert_db.sql:/docker-entrypoint-initdb.d/insert_db.sql
 
   api:
-    container_name: api
+    container_name: api_uptownid
     depends_on:
       - mysql
     links:
@@ -44,7 +44,7 @@ services:
     command: npm run dev
 
   frontend:
-    container_name: frontend
+    container_name: frontend_uptownid
     depends_on:
       - api
     links:
@@ -57,8 +57,6 @@ services:
       NUXT_HOST: 0.0.0.0
       NODE_ENV: development
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
-      API_URL: ${API_URL}
-      API_URL_BROWSER: ${API_URL_BROWSER}
     expose:
       - 3000
     ports:
@@ -66,6 +64,18 @@ services:
     volumes:
       - ./frontend:/app
     command: npm run dev
+
+  ngnix:
+    container_name: nginx_uptownid
+    image: nginx:latest
+    depends_on:
+      - api
+      - frontend
+    restart: always
+    volumes:
+      - ./nginx/nginx.dev.conf:/etc/nginx/conf.d/default.conf
+    ports:
+       - 80:80
 
 volumes:
   mysql_data:

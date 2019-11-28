@@ -1,0 +1,69 @@
+const pool = require('./database')
+const Errors = require('../utils/errors')
+
+module.exports = {
+  // add a new ring
+  new: async ({ strictName, friendlyName }) => {
+    try {
+      const newRing = await pool.query(
+        'INSERT INTO Rings (strictName, friendlyName) VALUES (?, ?); SELECT * FROM Rings WHERE rid = LAST_INSERT_ID()',
+        [strictName, friendlyName]
+      )
+      // if the new part does not exist
+      if (!newRing[1][0]) {
+        throw new Error('The part was not added correctly.')
+      }
+
+      return newRing[1][0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // edit the order of the rings
+  editOrder: async (rid, position) => {
+    try {
+      // apply edit to rings table
+      await pool.query('UPDATE Rings SET position = ? WHERE rid = ?;', [
+        position,
+        rid
+      ])
+      return
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // remove an existing ring by rid
+  delete: async (rid) => {
+    try {
+      // apply deletion to options table
+      await pool.query('DELETE FROM Rings WHERE rid = ?;', [rid])
+      return
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // get a specific ring
+  get: async (rid) => {
+    try {
+      const ring = await pool.query('SELECT * FROM Rings WHERE rid = ?;', [rid])
+      return ring[0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // get all of the rings
+  getAll: async () => {
+    try {
+      const options = await pool.query(
+        'SELECT * FROM Rings ORDER BY position ASC;'
+      )
+      return options
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  }
+}

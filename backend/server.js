@@ -2,6 +2,8 @@ const express = require('express')
 const bodyParser = require('body-parser')
 const cookieParser = require('cookie-parser')
 const cors = require('cors')
+
+const ringRoutes = require('./routes/rings')
 const optionRoutes = require('./routes/options')
 const shoeRoutes = require('./routes/shoes')
 const partRoutes = require('./routes/parts')
@@ -24,15 +26,17 @@ app.use(bodyParser.json())
 app.use(cookieParser())
 
 // configure the router
-app.use('/api/v1', optionRoutes)
-app.use('/api/v1', shoeRoutes)
-app.use('/api/v1', partRoutes)
-app.use('/api/v1', partMetaRoutes)
-app.use('/api/v1', authRoutes)
+app.use('/', ringRoutes)
+app.use('/', optionRoutes)
+app.use('/', shoeRoutes)
+app.use('/', partRoutes)
+app.use('/', partMetaRoutes)
+app.use('/', authRoutes)
 
 // create an error middleware!
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
+  console.log('Hello')
   console.error(err)
   res.status(err.status).send({ error: err, message: err.message })
 })

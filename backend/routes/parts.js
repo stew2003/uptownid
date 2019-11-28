@@ -12,16 +12,16 @@ const schemas = require('../validation_schemas/part_schemas')
 const sys = require('../utils/system')
 const Errors = require('../utils/errors')
 
-const getters = require('../database/getters')
-const maintenance = require('../database/maintenance')
+const partController = require('../database/part')
+const metaController = require('../database/partMeta')
 
 const router = express.Router()
 
 // handle request to get all parts associated with shoe
 router.get('/parts', async (req, res, next) => {
   try {
-    const saved = await getters.getPartsBySid(req.query.sid, 1)
-    const unsaved = await getters.getPartsBySid(req.query.sid, 0)
+    const saved = await partController.getByShoe(req.query.sid, 1)
+    const unsaved = await partController.getByShoe(req.query.sid, 0)
     res.send({ saved, unsaved })
   } catch (err) {
     next(err)
@@ -38,13 +38,13 @@ router.post(
   async (req, res, next) => {
     try {
       // create the part meta with the posted information
-      const newPartMeta = await maintenance.newPartMeta({
+      const newPartMeta = await metaController.new({
         ...req.body,
         pid: req.body.pid
       })
 
       // update the default part meta
-      const newPart = await maintenance.editPart({
+      const newPart = await partController.edit({
         ...req.body,
         defaultPmid: newPartMeta.pmid
       })
@@ -60,7 +60,7 @@ router.post(
       imgPath = `${imgPath}/${req.files.image.name}`
 
       await req.files.image.mv(imgPath)
-      await maintenance.editPartMetaPath(newPartMeta.pmid, imgPath)
+      await metaController.editPath(newPartMeta.pmid, imgPath)
 
       res.send(newPart)
     } catch (err) {
@@ -77,7 +77,7 @@ router.put(
   async (req, res, next) => {
     try {
       // edit the part in the database.
-      const editedPart = await maintenance.editPart(req.body)
+      const editedPart = await partController.edit(req.body)
       res.send(editedPart)
     } catch (err) {
       next(new Errors.InternalServerError(err.message))

@@ -13,15 +13,15 @@ const schemas = require('../validation_schemas/shoe_schemas')
 const sys = require('../utils/system')
 const Errors = require('../utils/errors')
 
-const getters = require('../database/getters')
-const maintenance = require('../database/maintenance')
+const shoeController = require('../database/shoe')
+const partController = require('../database/part')
 
 const router = express.Router()
 
 // handle request to get all shoes
 router.get('/shoes', auth.verifyToken, async (req, res, next) => {
   try {
-    const shoes = await getters.getShoes()
+    const shoes = await shoeController.getAll()
     res.send(shoes)
   } catch (err) {
     next(err)
@@ -32,7 +32,7 @@ router.get('/shoes', auth.verifyToken, async (req, res, next) => {
 router.get('/shoes/available', async (req, res, next) => {
   try {
     // get only shoes with the isReady flag set to true
-    const shoes = await getters.getAvailableShoes()
+    const shoes = await shoeController.getAvailable()
     res.send(shoes)
   } catch (err) {
     next(err)
@@ -49,7 +49,7 @@ router.post(
   async (req, res, next) => {
     try {
       // create the new shoe in the db and make a preliminary path based off of the resulting UID
-      const newShoe = await maintenance.newShoe(req.body)
+      const newShoe = await shoeController.new(req.body)
       let svgPath = `${sys.shoePath}/${newShoe.sid}`
 
       // make the new directory and make sure there is nothing already in it.
@@ -59,7 +59,7 @@ router.post(
       // update the path with the filename and write the file to the path.
       svgPath = `${svgPath}/${req.files.file.name}`
       await req.files.file.mv(svgPath)
-      await maintenance.editShoePath(newShoe.sid, svgPath)
+      await shoeController.editPath(newShoe.sid, svgPath)
       newShoe.svgPath = svgPath
 
       const partQueries = []
@@ -74,7 +74,7 @@ router.post(
           for (let i = 0; i < parsedSvg.children[0].children.length; i += 1) {
             // list of part queries
             partQueries.push(
-              maintenance.newPart({
+              partController.new({
                 sid: newShoe.sid,
                 htmlId: parsedSvg.children[0].children[i].attributes.id,
                 friendlyName: parsedSvg.children[0].children[i].attributes.id,
@@ -92,7 +92,7 @@ router.post(
         }
       } catch (err) {
         // if there is an error with the svg format, delete all traces of the shoe.
-        const deletedPath = await maintenance.removeShoe(newShoe.sid)
+        const deletedPath = await shoeController.delete(newShoe.sid)
         await exec(`rm -rf $(dirname -- ${deletedPath})`)
         throw new Error('The svg file is formatted incorrectly.')
       }
@@ -111,7 +111,7 @@ router.put(
   async (req, res, next) => {
     try {
       // edit the shoe in the database
-      const editedShoe = await maintenance.editShoe(req.body)
+      const editedShoe = await shoeController.edit(req.body)
       res.send(editedShoe)
     } catch (err) {
       next(new Errors.InternalServerError(err.message))
@@ -126,7 +126,7 @@ router.delete(
   async (req, res, next) => {
     try {
       // apply deletion to database
-      const deletedPath = await maintenance.removeShoe(req.query.sid)
+      const deletedPath = await shoeController.delete(req.query.sid)
       await exec(`rm -rf $(dirname -- ${deletedPath})`)
       res.send()
     } catch (err) {

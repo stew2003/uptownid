@@ -21,21 +21,6 @@ export const mutations = {
 
   REMOVE_OPTION(state, deletedOid) {
     state.all = state.all.filter((option) => option.oid !== deletedOid)
-  },
-
-  PARSE_ROWS(state) {
-    state.rows = {}
-    for (let i = 0; i < state.all.length; i++) {
-      if (state.rows[state.all[i].row] !== undefined) {
-        state.rows[state.all[i].row].length += 1
-      } else {
-        state.rows[state.all[i].row] = { length: 1, curIndex: 0 }
-      }
-    }
-  },
-
-  INCREMENT_INDEX(state, row) {
-    state.rows[row].curIndex += 1
   }
 }
 
@@ -85,6 +70,7 @@ export const actions = {
   async reorder({ commit, state }) {
     try {
       await this.$axios.put('/options/reorder', state.all)
+      return
     } catch (err) {
       throw err
     }

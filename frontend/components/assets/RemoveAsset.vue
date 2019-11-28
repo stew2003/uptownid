@@ -27,7 +27,7 @@ export default {
     type: {
       required: true,
       validator(val) {
-        return ['option', 'shoe'].includes(val)
+        return ['option', 'shoe', 'ring'].includes(val)
       }
     }
   },
@@ -44,6 +44,8 @@ export default {
           return this.$store.state.options.all
         case 'shoe':
           return this.$store.state.shoes.all
+        case 'ring':
+          return this.$store.state.rings.all
         default:
           return []
       }
@@ -62,6 +64,9 @@ export default {
               break
             case 'shoe':
               await this.$store.dispatch('shoes/remove_shoe', this.removeId)
+              break
+            case 'ring':
+              await this.$store.dispatch('rings/remove_ring', this.removeId)
               break
             default:
               break

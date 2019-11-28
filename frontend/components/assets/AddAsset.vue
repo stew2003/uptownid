@@ -7,7 +7,7 @@
       <v-card-text>
         <v-container fluid>
           <v-row>
-            <v-col cols="12" :md="`${type === 'option' ? 11 : 12}`">
+            <v-col cols="12" :md="`${type === 'option' ? 8 : 12}`">
               <v-text-field
                 v-model="friendlyName"
                 :prepend-icon="icon"
@@ -15,16 +15,12 @@
                 :label="`${title} Name`"
               ></v-text-field>
             </v-col>
-            <v-col v-if="type === 'option'" cols="12" md="1">
-              <v-text-field
-                v-model="row"
-                :rules="rowRules"
-                label="Row"
-              ></v-text-field>
+            <v-col v-if="type === 'option'" cols="12" md="4">
+              <AssetSelect v-model="rid" type="ring" :rules="ringSelectRules" />
             </v-col>
           </v-row>
           <v-row>
-            <v-col cols="12">
+            <v-col v-if="isFile === true" cols="12">
               <v-file-input
                 v-model="file"
                 :rules="fileRules"
@@ -47,13 +43,18 @@
 </template>
 
 <script>
+import AssetSelect from '@/components/utils/AssetSelect.vue'
+
 export default {
   name: 'AddAsset',
+  components: {
+    AssetSelect
+  },
   props: {
     type: {
       required: true,
       validator(val) {
-        return ['option', 'shoe'].includes(val)
+        return ['option', 'shoe', 'ring'].includes(val)
       }
     }
   },
@@ -62,7 +63,7 @@ export default {
       friendlyName: '',
       file: null,
       filePreview: '',
-      row: 0,
+      rid: null,
       nameRules: [(v) => !!v || `${this.title} name is required`],
       fileRules: [
         (v) => !!v || 'File is required',
@@ -70,10 +71,11 @@ export default {
           (v !== null && v.type === this.mimeType) ||
           'File must have proper extension'
       ],
-      rowRules: [
+      ringRules: [
         (v) => !!v || `Row # is required`,
         (v) => parseInt(v) <= 5 || 'There is a maximum of 5 rows'
-      ]
+      ],
+      ringSelectRules: [(v) => !!v || `Ring selection is required`]
     }
   },
   computed: {
@@ -90,6 +92,8 @@ export default {
           return 'mdi-eyedropper-variant'
         case 'shoe':
           return 'mdi-shoe-formal'
+        case 'ring':
+          return 'mdi-checkbox-blank-circle-outline'
       }
     },
     tile() {
@@ -104,6 +108,13 @@ export default {
         return 72
       } else {
         return 36
+      }
+    },
+    isFile() {
+      if (this.type === 'ring') {
+        return false
+      } else {
+        return true
       }
     }
   },
@@ -133,13 +144,14 @@ export default {
               .split(' ')
               .join('_'),
             friendlyName: this.friendlyName,
-            file: this.file,
-            row: this.row !== 0 ? this.row : undefined
+            ...(this.file !== null && { file: this.file }),
+            ...(this.rid !== null && { rid: this.rid })
           })
           this.$emit('add-asset')
           this.$refs.addForm.reset()
           this.file = null
         } catch (err) {
+          console.log(err)
           this.$nuxt.error({
             message: err.response.data.message,
             statusCode: err.response.status

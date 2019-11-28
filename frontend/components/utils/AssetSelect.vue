@@ -12,7 +12,12 @@
   >
     <template v-slot:selection="{ item }">
       <v-list-item-avatar :size="size" :tile="tile">
-        <ServerImage :contain="contain" :src="item[imageKey]" />
+        <ServerImage
+          v-if="type !== 'ring'"
+          :contain="contain"
+          :src="item[imageKey]"
+        />
+        <v-icon v-else>mdi-checkbox-blank-circle-outline</v-icon>
       </v-list-item-avatar>
       <v-list-item-content justify-center>
         <v-list-item-title v-if="hasName" class="subheading">
@@ -22,7 +27,12 @@
     </template>
     <template v-slot:item="{ item }">
       <v-list-item-avatar :size="size" :tile="tile">
-        <ServerImage :contain="contain" :src="item[imageKey]" />
+        <ServerImage
+          v-if="type !== 'ring'"
+          :contain="contain"
+          :src="item[imageKey]"
+        />
+        <v-icon v-else>mdi-checkbox-blank-circle-outline</v-icon>
       </v-list-item-avatar>
       <v-list-item-content justify-center>
         <v-list-item-title v-if="hasName" class="subheading">
@@ -45,7 +55,7 @@ export default {
     type: {
       required: true,
       validator(val) {
-        return ['option', 'shoe', 'partMeta'].includes(val)
+        return ['option', 'shoe', 'partMeta', 'ring'].includes(val)
       }
     },
     value: {
@@ -91,6 +101,14 @@ export default {
         data.tile = false
         data.size = '36px'
         break
+      case 'ring':
+        data.selectValue = 'rid'
+        data.imageKey = ''
+        data.title = 'Ring'
+        data.hasName = true
+        data.contain = false
+        data.tile = false
+        data.size = '25px'
     }
     data.id = this.value
     return data
@@ -104,6 +122,8 @@ export default {
           return this.$store.state.shoes.all
         case 'partMeta':
           return this.$store.state.partMeta.all
+        case 'ring':
+          return this.$store.state.rings.all
         default:
           return []
       }

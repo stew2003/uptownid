@@ -10,8 +10,7 @@ const schemas = require('../validation_schemas/option_schemas')
 
 const sys = require('../utils/system')
 const auth = require('../middleware/auth')
-const getters = require('../database/getters')
-const maintenance = require('../database/maintenance')
+const optionController = require('../database/option')
 const Errors = require('../utils/errors')
 
 const router = express.Router()
@@ -21,10 +20,10 @@ router.get('/options', async (req, res, next) => {
   try {
     // if the user is trying to get all the options associated with a part
     if (req.query.pid) {
-      const options = await getters.getOptionsByPid(req.query.pid)
+      const options = await optionController.getByPart(req.query.pid)
       res.send(options)
     } else {
-      const options = await getters.getOptions()
+      const options = await optionController.getAll()
       res.send(options)
     }
   } catch (err) {
@@ -42,7 +41,7 @@ router.post(
   async (req, res, next) => {
     try {
       // create the new option in the db and make a preliminary path based off of the resulting UID
-      const result = await maintenance.newOption(req.body)
+      const result = await optionController.new(req.body)
       let iconPath = `${sys.optionIconPath}/${result.oid}`
 
       // make the new directory and make sure there is nothing already in it.
@@ -52,7 +51,7 @@ router.post(
       // update the path with filename and write the file to the path.
       iconPath = `${iconPath}/${req.files.file.name}`
       await req.files.file.mv(iconPath)
-      await maintenance.editOptionPath(result.oid, iconPath)
+      await optionController.editPath(result.oid, iconPath)
       result.iconPath = iconPath
 
       res.send(result)
@@ -67,7 +66,7 @@ router.put('/options/reorder', auth.verifyToken, async (req, res, next) => {
   try {
     const asyncStatements = []
     for (let i = 0; i < req.body.length; i += 1) {
-      asyncStatements.push(maintenance.editOptionOrder(req.body[i].oid, i))
+      asyncStatements.push(optionController.editOrder(req.body[i].oid, i))
     }
     await Promise.all(asyncStatements)
     res.send()
@@ -84,7 +83,7 @@ router.delete(
   async (req, res, next) => {
     try {
       // apply deletion
-      const deletedPath = await maintenance.removeOption(req.query.oid)
+      const deletedPath = await optionController.delete(req.query.oid)
       await exec(`rm -rf $(dirname -- ${deletedPath})`)
       res.send()
     } catch (err) {

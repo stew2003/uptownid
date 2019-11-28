@@ -12,8 +12,7 @@ const schemas = require('../validation_schemas/partMeta_schemas')
 const sys = require('../utils/system')
 const Errors = require('../utils/errors')
 
-const getters = require('../database/getters')
-const maintenance = require('../database/maintenance')
+const metaController = require('../database/partMeta')
 
 const router = express.Router()
 
@@ -21,16 +20,14 @@ const router = express.Router()
 router.get('/partMeta', async (req, res, next) => {
   try {
     if (req.query.pid && req.query.oid) {
-      const partMeta = await getters.getPartMetaByKeys(req.query)
+      const partMeta = await metaController.getByKeys(req.query)
       res.send(partMeta)
       return
     }
 
     if (req.query.pid) {
-      const partMeta = await getters.getPartMetaByPid(req.query.pid)
-      const defaultPartMeta = await getters.getDefaultPartMetaByPid(
-        req.query.pid
-      )
+      const partMeta = await metaController.getByPart(req.query.pid)
+      const defaultPartMeta = await metaController.getDefault(req.query.pid)
       res.send({ partMeta, defaultPartMeta })
       return
     }
@@ -46,7 +43,7 @@ router.get('/partMeta', async (req, res, next) => {
 // handle request to get all the default part meta associated with a specific shoe
 router.get('/partMeta/default', async (req, res, next) => {
   try {
-    const defaultPartMeta = await getters.getDefaultPartMetaBySid(req.query.sid)
+    const defaultPartMeta = await metaController.getDefaults(req.query.sid)
     res.send(defaultPartMeta)
   } catch (err) {
     next(err)
@@ -63,7 +60,7 @@ router.post(
   async (req, res, next) => {
     try {
       // create the part meta with the posted information
-      const newPartMeta = await maintenance.newPartMeta(req.body)
+      const newPartMeta = await metaController.new(req.body)
 
       // create the path to the image
       let imgPath = `${sys.shoePath}/${newPartMeta.sid}/${newPartMeta.pid}/${newPartMeta.pmid}`
@@ -75,7 +72,7 @@ router.post(
       // update the path with the filename and write the file to the path.
       imgPath = `${imgPath}/${req.files.image.name}`
       await req.files.image.mv(imgPath)
-      await maintenance.editPartMetaPath(newPartMeta.pmid, imgPath)
+      await metaController.editPath(newPartMeta.pmid, imgPath)
       newPartMeta.imgPath = imgPath
 
       res.send(newPartMeta)
@@ -94,7 +91,7 @@ router.put(
   validate('files', schemas.editPng),
   async (req, res, next) => {
     try {
-      const editedPartMeta = await maintenance.editPartMeta(req.body)
+      const editedPartMeta = await metaController.edit(req.body)
 
       // create the path to the image
       let imgPath = `${sys.shoePath}/${editedPartMeta.sid}/${editedPartMeta.pid}/${editedPartMeta.pmid}`
@@ -119,7 +116,7 @@ router.put(
         }
       }
 
-      await maintenance.editPartMetaPath(editedPartMeta.pmid, imgPath)
+      await metaController.editPath(editedPartMeta.pmid, imgPath)
       editedPartMeta.imgPath = imgPath
 
       res.send(editedPartMeta)
@@ -137,7 +134,7 @@ router.delete(
   async (req, res, next) => {
     try {
       // apply deletion
-      const deletedPath = await maintenance.removePartMeta(req.query.pmid)
+      const deletedPath = await metaController.delete(req.query.pmid)
       await exec(`rm -rf $(dirname -- ${deletedPath})`)
       res.send()
     } catch (err) {
