@@ -8,12 +8,19 @@ const newRing = Joi.object()
   })
   .required()
 
-const editRing = Joi.array().items(
+const editRingOrder = Joi.array().items(
   Joi.object().keys({
     rid: global.idSchema,
     position: Joi.number().min(0)
   })
 )
+
+const editRing = Joi.object().keys({
+  rid: global.idSchema,
+  strictName: global.strictNameSchema,
+  friendlyName: global.friendlyNameSchema
+})
+
 const deleteRing = Joi.object()
   .keys({
     rid: global.idSchema
@@ -22,6 +29,7 @@ const deleteRing = Joi.object()
 
 module.exports = {
   newRing,
+  editRingOrder,
   editRing,
   deleteRing
 }

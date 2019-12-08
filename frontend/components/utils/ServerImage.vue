@@ -17,7 +17,7 @@ export default {
   },
   computed: {
     path() {
-      return `http://localhost:8080/${this.src.replace('/app/', '')}`
+      return `http://localhost/api/v1/${this.src.replace('/app/', '')}`
     }
   }
 }

@@ -1,5 +1,7 @@
 <template>
   <v-app dark>
+    <Snackbar />
+
     <v-navigation-drawer v-model="drawer" fixed disable-resize-watcher app>
       <v-list>
         <v-list-item to="/" nuxt>
@@ -50,9 +52,12 @@
 </template>
 
 <script>
-const Cookie = process.client ? require('js-cookie') : undefined
+import Snackbar from '@/components/utils/Snackbar.vue'
 
 export default {
+  components: {
+    Snackbar
+  },
   data() {
     return {
       title: 'UptownID Lab',
@@ -79,7 +84,6 @@ export default {
   methods: {
     async logout() {
       await this.$auth.logout()
-      Cookie.remove('admin')
       this.$router.push('/')
     }
   }

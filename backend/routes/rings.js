@@ -34,11 +34,26 @@ router.post(
   }
 )
 
+// handle request to edit a ring
+router.put(
+  '/ring',
+  auth.verifyToken,
+  validate('body', schemas.editRing),
+  async (req, res, next) => {
+    try {
+      const editedRing = await ringController.edit(req.body)
+      res.send(editedRing)
+    } catch (err) {
+      next(err)
+    }
+  }
+)
+
 // handle request to edit the order of the rings
 router.put(
   '/rings/redorder',
   auth.verifyToken,
-  validate('body', schemas.editRing),
+  validate('body', schemas.editRingOrder),
   async (req, res, next) => {
     try {
       const asyncStatements = []
@@ -60,7 +75,7 @@ router.delete(
   validate('query', schemas.deleteRing),
   async (req, res, next) => {
     try {
-      await ringController.delete(req.query)
+      await ringController.delete(req.query.rid)
       res.send()
     } catch (err) {
       next(err)

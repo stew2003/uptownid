@@ -1,0 +1,46 @@
+<template>
+  <div
+    :style="
+      `position: absolute; left: 50%; top: ${top}%; transform: translateY(-${230 *
+        scale}px) translate(-50%, -50%);`
+    "
+  >
+    <h1 :style="`font-size: ${65 * scale}px;`">{{ friendlyName }}</h1>
+  </div>
+</template>
+
+<script>
+export default {
+  props: {
+    scale: {
+      type: Number,
+      default: 1
+    },
+    top: {
+      type: Number,
+      default: 50
+    },
+    oid: {
+      type: Number,
+      required: true
+    }
+  },
+  data() {
+    return {
+      friendlyName: ''
+    }
+  },
+  watch: {
+    oid: {
+      handler(curOid) {
+        this.friendlyName = this.$store.state.options.all.find(
+          (el) => el.oid === curOid
+        ).friendlyName
+      },
+      immediate: true
+    }
+  }
+}
+</script>
+
+<style></style>

@@ -151,7 +151,6 @@ export default {
           this.$refs.addForm.reset()
           this.file = null
         } catch (err) {
-          console.log(err)
           this.$nuxt.error({
             message: err.response.data.message,
             statusCode: err.response.status

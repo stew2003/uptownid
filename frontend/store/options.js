@@ -13,10 +13,20 @@ export const mutations = {
   ADD_OPTION(state, option) {
     state.all.push({
       oid: option.oid,
+      rid: option.rid,
       friendlyName: option.friendlyName,
       strictName: option.strictName,
       iconPath: option.iconPath
     })
+  },
+
+  EDIT_OPTION(state, editedOption) {
+    for (let i = 0; i < state.all.length; i++) {
+      if (state.all[i].oid === editedOption.oid) {
+        state.all.splice(i, 1, editedOption)
+        break
+      }
+    }
   },
 
   REMOVE_OPTION(state, deletedOid) {
@@ -32,6 +42,17 @@ export const actions = {
       })
       commit('ADD_OPTION', newOption)
       return
+    } catch (err) {
+      throw err
+    }
+  },
+
+  async edit_option({ commit }, option) {
+    try {
+      const editedOption = await this.$axios.$put('/option', formData(option), {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      })
+      commit('EDIT_OPTION', editedOption)
     } catch (err) {
       throw err
     }
@@ -67,12 +88,19 @@ export const actions = {
     }
   },
 
-  async reorder({ commit, state }) {
+  async reorder({ commit }, options) {
     try {
-      await this.$axios.put('/options/reorder', state.all)
+      const orderedOptions = await this.$axios.put('/options/reorder', options)
+      commit('SET_OPTIONS', orderedOptions.data)
       return
     } catch (err) {
       throw err
     }
+  }
+}
+
+export const getters = {
+  getByRid: (state) => (rid) => {
+    return state.all.filter((option) => option.rid === rid)
   }
 }

@@ -42,7 +42,7 @@ router.post(
     try {
       // create the new option in the db and make a preliminary path based off of the resulting UID
       const result = await optionController.new(req.body)
-      let iconPath = `${sys.optionIconPath}/${result.oid}`
+      let iconPath = `${sys.optionIconPath}/${result.rid}/${result.oid}`
 
       // make the new directory and make sure there is nothing already in it.
       await fs.mkdir(iconPath, { recursive: true, mode: 0o770 })
@@ -61,19 +61,71 @@ router.post(
   }
 )
 
-// handle request to re-order the options
-router.put('/options/reorder', auth.verifyToken, async (req, res, next) => {
-  try {
-    const asyncStatements = []
-    for (let i = 0; i < req.body.length; i += 1) {
-      asyncStatements.push(optionController.editOrder(req.body[i].oid, i))
+// handle request to edit a specific action
+router.put(
+  '/option',
+  auth.verifyToken,
+  fileUpload(),
+  validate('body', schemas.editOption),
+  validate('files', schemas.editIcon),
+  async (req, res, next) => {
+    try {
+      const editedOption = await optionController.edit(req.body)
+
+      // create the path to the image
+      let iconPath = `${sys.optionIconPath}/${editedOption.rid}/${editedOption.oid}`
+      await fs.mkdir(iconPath, { recursive: true, mode: 0o770 })
+
+      // if a new files is uploaded
+      if (req.files && req.files.file) {
+        // make the new directory and make sure there is nothing already in it.
+        await exec(`rm -rf ${iconPath}/*`)
+
+        // update the path with the filename and write the file to the path.
+        iconPath = `${iconPath}/${req.files.file.name}`
+        await req.files.file.mv(iconPath)
+      }
+      // if the image is already somewhere in the system
+      else if (req.body.file) {
+        // eslint-disable-next-line no-useless-escape
+        iconPath = `${iconPath}/${req.body.file.replace(/^.*[\\\/]/, '')}`
+
+        // if the image has moved
+        if (iconPath !== req.body.file) {
+          await fs.copyFile(req.body.file, iconPath)
+          await exec(`rm -rf $(dirname -- ${req.body.file})`)
+        }
+      }
+
+      await optionController.editPath(editedOption.oid, iconPath)
+      editedOption.iconPath = iconPath
+
+      res.send(editedOption)
+    } catch (err) {
+      next(new Errors.InternalServerError(err.message))
     }
-    await Promise.all(asyncStatements)
-    res.send()
-  } catch (err) {
-    next(new Errors.InternalServerError(err.message))
   }
-})
+)
+
+// handle request to re-order the options
+router.put(
+  '/options/reorder',
+  auth.verifyToken,
+  validate('body', schemas.editOptionOrder),
+  async (req, res, next) => {
+    try {
+      const asyncStatements = []
+      for (let i = 0; i < req.body.length; i += 1) {
+        asyncStatements.push(optionController.editOrder(req.body[i].oid, i))
+      }
+      await Promise.all(asyncStatements)
+      const options = await optionController.getAll()
+      res.send(options)
+    } catch (err) {
+      next(new Errors.InternalServerError(err.message))
+    }
+  }
+)
 
 // handle request to remove an existing option
 router.delete(

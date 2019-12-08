@@ -20,6 +20,24 @@ module.exports = {
     }
   },
 
+  // edit the name of a ring
+  edit: async ({ rid, strictName, friendlyName }) => {
+    try {
+      const editedRing = await pool.query(
+        'UPDATE Rings SET strictName = ?, friendlyName = ? WHERE rid = ?; SELECT * FROM Rings WHERE rid = ?;',
+        [strictName, friendlyName, rid, rid]
+      )
+      // if the new ring does not exist
+      if (!editedRing[1][0]) {
+        throw new Error('The ring wa snot edited correctly')
+      }
+
+      return editedRing[1][0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
   // edit the order of the rings
   editOrder: async (rid, position) => {
     try {
@@ -58,10 +76,8 @@ module.exports = {
   // get all of the rings
   getAll: async () => {
     try {
-      const options = await pool.query(
-        'SELECT * FROM Rings ORDER BY position ASC;'
-      )
-      return options
+      const rings = await pool.query('SELECT * FROM Rings ORDER BY rid;')
+      return rings
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
     }

@@ -15,6 +15,15 @@ export const mutations = {
     })
   },
 
+  EDIT_RING(state, ring) {
+    for (let i = 0; i < state.all.length; i++) {
+      if (state.all[i].rid === ring.rid) {
+        state.all.splice(i, 1, ring)
+        break
+      }
+    }
+  },
+
   REMOVE_RING(state, deletedRid) {
     state.all = state.all.filter((ring) => ring.rid !== deletedRid)
   }
@@ -25,6 +34,16 @@ export const actions = {
     try {
       const newRing = await this.$axios.$post('/ring', ring)
       commit('ADD_RING', newRing)
+      return
+    } catch (err) {
+      throw err
+    }
+  },
+
+  async edit_ring({ commit }, ring) {
+    try {
+      const editedRing = await this.$axios.$put('/ring', ring)
+      commit('EDIT_RING', editedRing)
       return
     } catch (err) {
       throw err

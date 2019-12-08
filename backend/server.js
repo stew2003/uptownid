@@ -36,7 +36,6 @@ app.use('/', authRoutes)
 // create an error middleware!
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
-  console.log('Hello')
   console.error(err)
   res.status(err.status).send({ error: err, message: err.message })
 })
