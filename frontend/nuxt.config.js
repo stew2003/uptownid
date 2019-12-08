@@ -58,7 +58,7 @@ export default {
     browserBaseURL:
       process.env.NODE_ENV === 'development'
         ? 'http://localhost/api/v1'
-        : 'http://wwww.uptownidlab.com/api/v1'
+        : 'http://api.uptownidlab.com'
   },
 
   /*
