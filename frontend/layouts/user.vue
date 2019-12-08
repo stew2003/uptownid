@@ -3,13 +3,13 @@
     <v-content class="background font">
       <v-row class="nav font" justify="center">
         <v-col cols="4" class="pl-3 text-center">
-          <nuxt-link to="/gallery" exact>GALLERY</nuxt-link>
+          <nuxt-link to="/admin" exact>ADMIN</nuxt-link>
         </v-col>
         <v-col cols="3" class="text-center">
-          <nuxt-link to="/" exact>LAB</nuxt-link>
+          <nuxt-link to="/admin/editor" exact>LAB</nuxt-link>
         </v-col>
         <v-col cols="4" class="pr-3 text-center">
-          <nuxt-link to="/faq" exact>FAQ</nuxt-link>
+          <nuxt-link to="/" exact>HOME</nuxt-link>
         </v-col>
       </v-row>
       <nuxt />

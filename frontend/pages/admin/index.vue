@@ -11,6 +11,9 @@
         <v-btn to="/admin/shoe/edit" class="info" nuxt>
           Edit Shoe
         </v-btn>
+        <v-btn to="/admin/editor" class="info" nuxt>
+          Beta Editor
+        </v-btn>
       </v-col>
     </v-row>
   </v-container>

@@ -1,81 +1,95 @@
 <template>
-  <v-container fluid style="height: 100%;">
-    <Editor />
-    <!-- <v-btn class="success" @click="download">Download</v-btn> -->
-  </v-container>
+  <div class="container">
+    <div class="ring">
+      <img class="icon" :src="require('~/assets/waiting/blacck.png')" />
+      <img class="icon" :src="require('~/assets/waiting/white.png')" />
+      <img class="icon" :src="require('~/assets/waiting/grey.png')" />
+      <img class="icon" :src="require('~/assets/waiting/red.png')" />
+      <img class="icon" :src="require('~/assets/waiting/orange.png')" />
+      <img class="icon" :src="require('~/assets/waiting/yellow.png')" />
+      <img class="icon" :src="require('~/assets/waiting/slime.png')" />
+      <img class="icon" :src="require('~/assets/waiting/green.png')" />
+      <img class="icon" :src="require('~/assets/waiting/mint.png')" />
+      <img class="icon" :src="require('~/assets/waiting/turq.png')" />
+      <img class="icon" :src="require('~/assets/waiting/babyblue.png')" />
+      <img class="icon" :src="require('~/assets/waiting/blue.png')" />
+      <img class="icon" :src="require('~/assets/waiting/purple.png')" />
+      <img class="icon" :src="require('~/assets/waiting/pink.png')" />
+      <img class="icon" :src="require('~/assets/waiting/babypink.png')" />
+    </div>
+    <div class="center">
+      <h1>Coming Soon</h1>
+      <img id="logo" :src="require('~/assets/waiting/uptownidicon.png')" />
+    </div>
+  </div>
 </template>
+
 <script>
-import domtoimage from 'dom-to-image'
-import { saveAs } from 'file-saver'
-import Editor from '@/components/editor/Editor.vue'
-
 export default {
-  layout: 'user',
-  components: {
-    Editor
-  },
-  data() {
-    return {
-      step: 0,
-      sid: 0,
-      curPid: 0,
-      curOid: 0,
-      scale: 2 / 3,
-      selectRules: [(v) => !!v || 'Selection is required']
-    }
-  },
-  async fetch({ store, error }) {
-    try {
-      store.commit('parts/SET_SAVED_PARTS', [])
-      store.commit('partMeta/SET_PART_META', [])
-      store.commit('options/SET_OPTIONS', [])
+  layout: 'waiting',
+  mounted() {
+    const setup = function(n, r, theta, offset) {
+      const icons = document.getElementsByClassName('icon')
+      for (let i = 0; i < icons.length; i++) {
+        const x = r * Math.cos(theta[i] + offset)
+        const y = r * Math.sin(theta[i] + offset)
 
-      await store.dispatch('rings/get_rings')
-      await store.dispatch('shoes/get_available_shoes')
-      await store.dispatch('shoes/set_shoe', store.state.shoes.all[0].sid)
-    } catch (err) {
-      error({
-        message: err.response.data.message,
-        statusCode: err.response.status
-      })
-    }
-  },
-  methods: {
-    async selectShoe() {
-      if (this.$refs.selectShoe.validate()) {
-        try {
-          await this.$store.dispatch('shoes/set_shoe', this.sid)
-          this.step = 1
-        } catch (err) {
-          this.$nuxt.error({
-            message: err.response.data.message,
-            statusCode: err.response.status
-          })
-        }
+        // translate the element
+        icons[i].style.webkitTransform = icons[i].style.transform =
+          'translate(-50%, -50%) translate(' + x + 'vmin, ' + y + 'vmin)'
       }
-    },
-    partClick(payload) {
-      this.curPid = payload.pid
-      this.curOid = payload.oid
-    },
-    async replaceMeta(oid) {
-      await this.$store.dispatch('partMeta/replace_part_meta', {
-        pid: this.curPid,
-        oid
-      })
-    },
-    download() {
-      domtoimage.toBlob(document.getElementById('editor')).then(function(blob) {
-        saveAs(blob, 'uptownid.png')
-      })
+      setTimeout(function() {
+        console.log('Uigg')
+        setup(n, r, theta, (offset += 0.005))
+      }, 10)
     }
+
+    const generate = function(n, r) {
+      console.log('Number of icons: ' + n)
+      const theta = []
+      const frags = 360 / n
+      for (let i = 0; i <= n; i++) {
+        theta.push((frags / 180) * i * Math.PI)
+      }
+      setup(n, r, theta, 0)
+    }
+
+    generate(document.getElementsByClassName('icon').length, 40)
   }
 }
 </script>
 
 <style scoped>
-.activeIcon {
-  filter: drop-shadow(0 0 0.5rem rgb(57, 167, 204));
-  -webkit-filter: drop-shadow(0 0 0.5rem rgb(57, 167, 204));
+.container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8vmin;
+  height: 8vmin;
+}
+
+.center {
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+h1 {
+  font-family: Futura, Trebuchet MS, Arial, sans-serif;
+  font-size: 6vmin;
+  margin: 0;
+}
+
+#logo {
+  width: 20vmin;
+  height: 20vmin;
 }
 </style>
