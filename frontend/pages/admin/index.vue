@@ -21,6 +21,6 @@
 
 <script>
 export default {
-  middleware: ['verify', 'auth']
+  middleware: ['auth', 'verify']
 }
 </script>

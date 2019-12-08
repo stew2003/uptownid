@@ -45,7 +45,6 @@ export default {
     }
 
     const generate = function(n, r) {
-      console.log('Number of icons: ' + n)
       const theta = []
       const frags = 360 / n
       for (let i = 0; i <= n; i++) {

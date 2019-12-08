@@ -65,7 +65,7 @@ import AssetSelect from '@/components/utils/AssetSelect.vue'
 import Parts from '@/components/parts/Parts.vue'
 
 export default {
-  middleware: ['verify', 'auth'],
+  middleware: ['auth', 'verify'],
   components: {
     AssetSelect,
     Parts

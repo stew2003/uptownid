@@ -1,0 +1,95 @@
+version: "3.3"
+
+services:
+  proxy:
+    container_name: proxy_uptownid
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile-prod
+    restart: unless-stopped
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - ./nginx/production:/etc/nginx/conf.d
+      - ./nginx/production/certbot/conf:/etc/letsencrypt
+      - ./nginx/production/certbot/www:/var/www/certbot
+    networks:
+      - web
+    command: '/bin/sh -c ''while :; do sleep 6h & wait $${!}; nginx -s reload; done & nginx -g "daemon off;"'''
+  certbot:
+    container_name: certbot_uptownid
+    image: certbot/certbot
+    restart: unless-stopped
+    volumes:
+      - ./nginx/production/certbot/conf:/etc/letsencrypt
+      - ./nginx/production/certbot/www:/var/www/certbot
+    networks:
+      - web
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+
+  mysql:
+    container_name: mysql_uptownid
+    image: mysql:5.7
+    environment:
+      MYSQL_USER: ${MYSQL_PROD_USER}
+      MYSQL_PASSWORD: ${MYSQL_PROD_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_PROD_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PROD_ROOT_PASSWORD}
+    expose:
+      - 3306
+    restart: always
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/create_db.sql:/docker-entrypoint-initdb.d/create_db.sql
+      - ./database/insert_db.sql:/docker-entrypoint-initdb.d/insert_db.sql
+    networks:
+      - internal
+
+  api:
+    container_name: api_uptownid
+    links:
+      - mysql
+    build:
+      context: ./backend
+      dockerfile: Dockerfile-prod
+    environment:
+      NODE_ENV: production
+      MYSQL_USER: ${MYSQL_PROD_USER}
+      MYSQL_PASSWORD: ${MYSQL_PROD_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_PROD_DATABASE}
+      MYSQL_HOST_IP: mysql
+      SESSION_SECRET: ${SESSION_SECRET}
+      PORT: ${API_PORT}
+      HOST: ${API_HOST}
+    expose:
+      - 8080
+    command: npm run start
+    networks:
+      - internal
+      - web
+
+  frontend:
+    container_name: frontend_uptownid
+    links:
+      - api
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile-prod
+    environment:
+      NUXT_PORT: 3000
+      NUXT_HOST: 0.0.0.0
+      NODE_ENV: production
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+    expose:
+      - 3000
+    command: npm run start
+    networks:
+      - web
+
+volumes:
+  mysql_data:
+
+networks:
+  internal:
+  web:

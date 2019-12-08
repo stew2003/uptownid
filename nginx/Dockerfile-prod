@@ -1,0 +1,4 @@
+FROM nginx:latest
+
+#copy custom nginx config optimizations
+COPY ./nginx.prod.conf /etc/nginx/nginx.conf

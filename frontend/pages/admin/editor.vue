@@ -8,7 +8,7 @@ import Editor from '@/components/editor/Editor.vue'
 
 export default {
   layout: 'user',
-  middleware: ['verify', 'auth'],
+  middleware: ['auth', 'verify'],
   components: {
     Editor
   },
