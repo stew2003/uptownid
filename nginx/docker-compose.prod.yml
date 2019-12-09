@@ -1,4 +1,4 @@
-version: '3.3'
+version: "3"
 
 services:
   proxy:
@@ -17,6 +17,7 @@ services:
     networks:
       - web
     command: '/bin/sh -c ''while :; do sleep 6h & wait $${!}; nginx -s reload; done & nginx -g "daemon off;"'''
+
   certbot:
     container_name: certbot
     image: certbot/certbot

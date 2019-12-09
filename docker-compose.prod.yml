@@ -1,4 +1,4 @@
-version: "3.3"
+version: "3"
 
 services:
   proxy:
@@ -49,8 +49,6 @@ services:
 
   api:
     container_name: api
-    links:
-      - mysql
     build:
       context: ./backend
       dockerfile: Dockerfile-prod
@@ -66,14 +64,14 @@ services:
     expose:
       - 8080
     command: npm run start
+    depends_on:
+      - mysql
     networks:
       - internal
       - web
 
   frontend:
     container_name: frontend
-    links:
-      - api
     build:
       context: ./frontend
       dockerfile: Dockerfile-prod
@@ -85,6 +83,8 @@ services:
     expose:
       - 3000
     command: npm run start
+    depends_on:
+      - api
     networks:
       - web
 
