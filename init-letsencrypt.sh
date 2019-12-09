@@ -85,4 +85,4 @@ for domain in "${domains[@]}"; do
 done
 
 echo "### Reloading nginx ..."
-docker-compose -f docker-compose.$1.yml exec proxy_uptownid nginx -s reload
+docker-compose -f docker-compose.$1.yml exec proxy nginx -s reload
