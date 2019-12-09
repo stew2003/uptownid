@@ -2,7 +2,7 @@ version: "3.3"
 
 services:
   proxy:
-    container_name: proxy_uptownid
+    container_name: proxy
     build:
       context: ./nginx
       dockerfile: Dockerfile-prod
@@ -19,7 +19,7 @@ services:
     command: '/bin/sh -c ''while :; do sleep 6h & wait $${!}; nginx -s reload; done & nginx -g "daemon off;"'''
 
   certbot:
-    container_name: certbot_uptownid
+    container_name: certbot
     image: certbot/certbot
     restart: unless-stopped
     volumes:
@@ -30,7 +30,7 @@ services:
     entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
 
   mysql:
-    container_name: mysql_uptownid
+    container_name: mysql
     image: mysql:5.7
     environment:
       MYSQL_USER: ${MYSQL_PROD_USER}
@@ -48,7 +48,7 @@ services:
       - internal
 
   api:
-    container_name: api_uptownid
+    container_name: api
     links:
       - mysql
     build:
@@ -71,7 +71,7 @@ services:
       - web
 
   frontend:
-    container_name: frontend_uptownid
+    container_name: frontend
     links:
       - api
     build:
