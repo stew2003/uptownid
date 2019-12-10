@@ -4,7 +4,7 @@ die () {
     exit 1
 }
 
-[ "$#" -ge 2 ] || die "usage: init-letsencrypt.sh [staging | production] [email] <domain1 domain2 ...>"
+[ "$#" -ge 2 ] || die "usage: init-letsencrypt.sh [staging | prod] [email] <domain1 domain2 ...>"
 
 domains=(${@:3})
 rsa_key_size=4096
