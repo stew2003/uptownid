@@ -1,4 +1,0 @@
-FROM nginx:1.15
-
-#copy custom nginx config optimizations
-COPY ./nginx.prod.conf /etc/nginx/nginx.conf
