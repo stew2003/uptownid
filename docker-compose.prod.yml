@@ -48,7 +48,7 @@ services:
       - api
     build:
       context: ./frontend
-      dockerfile: Dockerfile-dev
+      dockerfile: Dockerfile-prod
     environment:
       NUXT_PORT: 3000
       NUXT_HOST: 0.0.0.0
