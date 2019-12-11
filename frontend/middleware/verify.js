@@ -1,5 +1,6 @@
 export default async function({ app, error }) {
   try {
+    console.log(app.$axios)
     await app.$axios.$get('/verify')
     return
   } catch (err) {
