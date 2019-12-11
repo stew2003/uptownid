@@ -55,13 +55,13 @@ export default {
    */
   axios: {
     baseURL:
-      process.env.NODE_ENV === 'production'
-        ? 'https://api:8080'
+      process.env.NODE_ENV === 'development'
+        ? 'http://api:8080'
         : 'https://api:8080',
     browserBaseURL:
       process.env.NODE_ENV === 'development'
-        ? 'https://localhost/api/v1'
-        : 'http://api.uptownidlab.com',
+        ? 'http://localhost/api/v1'
+        : 'https://uptownidlab.com/api/v1',
     https: process.env.NODE_ENV === 'production'
   },
 
