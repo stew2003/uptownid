@@ -60,25 +60,15 @@ services:
       - web
     command: npm run dev
 
-  ngnix:
-    container_name: nginx
-    depends_on:
-      - api
-      - frontend
-    restart: always
-    ports:
-      - 80:80
-    networks:
-      - web
   nginx:
     image: nginx:mainline-alpine
     container_name: nginx
     restart: unless-stopped
     volumes:
-      - web-root:/var/www/html
-      - ./nginx/nginx.prod.conf:/etc/nginx/conf.d/default.conf
-      - certbot-etc:/etc/letsencrypt
-      - certbot-var:/var/lib/letsencrypt
+      - ./nginx/prod:/etc/nginx/conf.d
+      - ./nginx/prod/nginx.prod.conf:/etc/nginx/conf.d/default.cong
+      - ./nginx/prod/certbot/conf:/etc/letsencrypt
+      - ./nginx/prod/certbot/www:/var/www/certbot
     depends_on:
       - api
       - frontend
@@ -86,29 +76,19 @@ services:
       - 80:80
     networks:
       - web
+
   certbot:
     image: certbot/certbot
     container_name: certbot
     volumes:
-      - certbot-etc:/etc/letsencrypt
-      - certbot-var:/var/lib/letsencrypt
-      - web-root:/var/www/html
+      - ./nginx/prod/certbot/conf:/etc/letsencrypt
+      - ./nginx/prod/certbot/www:/var/www/certbot
     depends_on:
       - nginx
-    command: certonly --webroot --webroot-path=/var/www/html --email stewshadow@gmail.com --agree-tos --no-eff-email --staging -d uptownidlab.com  -d www.uptownidlab.com
+    command: certonly --webroot --webroot-path=/var/www/certbot --email stewshadow@gmail.com --agree-tos --no-eff-email --staging -d uptownidlab.com  -d www.uptownidlab.com
 
 volumes:
   mysql_data:
-
-volumes:
-  certbot-etc:
-  certbot-var:
-  web-root:
-    driver: local
-    driver_opts:
-      type: none
-      device: /home/uptownid/uptownid/backend/static/
-      o: bind
 
 networks:
   web:
