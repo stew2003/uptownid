@@ -17,7 +17,7 @@ export default {
   },
   computed: {
     path() {
-      return `http://localhost/api/v1/${this.src.replace('/app/', '')}`
+      return `${this.$axios.defaults.baseURL}/${this.src.replace('/app/', '')}`
     }
   }
 }

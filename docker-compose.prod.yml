@@ -37,6 +37,9 @@ services:
       HOST: ${API_HOST}
     expose:
       - 8080
+    restart: always
+    volumes:
+      - ./backend/static:/app/static
     networks:
       - web
       - internal
@@ -52,13 +55,13 @@ services:
     environment:
       NUXT_PORT: 3000
       NUXT_HOST: 0.0.0.0
-      NODE_ENV: development
+      NODE_ENV: production
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
     expose:
       - 3000
     networks:
       - web
-    command: npm run dev
+    command: npm run start
 
   nginx:
     image: nginx:mainline-alpine
@@ -68,26 +71,26 @@ services:
       - ./nginx/prod:/etc/nginx/conf.d
       - ./nginx/prod/certbot/conf:/etc/letsencrypt
       - ./nginx/prod/certbot/www:/var/www/certbot
-      # - ./dhparam:/etc/ssl/certs #round 3
+      - ./dhparam:/etc/ssl/certs #round 3
     depends_on:
       - api
       - frontend
     ports:
       - 80:80
-      # - 443:443 #round 3
+      - 443:443 #round 3
     networks:
       - web
 
-  certbot:
-    image: certbot/certbot
-    container_name: certbot
-    volumes:
-      - ./nginx/prod/certbot/conf:/etc/letsencrypt
-      - ./nginx/prod/certbot/www:/var/www/certbot
-    depends_on:
-      - nginx
-    command: certonly --webroot --webroot-path=/var/www/certbot --email stewshadow@gmail.com --agree-tos --no-eff-email --staging -d uptownidlab.com  -d www.uptownidlab.com
-    # command: certonly --webroot --webroot-path=/var/www/certbot --email stewshadow@gmail.com --agree-tos --no-eff-email --force-renewal -d uptownidlab.com  -d www.uptownidlab.com #round 2
+#  certbot:
+#    image: certbot/certbot
+#    container_name: certbot
+#    volumes:
+#      - ./nginx/prod/certbot/conf:/etc/letsencrypt
+#      - ./nginx/prod/certbot/www:/var/www/certbot
+#    depends_on:
+#      - nginx
+#    # command: certonly --webroot --webroot-path=/var/www/certbot --email stewshadow@gmail.com --agree-tos --no-eff-email --staging -d uptownidlab.com  -d www.uptownidlab.com
+#    command: certonly --webroot --webroot-path=/var/www/certbot --email stewshadow@gmail.com --agree-tos --no-eff-email --force-renewal -d uptownidlab.com -d www.uptownidlab.com -d api.uptownidlab.com #round 2
 
 volumes:
   mysql_data:

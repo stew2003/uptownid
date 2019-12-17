@@ -51,7 +51,7 @@ router.post(
       // create the new shoe in the db and make a preliminary path based off of the resulting UID
       const newShoe = await shoeController.new(req.body)
       let svgPath = `${sys.shoePath}/${newShoe.sid}`
-
+      console.log(svgPath)
       // make the new directory and make sure there is nothing already in it.
       await fs.mkdir(svgPath, { recursive: true, mode: 0o770 })
       await exec(`rm -rf ${svgPath}/*`)

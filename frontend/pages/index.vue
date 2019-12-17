@@ -39,7 +39,6 @@ export default {
           'translate(-50%, -50%) translate(' + x + 'vmin, ' + y + 'vmin)'
       }
       setTimeout(function() {
-        console.log('Uigg')
         setup(n, r, theta, (offset += 0.005))
       }, 10)
     }

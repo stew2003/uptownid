@@ -25,7 +25,7 @@ export default {
       immediate: true,
       async handler(src) {
         const content = await this.$axios.$get(
-          `http://localhost:8080/${this.src.replace('/app/', '')}`
+          `/${this.src.replace('/app/', '')}`
         )
         if (this.id) {
           const parsedSvg = await parse(content)

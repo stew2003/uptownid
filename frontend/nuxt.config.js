@@ -1,4 +1,5 @@
 import colors from 'vuetify/es5/util/colors'
+import credentials from './credentials.js'
 
 export default {
   mode: 'universal',
@@ -54,15 +55,8 @@ export default {
    ** See https://axios.nuxtjs.org/options
    */
   axios: {
-    baseURL:
-      process.env.NODE_ENV === 'development'
-        ? 'http://api:8080'
-        : 'https://api:8080',
-    browserBaseURL:
-      process.env.NODE_ENV === 'development'
-        ? 'http://localhost/api/v1'
-        : 'https://uptownidlab.com/api/v1',
-    https: process.env.NODE_ENV === 'production'
+    baseURL: 'http://api:8080',
+    browserBaseURL: 'https://uptownidlab.com/api/v1'
   },
 
   /*
@@ -71,7 +65,7 @@ export default {
   auth: {
     strategies: {
       google: {
-        client_id: process.env.GOOGLE_CLIENT_ID
+        client_id: credentials.GOOGLE_CLIENT_ID
       }
     },
     redirect: {

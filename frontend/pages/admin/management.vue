@@ -16,7 +16,7 @@ import RingItem from '@/components/rings/RingItem.vue'
 import AddRing from '@/components/rings/dialogs/AddRing.vue'
 
 export default {
-  middleware: ['auth', 'verify'],
+  middleware: ['verify', 'auth'],
   components: {
     RingItem,
     AddRing

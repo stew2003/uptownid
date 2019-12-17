@@ -8,7 +8,6 @@ const verifyToken = async (req, res, next) => {
   try {
     // isolate the token
     token = req.headers.authorization.replace('Bearer ', '')
-
     // try and find an admin who has logged in with this token before
     await adminController.getByToken(token)
     next()

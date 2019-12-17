@@ -4,6 +4,12 @@
 backend/static/option_icons
 backend/static/shoes
 
+#dhaparam key
+dhparam/*
+
+#certbot certificates
+nginx/prod/certbot
+
 ### Node template
 # Logs
 logs
