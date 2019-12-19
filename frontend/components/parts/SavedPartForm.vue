@@ -6,7 +6,7 @@
     <v-list-item-action>
       <v-dialog v-model="dialog" max-width="800px">
         <template v-slot:activator="{ on }">
-          <v-btn class="success" @click="setMeta" v-on="on">Edit Part</v-btn>
+          <v-btn @click="setMeta" v-on="on" class="success">Edit Part</v-btn>
         </template>
         <v-tabs v-model="tab">
           <v-tab>
@@ -26,8 +26,8 @@
                       <v-col cols="12">
                         <v-text-field
                           v-model="friendlyName"
-                          prepend-icon="mdi-pencil"
                           :rules="nameRules"
+                          prepend-icon="mdi-pencil"
                           label="Part Name"
                         ></v-text-field>
                       </v-col>
@@ -35,8 +35,8 @@
                     <v-row>
                       <AssetSelect
                         v-model="defaultPmid"
-                        type="partMeta"
                         :rules="selectRules"
+                        type="partMeta"
                       />
                     </v-row>
                   </v-form>
@@ -44,7 +44,7 @@
               </v-card-text>
               <v-card-actions class="grey lighten-2">
                 <v-spacer></v-spacer>
-                <v-btn class="success" @click="submitEditPart"
+                <v-btn @click="submitEditPart" class="success"
                   >Save Edits</v-btn
                 >
               </v-card-actions>

@@ -36,9 +36,11 @@ export default {
   /*
    ** Nuxt.js dev-modules
    */
-  devModules: [
+  buildModules: [
     // Doc: https://github.com/nuxt-community/eslint-module
     '@nuxtjs/eslint-module',
+    // Doc: https://github.com/nuxt-community/stylelint-module
+    '@nuxtjs/stylelint-module',
     '@nuxtjs/vuetify'
   ],
   /*
@@ -47,6 +49,8 @@ export default {
   modules: [
     // Doc: https://axios.nuxtjs.org/usage
     '@nuxtjs/axios',
+    // Doc: https://github.com/nuxt-community/dotenv-module
+    '@nuxtjs/dotenv',
     '@nuxtjs/auth'
   ],
   /*
@@ -58,9 +62,8 @@ export default {
     browserBaseURL:
       process.env.NODE_ENV === 'development'
         ? 'http://localhost/api/v1'
-        : 'http://wwww.uptownidlab.com/api/v1'
+        : 'https://wwww.uptownidlab.com/api/v1'
   },
-
   /*
    ** Auth module configuration
    */

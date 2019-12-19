@@ -15,8 +15,8 @@
               <v-col cols="12" sm="7">
                 <v-text-field
                   v-model="friendlyName"
-                  prepend-icon="mdi-eyedropper-variant"
                   :rules="nameRules"
+                  prepend-icon="mdi-eyedropper-variant"
                   label="Option Name"
                 >
                 </v-text-field>
@@ -24,8 +24,8 @@
               <v-col cols="12" sm="5">
                 <AssetSelect
                   v-model="ridData"
-                  type="ring"
                   :rules="ringSelectRules"
+                  type="ring"
                 />
               </v-col>
             </v-row>
@@ -49,9 +49,9 @@
           </v-card-text>
           <v-divider></v-divider>
           <v-card-actions>
-            <v-btn color="error" text @click="dialog = false">Close</v-btn>
+            <v-btn @click="dialog = false" color="error" text>Close</v-btn>
             <v-spacer></v-spacer>
-            <v-btn color="success" text @click="newOption">Save</v-btn>
+            <v-btn @click="newOption" color="success" text>Save</v-btn>
           </v-card-actions>
         </v-form>
 

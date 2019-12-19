@@ -3,14 +3,14 @@
     <v-card-title class="grey lighten-2">
       <div>{{ heading }}</div>
       <v-spacer></v-spacer>
-      <v-btn v-if="step === 1" class="success" @click="edit">Edit</v-btn>
+      <v-btn v-if="step === 1" @click="edit" class="success">Edit</v-btn>
     </v-card-title>
     <v-card-text>
       <v-container v-if="step === 0">
         <v-form ref="selectShoe" lazy-validation>
           <v-row>
             <v-col cols="12">
-              <AssetSelect v-model="sid" type="shoe" :rules="selectRules" />
+              <AssetSelect v-model="sid" :rules="selectRules" type="shoe" />
             </v-col>
           </v-row>
         </v-form>
@@ -22,8 +22,8 @@
             <v-col cols="12">
               <v-text-field
                 v-model="friendlyName"
-                prepend-icon="mdi-shoe-formal"
                 :rules="nameRules"
+                prepend-icon="mdi-shoe-formal"
                 label="Shoe Name"
               ></v-text-field>
             </v-col>
@@ -50,12 +50,12 @@
       </v-container>
     </v-card-text>
     <v-card-actions class="grey lighten-2">
-      <v-btn v-if="step > 0" class="error" @click="step -= 1">Back</v-btn>
+      <v-btn v-if="step > 0" @click="step -= 1" class="error">Back</v-btn>
       <v-spacer></v-spacer>
       <!-- eslint-disable-next-line prettier/prettier -->
-      <v-btn v-if="step === 0" class="success" @click="selectShoe">Select Shoe</v-btn>
-      <v-btn v-if="step === 1" class="success" @click="step++">Next</v-btn>
-      <v-btn v-if="step === 2" class="success" @click="step = 0">Done</v-btn>
+      <v-btn v-if="step === 0" @click="selectShoe" class="success">Select Shoe</v-btn>
+      <v-btn v-if="step === 1" @click="step++" class="success">Next</v-btn>
+      <v-btn v-if="step === 2" @click="step = 0" class="success">Done</v-btn>
     </v-card-actions>
   </v-card>
 </template>

@@ -7,7 +7,7 @@
       <v-card-text>
         <v-container fluid>
           <v-row>
-            <v-col cols="12" :md="`${type === 'option' ? 8 : 12}`">
+            <v-col :md="`${type === 'option' ? 8 : 12}`" cols="12">
               <v-text-field
                 v-model="friendlyName"
                 :prepend-icon="icon"
@@ -16,7 +16,7 @@
               ></v-text-field>
             </v-col>
             <v-col v-if="type === 'option'" cols="12" md="4">
-              <AssetSelect v-model="rid" type="ring" :rules="ringSelectRules" />
+              <AssetSelect v-model="rid" :rules="ringSelectRules" type="ring" />
             </v-col>
           </v-row>
           <v-row>
@@ -32,11 +32,11 @@
         </v-container>
       </v-card-text>
       <v-card-actions>
-        <v-avatar :size="size" class="ml-2" :tile="tile">
+        <v-avatar :size="size" :tile="tile" class="ml-2">
           <v-img :src="filePreview" alt="preview" contain></v-img>
         </v-avatar>
         <v-spacer></v-spacer>
-        <v-btn class="success" @click="submitNew">New {{ title }}</v-btn>
+        <v-btn @click="submitNew" class="success">New {{ title }}</v-btn>
       </v-card-actions>
     </v-form>
   </v-card>

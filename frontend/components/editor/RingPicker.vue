@@ -8,11 +8,11 @@
     <v-row align-content="center" justify="center">
       <div style="display: flex;">
         <v-btn
+          @click="prev"
           text
           large
           style="margin: auto; margin-right: 0;"
           color="#cac6c7"
-          @click="prev"
         >
           <v-icon>mdi-chevron-left</v-icon>
         </v-btn>
@@ -30,11 +30,11 @@
       </div>
       <div style="display: flex;">
         <v-btn
+          @click="next"
           text
           large
           style="margin: auto; margin-left: 0;"
           color="#cac6c7"
-          @click="next"
         >
           <v-icon>mdi-chevron-right</v-icon>
         </v-btn>

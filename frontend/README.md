@@ -1,6 +1,6 @@
-# uptownid-frontend
+# test
 
-> The frontend server for www.uptownidlab.com
+> This is a test
 
 ## Build Setup
 

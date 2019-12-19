@@ -14,8 +14,8 @@
             <v-col cols="12">
               <v-text-field
                 v-model="friendlyName"
-                prepend-icon="mdi-checkbox-blank-circle-outline"
                 :rules="nameRules"
+                prepend-icon="mdi-checkbox-blank-circle-outline"
                 label="Ring Name"
               >
               </v-text-field>
@@ -24,9 +24,9 @@
         </v-card-text>
         <v-divider></v-divider>
         <v-card-actions>
-          <v-btn color="error" text @click="dialog = false">Close</v-btn>
+          <v-btn @click="dialog = false" color="error" text>Close</v-btn>
           <v-spacer></v-spacer>
-          <v-btn color="success" text @click="newRing">Save</v-btn>
+          <v-btn @click="newRing" color="success" text>Save</v-btn>
         </v-card-actions>
       </v-form>
     </v-card>

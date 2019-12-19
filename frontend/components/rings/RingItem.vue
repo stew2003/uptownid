@@ -17,7 +17,7 @@
           />
         </draggable>
         <v-list-item>
-          <NewOption style="margin:auto;" :rid="ring.rid" />
+          <NewOption :rid="ring.rid" style="margin: auto;" />
         </v-list-item>
       </v-list>
     </v-card>
