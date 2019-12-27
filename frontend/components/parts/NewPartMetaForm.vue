@@ -78,15 +78,20 @@ export default {
     SvgImage
   },
   data() {
+    const defaults = this.$store.state.partMeta.defaultPartMeta
+      ? {
+          imgX: this.$store.state.partMeta.defaultPartMeta.imgX,
+          imgY: this.$store.state.partMeta.defaultPartMeta.imgY,
+          imgWidth: this.$store.state.partMeta.defaultPartMeta.imgWidth,
+          price: this.$store.state.partMeta.defaultPartMeta.price
+        }
+      : { imgX: 0, imgY: 0, imgWidth: 50, price: 0 }
     return {
       dialog: false,
       pid: this.$store.state.parts.curPart.pid,
       oid: 0,
-      imgX: this.$store.state.partMeta.defaultPartMeta.imgX,
-      imgY: this.$store.state.partMeta.defaultPartMeta.imgY,
-      imgWidth: this.$store.state.partMeta.defaultPartMeta.imgWidth,
+      ...defaults,
       image: null,
-      price: this.$store.state.partMeta.defaultPartMeta.price,
       imgPreview: '',
       selectRules: [(v) => !!v || 'Selection is required'],
       imgRules: [

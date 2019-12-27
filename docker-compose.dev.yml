@@ -62,7 +62,7 @@ services:
     ports:
       - 3000:3000
     volumes:
-      - ./frontend:/app
+      - ./frontend:/app:rw
     command: npm run dev
 
   ngnix:
