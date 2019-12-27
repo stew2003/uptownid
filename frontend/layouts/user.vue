@@ -67,6 +67,7 @@ export default {
     font-size: 40px;
   }
 }
+
 @media screen and (min-width: 950px) {
   .nav {
     font-size: 60px;

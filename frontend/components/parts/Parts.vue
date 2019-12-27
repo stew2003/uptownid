@@ -5,6 +5,7 @@
     </v-card-title>
     <v-card-text>
       <v-list>
+        <!-- eslint-disable-next-line vue/require-component-is -->
         <component
           :is="componentName"
           v-for="part in parts"
@@ -23,7 +24,9 @@ import SavedPartForm from '@/components/parts/SavedPartForm.vue'
 export default {
   name: 'Parts',
   components: {
+    // eslint-disable-next-line vue/no-unused-components
     UnsavedPartForm,
+    // eslint-disable-next-line vue/no-unused-components
     SavedPartForm
   },
   props: {

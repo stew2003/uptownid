@@ -1,21 +1,21 @@
 <template>
   <div
     :style="
-      `position: absolute; left: 50%; top: ${top}%; transform: translate(-50%, -50%); transform:`
+      `position: absolute; left: 50%; top: ${top}%; transform: translate(-50%, -50%);`
     "
   >
     <div
       id="editor"
-      :style="`height:auto; width:${600 * scale}px; position:relative;`"
+      :style="`height: auto; width:${600 * scale}px; position: relative;`"
       @click="svgClick"
     >
       <ServerImage
         v-for="meta in partMeta"
         :id="`${meta.htmlId}-img`"
         :key="meta.pmid"
-        class="shoeImg"
         :src="meta.imgPath"
         :style="style(meta)"
+        class="shoeImg"
       />
       <SvgImage
         :src="$store.state.shoes.curShoe.svgPath"

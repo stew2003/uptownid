@@ -8,7 +8,7 @@
     <v-list-item-action>
       <v-dialog v-model="dialog" max-width="800px">
         <template v-slot:activator="{ on }">
-          <v-btn class="success" v-on="on">Configure Part</v-btn>
+          <v-btn v-on="on" class="success">Configure Part</v-btn>
         </template>
         <v-card>
           <v-card-title class="grey lighten-2">
@@ -21,8 +21,8 @@
                   <v-col cols="12">
                     <v-text-field
                       v-model="friendlyName"
-                      prepend-icon="mdi-pencil"
                       :rules="nameRules"
+                      prepend-icon="mdi-pencil"
                       label="Part Name"
                     ></v-text-field>
                   </v-col>
@@ -31,8 +31,8 @@
                   <v-col cols="12">
                     <AssetSelect
                       v-model="defaultPartMeta.oid"
-                      type="option"
                       :rules="selectRules"
+                      type="option"
                     />
                   </v-col>
                 </v-row>
@@ -40,9 +40,9 @@
                   <v-col cols="12">
                     <v-text-field
                       v-model="defaultPartMeta.price"
+                      :rules="priceRules"
                       prepend-icon="mdi-currency-usd"
                       label="Baseline Price"
-                      :rules="priceRules"
                       type="number"
                     ></v-text-field>
                   </v-col>
@@ -59,7 +59,7 @@
                 </v-row>
                 <v-row justify="center">
                   <div
-                    style="height:auto; width:600px; position:relative; display:flex;"
+                    style="height: auto; width: 600px; position: relative; display: flex;"
                   >
                     <SvgImage
                       :id="part.htmlId"
@@ -83,7 +83,7 @@
           </v-card-text>
           <v-card-actions class="grey lighten-2">
             <v-spacer></v-spacer>
-            <v-btn class="success" @click="submitNewPart">New Part</v-btn>
+            <v-btn @click="submitNewPart" class="success">New Part</v-btn>
           </v-card-actions>
         </v-card>
       </v-dialog>

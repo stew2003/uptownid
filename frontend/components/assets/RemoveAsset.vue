@@ -9,7 +9,7 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn class="error" @click="submitRemove">Remove {{ title }}</v-btn>
+        <v-btn @click="submitRemove" class="error">Remove {{ title }}</v-btn>
       </v-card-actions>
     </v-form>
   </v-card>

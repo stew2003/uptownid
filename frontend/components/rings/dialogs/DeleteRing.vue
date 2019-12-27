@@ -14,9 +14,9 @@
       </v-card-text>
       <v-divider></v-divider>
       <v-card-actions>
-        <v-btn color="error" text @click="dialog = false">No</v-btn>
+        <v-btn @click="dialog = false" color="error" text>No</v-btn>
         <v-spacer></v-spacer>
-        <v-btn color="success" text @click="deleteRing">Yes</v-btn>
+        <v-btn @click="deleteRing" color="success" text>Yes</v-btn>
       </v-card-actions>
 
       <v-overlay :value="loading" absolute>

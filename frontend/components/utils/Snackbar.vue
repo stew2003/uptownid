@@ -1,7 +1,7 @@
 <template>
   <v-snackbar v-model="showing" :timeout="2000" :color="color" top>
     <span class="white--text">{{ message }} </span>
-    <v-btn color="white" text @click="snackbar = false">Close</v-btn>
+    <v-btn @click="snackbar = false" color="white" text>Close</v-btn>
   </v-snackbar>
 </template>
 

@@ -4,8 +4,8 @@
       <v-col cols="12">
         <AddAsset
           v-if="step === 0"
-          type="shoe"
           @add-asset="$store.commit('shoes/INCREMENT_ADD_STEP')"
+          type="shoe"
         />
         <v-card v-if="step >= 1">
           <v-card-title class="grey lighten-2">
@@ -28,7 +28,7 @@
             </v-card-text>
             <v-card-actions class="grey lighten-2">
               <v-spacer></v-spacer>
-              <v-btn class="success" @click="next">Next</v-btn>
+              <v-btn @click="next" class="success">Next</v-btn>
             </v-card-actions>
           </template>
           <template v-if="step == 2">
@@ -36,23 +36,23 @@
               <v-form ref="isReady" lazy-validation>
                 <v-switch
                   v-model="isReady"
-                  label="Is this shoe ready to sell?"
                   :rules="switchRules"
+                  label="Is this shoe ready to sell?"
                 ></v-switch>
               </v-form>
             </v-card-text>
             <v-card-actions class="grey lighten-2">
               <v-spacer></v-spacer>
-              <v-btn class="success" @click="finish">Done</v-btn>
+              <v-btn @click="finish" class="success">Done</v-btn>
             </v-card-actions>
           </template>
         </v-card>
       </v-col>
     </v-row>
 
-    <v-snackbar v-model="snackbar" color="error" :top="true">
+    <v-snackbar v-model="snackbar" :top="true" color="error">
       {{ snackbarText }}
-      <v-btn dark text @click="snackbar = false">
+      <v-btn @click="snackbar = false" dark text>
         Close
       </v-btn>
     </v-snackbar>

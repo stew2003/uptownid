@@ -6,9 +6,9 @@
     :item-value="selectValue"
     :label="`${title} Name`"
     :disabled="disabled"
+    @input="change"
     dense
     solo
-    @input="change"
   >
     <template v-slot:selection="{ item }">
       <v-list-item-avatar :size="size" :tile="tile">

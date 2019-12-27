@@ -12,7 +12,7 @@
     <v-list-item-action>
       <v-dialog v-model="dialog" max-width="800px">
         <template v-slot:activator="{ on }">
-          <v-btn class="success" v-on="on">Edit Meta</v-btn>
+          <v-btn v-on="on" class="success">Edit Meta</v-btn>
         </template>
         <v-card>
           <v-card-text>
@@ -22,9 +22,9 @@
                   <v-col cols="12">
                     <AssetSelect
                       v-model="oid"
-                      type="option"
                       :rules="selectRules"
                       :disabled="true"
+                      type="option"
                     />
                   </v-col>
                 </v-row>
@@ -32,9 +32,9 @@
                   <v-col cols="12">
                     <v-text-field
                       v-model="price"
+                      :rules="priceRules"
                       prepend-icon="mdi-currency-usd"
                       label="Baseline Price"
-                      :rules="priceRules"
                       type="number"
                     ></v-text-field>
                   </v-col>
@@ -51,7 +51,7 @@
                 </v-row>
                 <v-row justify="center">
                   <div
-                    style="height:auto; width:600px; position:relative; display:flex;"
+                    style="height: auto; width: 600px; position: relative; display: flex;"
                   >
                     <SvgImage
                       :id="id"
@@ -78,9 +78,9 @@
             </v-container>
           </v-card-text>
           <v-card-actions class="grey lighten-2">
-            <v-btn class="error" @click="deletePartMeta">Delete Meta</v-btn>
+            <v-btn @click="deletePartMeta" class="error">Delete Meta</v-btn>
             <v-spacer></v-spacer>
-            <v-btn class="success" @click="editPartMeta">Save Edits</v-btn>
+            <v-btn @click="editPartMeta" class="success">Save Edits</v-btn>
           </v-card-actions>
         </v-card>
       </v-dialog>

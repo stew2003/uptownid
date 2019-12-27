@@ -11,16 +11,16 @@
           <v-form ref="newMeta" lazy-validation>
             <v-row>
               <v-col cols="12">
-                <AssetSelect v-model="oid" type="option" :rules="selectRules" />
+                <AssetSelect v-model="oid" :rules="selectRules" type="option" />
               </v-col>
             </v-row>
             <v-row>
               <v-col cols="12">
                 <v-text-field
                   v-model="price"
+                  :rules="priceRules"
                   prepend-icon="mdi-currency-usd"
                   label="Baseline Price"
-                  :rules="priceRules"
                   type="number"
                 ></v-text-field>
               </v-col>
@@ -37,7 +37,7 @@
             </v-row>
             <v-row justify="center">
               <div
-                style="height:auto; width:600px; position:relative; display:flex;"
+                style="height: auto; width: 600px; position: relative; display: flex;"
               >
                 <SvgImage
                   :id="id"
@@ -61,7 +61,7 @@
       </v-card-text>
       <v-card-actions class="grey lighten-2">
         <v-spacer></v-spacer>
-        <v-btn class="success" @click="newPartMeta">New Meta</v-btn>
+        <v-btn @click="newPartMeta" class="success">New Meta</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -78,15 +78,20 @@ export default {
     SvgImage
   },
   data() {
+    const defaults = this.$store.state.partMeta.defaultPartMeta
+      ? {
+          imgX: this.$store.state.partMeta.defaultPartMeta.imgX,
+          imgY: this.$store.state.partMeta.defaultPartMeta.imgY,
+          imgWidth: this.$store.state.partMeta.defaultPartMeta.imgWidth,
+          price: this.$store.state.partMeta.defaultPartMeta.price
+        }
+      : { imgX: 0, imgY: 0, imgWidth: 50, price: 0 }
     return {
       dialog: false,
       pid: this.$store.state.parts.curPart.pid,
       oid: 0,
-      imgX: this.$store.state.partMeta.defaultPartMeta.imgX,
-      imgY: this.$store.state.partMeta.defaultPartMeta.imgY,
-      imgWidth: this.$store.state.partMeta.defaultPartMeta.imgWidth,
+      ...defaults,
       image: null,
-      price: this.$store.state.partMeta.defaultPartMeta.price,
       imgPreview: '',
       selectRules: [(v) => !!v || 'Selection is required'],
       imgRules: [

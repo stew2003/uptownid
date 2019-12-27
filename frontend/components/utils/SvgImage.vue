@@ -1,6 +1,6 @@
 <template>
   <!-- eslint-disable vue/no-v-html -->
-  <span style="width: 100%;" v-html="content" />
+  <span v-html="content" style="width: 100%;" />
 </template>
 
 <script>
