@@ -81,7 +81,6 @@ export default {
     return {
       dialog: false,
       loading: false,
-      snackbar: false,
       friendlyName: '',
       nameRules: [(v) => !!v || 'Option name is required'],
       ridData: this.rid,

@@ -1,14 +1,16 @@
 <template>
-  <v-dialog v-model="dialog" max-width="800px">
-    <template v-slot:activator="{ on }">
-      <v-btn v-on="on">
-        <v-icon>mdi-plus</v-icon>
-      </v-btn>
-    </template>
-    <v-card>
-      <v-card-text>
-        <v-container>
-          <v-form ref="newMeta" lazy-validation>
+  <div>
+    <v-dialog v-model="dialog" max-width="800px">
+      <template v-slot:activator="{ on }">
+        <v-btn v-on="on" text fab small>
+          <v-icon>mdi-plus</v-icon>
+        </v-btn>
+      </template>
+      <v-card>
+        <v-card-title>New Meta</v-card-title>
+        <v-divider></v-divider>
+        <v-form ref="newMeta" lazy-validation>
+          <v-card-text>
             <v-row>
               <v-col cols="12">
                 <AssetSelect v-model="oid" :rules="selectRules" type="option" />
@@ -56,15 +58,21 @@
                 </vue-draggable-resizable>
               </div>
             </v-row>
-          </v-form>
-        </v-container>
-      </v-card-text>
-      <v-card-actions class="grey lighten-2">
-        <v-spacer></v-spacer>
-        <v-btn @click="newPartMeta" class="success">New Meta</v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
+          </v-card-text>
+          <v-divider></v-divider>
+          <v-card-actions>
+            <v-btn @click="dialog = false" color="error" text>Close</v-btn>
+            <v-spacer></v-spacer>
+            <v-btn @click="newMeta" color="success" text>Save</v-btn>
+          </v-card-actions>
+        </v-form>
+
+        <v-overlay :value="loading" absolute>
+          <v-progress-circular indeterminate size="64"></v-progress-circular>
+        </v-overlay>
+      </v-card>
+    </v-dialog>
+  </div>
 </template>
 
 <script>
@@ -88,6 +96,7 @@ export default {
       : { imgX: 0, imgY: 0, imgWidth: 50, price: 0 }
     return {
       dialog: false,
+      loading: false,
       pid: this.$store.state.parts.curPart.pid,
       oid: 0,
       ...defaults,
@@ -126,9 +135,10 @@ export default {
     }
   },
   methods: {
-    async newPartMeta() {
+    async newMeta() {
       if (this.$refs.newMeta.validate()) {
         try {
+          this.loading = true
           await this.$store.dispatch('partMeta/add_part_meta', {
             pid: this.pid,
             oid: this.oid,
@@ -137,6 +147,12 @@ export default {
             imgWidth: this.imgWidth,
             price: this.price,
             image: this.image
+          })
+          this.loading = false
+          this.dialog = false
+          this.$store.commit('snackbar/SHOW', {
+            message: 'Meta Saved',
+            color: 'success'
           })
           this.$emit('reset')
         } catch (err) {

@@ -4,7 +4,7 @@
     :rules="rules"
     :items="assets"
     :item-value="selectValue"
-    :label="`${title} Name`"
+    :label="label"
     :disabled="disabled"
     @input="change"
     dense
@@ -69,6 +69,10 @@ export default {
     disabled: {
       type: Boolean,
       default: false
+    },
+    label: {
+      type: String,
+      default: ''
     }
   },
   data() {
@@ -77,7 +81,7 @@ export default {
       case 'option':
         data.selectValue = 'oid'
         data.imageKey = 'iconPath'
-        data.title = 'Option'
+        this.label = 'Option'
         data.hasName = true
         data.contain = false
         data.tile = false
@@ -86,7 +90,7 @@ export default {
       case 'shoe':
         data.selectValue = 'sid'
         data.imageKey = 'svgPath'
-        data.title = 'Shoe'
+        this.label = 'Shoe'
         data.hasName = true
         data.contain = true
         data.tile = true
@@ -95,7 +99,7 @@ export default {
       case 'partMeta':
         data.selectValue = 'pmid'
         data.imageKey = 'imgPath'
-        data.title = 'Meta'
+        this.label = 'Meta Name'
         data.hasName = false
         data.contain = true
         data.tile = false
@@ -104,7 +108,7 @@ export default {
       case 'ring':
         data.selectValue = 'rid'
         data.imageKey = ''
-        data.title = 'Ring'
+        this.label = 'Ring Name'
         data.hasName = true
         data.contain = false
         data.tile = false

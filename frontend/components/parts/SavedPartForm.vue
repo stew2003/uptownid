@@ -36,38 +36,38 @@
                       <AssetSelect
                         v-model="defaultPmid"
                         :rules="selectRules"
+                        :label="Default"
                         type="partMeta"
                       />
                     </v-row>
                   </v-form>
                 </v-container>
               </v-card-text>
-              <v-card-actions class="grey lighten-2">
+              <v-divider></v-divider>
+              <v-card-actions>
+                <v-btn @click="dialog = false" text color="error">Close</v-btn>
                 <v-spacer></v-spacer>
-                <v-btn @click="submitEditPart" class="success"
-                  >Save Edits</v-btn
-                >
+                <v-btn @click="submitEditPart" text color="success">
+                  Save Edits
+                </v-btn>
               </v-card-actions>
             </v-card>
           </v-tab-item>
           <v-tab-item>
             <v-card>
               <v-card-text>
-                <v-list>
-                  <EditPartMetaForm
+                <v-list dense>
+                  <MetaItem
                     v-for="meta in partMeta"
-                    :key="meta.pmid"
+                    :key="`editMeta-${meta.pmid}`"
                     :meta="meta"
                   />
                   <v-list-item>
-                    <v-container>
-                      <v-row justify="center">
-                        <NewPartMetaForm
-                          :key="newPartMetaKey"
-                          @reset="newPartMetaKey += 1"
-                        />
-                      </v-row>
-                    </v-container>
+                    <NewMeta
+                      :key="newPartMetaKey"
+                      @reset="newPartMetaKey += 1"
+                      style="margin: auto;"
+                    />
                   </v-list-item>
                 </v-list>
               </v-card-text>
@@ -81,15 +81,15 @@
 
 <script>
 import AssetSelect from '@/components/utils/AssetSelect.vue'
-import EditPartMetaForm from '@/components/parts/EditPartMetaForm.vue'
-import NewPartMetaForm from '@/components/parts/NewPartMetaForm.vue'
+import MetaItem from '@/components/partMeta/MetaItem.vue'
+import NewMeta from '@/components/partMeta/dialogs/NewMeta.vue'
 
 export default {
   name: 'SavedPartsForm',
   components: {
     AssetSelect,
-    EditPartMetaForm,
-    NewPartMetaForm
+    MetaItem,
+    NewMeta
   },
   props: {
     part: {

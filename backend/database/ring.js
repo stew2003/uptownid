@@ -57,6 +57,7 @@ module.exports = {
     try {
       // apply deletion to options table
       await pool.query('DELETE FROM Rings WHERE rid = ?;', [rid])
+
       return
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
