@@ -4,7 +4,8 @@
     :width="600 * scale"
     :style="
       `position: absolute; left: 49.9%; top: ${top}%; transform: translateY(${134 *
-        scale}px) translate(-50%, -50%);`
+        scale -
+        4 * (2 / 3 - scale)}px) translate(-50%, -50%);`
     "
     contain
   ></v-img>

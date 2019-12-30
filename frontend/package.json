@@ -1,7 +1,7 @@
 {
   "name": "test",
   "version": "1.0.0",
-  "description": "This is a test",
+  "description": "Design your own AF1s",
   "author": "Stewart Morris",
   "private": true,
   "scripts": {
