@@ -5,7 +5,7 @@
         scale}px) translate(-50%, -50%);`
     "
   >
-    <h1 :style="`font-size: ${65 * scale}px;`">{{ friendlyName }}</h1>
+    <h1 :style="`font-size: ${50 * scale}px;`">{{ friendlyName }}</h1>
   </div>
 </template>
 

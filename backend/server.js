@@ -3,6 +3,7 @@ const bodyParser = require('body-parser')
 const cookieParser = require('cookie-parser')
 const cors = require('cors')
 
+const adminRoutes = require('./routes/admins')
 const ringRoutes = require('./routes/rings')
 const optionRoutes = require('./routes/options')
 const shoeRoutes = require('./routes/shoes')
@@ -26,6 +27,7 @@ app.use(bodyParser.json())
 app.use(cookieParser())
 
 // configure the router
+app.use('/', adminRoutes)
 app.use('/', ringRoutes)
 app.use('/', optionRoutes)
 app.use('/', shoeRoutes)
