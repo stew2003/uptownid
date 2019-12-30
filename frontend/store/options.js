@@ -1,8 +1,7 @@
 import formData from '@/plugins/FormData'
 
 export const state = () => ({
-  all: [],
-  rows: {}
+  all: []
 })
 
 export const mutations = {
