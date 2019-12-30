@@ -66,7 +66,7 @@ export default {
         {
           title: 'Admins',
           icon: 'mdi-account',
-          to: '/admim/manage/admins'
+          to: '/admin/manage/admins'
         },
         {
           title: 'Options',
