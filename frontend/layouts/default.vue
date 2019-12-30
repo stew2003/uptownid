@@ -64,9 +64,14 @@ export default {
       drawer: false,
       adminItems: [
         {
-          title: 'Color/Material',
+          title: 'Admins',
+          icon: 'mdi-account',
+          to: '/admim/manage/admins'
+        },
+        {
+          title: 'Options',
           icon: 'mdi-settings',
-          to: '/admin/management'
+          to: '/admin/manage/options'
         },
         {
           title: 'Add Shoe',
