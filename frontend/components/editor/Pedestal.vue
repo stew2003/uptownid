@@ -3,7 +3,7 @@
     :src="require('~/assets/shadow.png')"
     :width="600 * scale"
     :style="
-      `position: absolute; left: 49.9%; top: ${top}%; transform: translateY(${135.5 *
+      `position: absolute; left: 49.9%; top: ${top}%; transform: translateY(${134 *
         scale}px) translate(-50%, -50%);`
     "
     contain
