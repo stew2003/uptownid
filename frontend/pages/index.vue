@@ -37,38 +37,13 @@ export default {
         statusCode: err.response.status
       })
     }
-  },
-  methods: {
-    async selectShoe() {
-      if (this.$refs.selectShoe.validate()) {
-        try {
-          await this.$store.dispatch('shoes/set_shoe', this.sid)
-          this.step = 1
-        } catch (err) {
-          this.$nuxt.error({
-            message: err.response.data.message,
-            statusCode: err.response.status
-          })
-        }
-      }
-    },
-    partClick(payload) {
-      this.curPid = payload.pid
-      this.curOid = payload.oid
-    },
-    async replaceMeta(oid) {
-      await this.$store.dispatch('partMeta/replace_part_meta', {
-        pid: this.curPid,
-        oid
-      })
-    }
   }
 }
 </script>
 
 <style scoped>
 .activeIcon {
-  filter: drop-shadow(0 0 0.5rem rgb(57, 167, 204));
-  -webkit-filter: drop-shadow(0 0 0.5rem rgb(57, 167, 204));
+  filter: drop-shadow(0 0 4px rgb(57, 167, 204));
+  -webkit-filter: drop-shadow(0 0 4px rgb(57, 167, 204));
 }
 </style>
