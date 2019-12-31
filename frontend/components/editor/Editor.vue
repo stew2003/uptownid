@@ -64,20 +64,11 @@ export default {
           this.top = 50
           return
         }
+        const widthScale = (3 / 4) * (window.innerWidth / 650)
+        const widthTop = 50 + (650 - window.innerWidth) / 50
 
-        let widthScale = this.scale
-        let widthTop = this.top
-        if (window.innerWidth < 650) {
-          widthScale = (3 / 4) * (window.innerWidth / 650)
-          widthTop = 50 + (650 - window.innerWidth) / 50
-        }
-
-        let heightScale = this.scale
-        let heightTop = this.top
-        if (window.innerHeight < 900) {
-          heightScale = (3 / 4) * (window.innerHeight / 900)
-          heightTop = 50 + (860 - window.innerHeight) / 50
-        }
+        const heightScale = (3 / 4) * (window.innerHeight / 900)
+        const heightTop = 50 + (860 - window.innerHeight) / 50
 
         this.scale = Math.min(widthScale, heightScale)
         this.top = this.scale === widthScale ? widthTop : heightTop
