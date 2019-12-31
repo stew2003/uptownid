@@ -1,7 +1,6 @@
 <template>
   <v-container fluid>
     <Editor />
-    <!-- <v-btn class="success" @click="download">Download</v-btn> -->
   </v-container>
 </template>
 <script>
@@ -40,10 +39,3 @@ export default {
   }
 }
 </script>
-
-<style scoped>
-.activeIcon {
-  filter: drop-shadow(0 0 4px rgb(57, 167, 204));
-  -webkit-filter: drop-shadow(0 0 4px rgb(57, 167, 204));
-}
-</style>
