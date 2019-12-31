@@ -11,16 +11,6 @@ export default {
   components: {
     Editor
   },
-  data() {
-    return {
-      step: 0,
-      sid: 0,
-      curPid: 0,
-      curOid: 0,
-      scale: 2 / 3,
-      selectRules: [(v) => !!v || 'Selection is required']
-    }
-  },
   async fetch({ store, error }) {
     try {
       store.commit('parts/SET_SAVED_PARTS', [])
