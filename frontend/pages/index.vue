@@ -1,12 +1,10 @@
 <template>
-  <v-container fluid style="height: 100%;">
+  <v-container fluid>
     <Editor />
     <!-- <v-btn class="success" @click="download">Download</v-btn> -->
   </v-container>
 </template>
 <script>
-import domtoimage from 'dom-to-image'
-import { saveAs } from 'file-saver'
 import Editor from '@/components/editor/Editor.vue'
 
 export default {
@@ -62,11 +60,6 @@ export default {
       await this.$store.dispatch('partMeta/replace_part_meta', {
         pid: this.curPid,
         oid
-      })
-    },
-    download() {
-      domtoimage.toBlob(document.getElementById('editor')).then(function(blob) {
-        saveAs(blob, 'uptownid.png')
       })
     }
   }

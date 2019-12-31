@@ -10,7 +10,7 @@
       :oid="curOid"
       @replace-meta="replaceMeta"
     />
-    <Total :scale="scale" :top="top" />
+    <!-- <Total :scale="scale" :top="top" /> -->
     <ColorName v-if="curRid != 0" :scale="scale" :top="top" :oid="curOid" />
     <RingPicker v-if="curRid != 0" v-model="curRid" :scale="scale" :top="top" />
   </div>
@@ -21,7 +21,7 @@ import Shoe from '@/components/editor/Shoe.vue'
 import Ring from '@/components/editor/Ring.vue'
 import RingPicker from '@/components/editor/RingPicker.vue'
 import Pedestal from '@/components/editor/Pedestal.vue'
-import Total from '@/components/editor/Total.vue'
+// import Total from '@/components/editor/Total.vue'
 import ColorName from '@/components/editor/ColorName.vue'
 
 export default {
@@ -30,7 +30,7 @@ export default {
     Ring,
     RingPicker,
     Pedestal,
-    Total,
+    // Total,
     ColorName
   },
   data() {

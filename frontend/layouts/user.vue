@@ -76,14 +76,14 @@ export default {
 
 a {
   text-decoration: none;
-  color: #cac6c7;
+  color: #cac6c7 !important;
 }
 
 a:hover {
-  color: #4b4848;
+  color: #4b4848 !important;
 }
 
 .nuxt-link-active {
-  color: #4b4848;
+  color: #4b4848 !important;
 }
 </style>
