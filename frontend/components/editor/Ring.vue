@@ -71,14 +71,14 @@ export default {
       const circleX =
         this.radius *
         this.scale *
-        Math.cos(index * ((2 * Math.PI) / this.options.length))
+        Math.cos(index * ((2 * Math.PI) / this.options.length) - Math.PI / 2)
       return circleX
     },
     circleY(index) {
       const circleY =
         this.radius *
         this.scale *
-        Math.sin(index * ((2 * Math.PI) / this.options.length))
+        Math.sin(index * ((2 * Math.PI) / this.options.length) - Math.PI / 2)
       return circleY
     },
     style(index) {
