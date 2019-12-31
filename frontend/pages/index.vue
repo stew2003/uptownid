@@ -1,5 +1,5 @@
 <template>
-  <v-container fluid style="height: 100%;">
+  <v-container fluid>
     <Editor />
   </v-container>
 </template>
