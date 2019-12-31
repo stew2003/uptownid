@@ -38,7 +38,7 @@ export default {
       curOid: 0,
       curPid: 0,
       curRid: 0,
-      scale: 2 / 3,
+      scale: 3 / 4,
       top: 55
     }
   },
@@ -59,13 +59,28 @@ export default {
     },
     handleResize() {
       if (process.client) {
-        if (window.innerWidth >= 650) {
+        if (window.innerWidth >= 650 && window.innerHeight >= 860) {
           this.scale = 3 / 4
           this.top = 50
-        } else {
-          this.scale = (3 / 4) * (window.innerWidth / 650)
-          this.top = 50 + (650 - window.innerWidth) / 50
+          return
         }
+
+        let widthScale = this.scale
+        let widthTop = this.top
+        if (window.innerWidth < 650) {
+          widthScale = (3 / 4) * (window.innerWidth / 650)
+          widthTop = 50 + (650 - window.innerWidth) / 50
+        }
+
+        let heightScale = this.scale
+        let heightTop = this.top
+        if (window.innerHeight < 900) {
+          heightScale = (3 / 4) * (window.innerHeight / 900)
+          heightTop = 50 + (860 - window.innerHeight) / 50
+        }
+
+        this.scale = Math.min(widthScale, heightScale)
+        this.top = this.scale === widthScale ? widthTop : heightTop
       }
     },
     async replaceMeta(oid) {
