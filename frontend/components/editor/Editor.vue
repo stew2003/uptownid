@@ -11,7 +11,7 @@
       @replace-meta="replaceMeta"
     />
     <!-- <Total :scale="scale" :top="top" /> -->
-    <ColorName v-if="curRid != 0" :scale="scale" :top="top" :oid="curOid" />
+    <ColorName :scale="scale" :top="top" :oid="curOid" />
     <RingPicker v-if="curRid != 0" v-model="curRid" :scale="scale" :top="top" />
   </div>
 </template>
