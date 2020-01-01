@@ -27,15 +27,17 @@ export default {
   },
   data() {
     return {
-      friendlyName: ''
+      friendlyName: 'Touch any part to begin'
     }
   },
   watch: {
     oid: {
       handler(curOid) {
-        this.friendlyName = this.$store.state.options.all.find(
-          (el) => el.oid === curOid
-        ).friendlyName
+        if (curOid) {
+          this.friendlyName = this.$store.state.options.all.find(
+            (el) => el.oid === curOid
+          ).friendlyName
+        }
       },
       immediate: true
     }
