@@ -1,8 +1,8 @@
 <template>
   <div
     :style="
-      `position: absolute; left: 50%; top: ${top}%; transform: translateY(-${230 *
-        scale}px) translate(-50%, -50%);`
+      `position: absolute; top: ${top}%; transform: translateY(-${230 *
+        scale}px) translate(-50%, -50%); width: 100%; text-align: center;`
     "
   >
     <h1 :style="`font-size: ${50 * scale}px;`">{{ friendlyName }}</h1>
