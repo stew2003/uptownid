@@ -1,5 +1,4 @@
 import colors from 'vuetify/es5/util/colors'
-import credentials from './credentials.js'
 
 export default {
   mode: 'universal',
@@ -68,7 +67,7 @@ export default {
   auth: {
     strategies: {
       google: {
-        client_id: credentials.GOOGLE_CLIENT_ID
+        client_id: process.GOOGLE_CLIENT_ID
       }
     },
     redirect: {
