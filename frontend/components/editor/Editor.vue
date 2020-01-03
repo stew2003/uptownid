@@ -39,18 +39,13 @@ export default {
       curPid: 0,
       curRid: 0,
       scale: 3 / 4,
-      top: 50,
-      widthLimit: 650,
-      heightLimit: 900
+      top: 55
     }
   },
   created() {
     this.handleResize()
   },
   mounted() {
-    if (window.innerWidth <= 900) {
-      return
-    }
     window.addEventListener('resize', this.handleResize)
   },
   beforeDestroy() {
