@@ -39,13 +39,18 @@ export default {
       curPid: 0,
       curRid: 0,
       scale: 3 / 4,
-      top: 55
+      top: 50,
+      widthLimit: 650,
+      heightLimit: 900
     }
   },
   created() {
     this.handleResize()
   },
   mounted() {
+    if (window.innerWidth <= 900) {
+      return
+    }
     window.addEventListener('resize', this.handleResize)
   },
   beforeDestroy() {
@@ -58,21 +63,21 @@ export default {
       this.curRid = payload.rid
     },
     handleResize() {
-      if (process.client) {
-        if (window.innerWidth >= 650 && window.innerHeight >= 860) {
-          this.scale = 3 / 4
-          this.top = 50
-          return
-        }
-        const widthScale = (3 / 4) * (window.innerWidth / 650)
-        const widthTop = 50 + (650 - window.innerWidth) / 50
-
-        const heightScale = (3 / 4) * (window.innerHeight / 900)
-        const heightTop = 50 + (860 - window.innerHeight) / 50
-
-        this.scale = Math.min(widthScale, heightScale)
-        this.top = this.scale === widthScale ? widthTop : heightTop
+      if (!process.client) {
+        return
       }
+
+      if (window.innerWidth >= 650 && window.innerHeight >= 860) {
+        this.scale = 3 / 4
+        return
+      }
+
+      this.setScale()
+    },
+    setScale() {
+      const widthScale = (3 / 4) * (window.innerWidth / this.widthLimit)
+      const heightScale = (3 / 4) * (window.innerHeight / this.heightLimit)
+      this.scale = Math.min(widthScale, heightScale)
     },
     async replaceMeta(oid) {
       this.curOid = oid
