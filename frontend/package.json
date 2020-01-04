@@ -23,6 +23,7 @@
     "@nuxtjs/auth": "^4.8.4",
     "@nuxtjs/axios": "^5.3.6",
     "@nuxtjs/dotenv": "^1.4.0",
+    "@nuxtjs/vuetify": "^1.0.0",
     "dom-to-image": "^2.6.0",
     "file-saver": "^2.0.2",
     "nuxt": "^2.0.0",
@@ -31,7 +32,6 @@
     "vuedraggable": "^2.23.2"
   },
   "devDependencies": {
-    "@nuxtjs/vuetify": "^1.0.0",
     "@nuxtjs/eslint-config": "^1.0.1",
     "@nuxtjs/eslint-module": "^1.0.0",
     "babel-eslint": "^10.0.1",
