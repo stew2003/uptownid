@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "name": "uptownid",
+  "builds": [
+    {
+      "src": "frontend/nuxt.config.js",
+      "use": "@nuxtjs/now-builder",
+      "config": {
+      }
+    }
+  ],
+  "env": {
+    "GOOGLE_CLIENT_ID": "@google-client-id"
+  },
+  "build": {
+    "env": {
+      "GOOGLE_CLIENT_ID": "@google-client-id"
+    }
+  }
+}
