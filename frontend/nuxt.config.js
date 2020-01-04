@@ -62,9 +62,6 @@ export default {
     baseURL: 'http://api:8080',
     browserBaseURL: 'https://uptownidlab.com/api/v1'
   },
-  env: {
-    GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID
-  },
   /*
    ** Auth module configuration
    */
