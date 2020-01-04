@@ -43,7 +43,7 @@ services:
     networks:
       - web
       - internal
-    command: npm run dev
+    command: npm run start
 
   frontend:
     container_name: frontend
