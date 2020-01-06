@@ -1,6 +1,7 @@
 <template>
   <div>
     <Pedestal :scale="scale" :top="top" />
+    <ColorName :scale="scale" :top="top" :oid="curOid" />
     <Shoe :scale="scale" :top="top" @part-click="partClick" />
     <Ring
       v-if="curRid != 0"
@@ -10,8 +11,8 @@
       :oid="curOid"
       @replace-meta="replaceMeta"
     />
+    <SaveImage :scale="scale" :top="top" />
     <!-- <Total :scale="scale" :top="top" /> -->
-    <ColorName :scale="scale" :top="top" :oid="curOid" />
     <RingPicker v-if="curRid != 0" v-model="curRid" :scale="scale" :top="top" />
   </div>
 </template>
@@ -23,6 +24,7 @@ import RingPicker from '@/components/editor/RingPicker.vue'
 import Pedestal from '@/components/editor/Pedestal.vue'
 // import Total from '@/components/editor/Total.vue'
 import ColorName from '@/components/editor/ColorName.vue'
+import SaveImage from '@/components/editor/SaveImage.vue'
 
 export default {
   components: {
@@ -31,7 +33,8 @@ export default {
     RingPicker,
     Pedestal,
     // Total,
-    ColorName
+    ColorName,
+    SaveImage
   },
   data() {
     return {

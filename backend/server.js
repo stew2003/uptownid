@@ -10,6 +10,7 @@ const shoeRoutes = require('./routes/shoes')
 const partRoutes = require('./routes/parts')
 const partMetaRoutes = require('./routes/partMeta')
 const authRoutes = require('./routes/auths')
+const saveRoutes = require('./routes/save')
 
 const app = express()
 
@@ -33,6 +34,7 @@ app.use('/', optionRoutes)
 app.use('/', shoeRoutes)
 app.use('/', partRoutes)
 app.use('/', partMetaRoutes)
+app.use('/', saveRoutes)
 app.use('/', authRoutes)
 
 // create an error middleware!
