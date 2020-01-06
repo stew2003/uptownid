@@ -1,5 +1,6 @@
 <template>
   <div>
+    <ColorName :scale="scale" :top="top" :oid="curOid" />
     <Pedestal :scale="scale" :top="top" />
     <Shoe :scale="scale" :top="top" @part-click="partClick" />
     <Ring
@@ -11,7 +12,6 @@
       @replace-meta="replaceMeta"
     />
     <!-- <Total :scale="scale" :top="top" /> -->
-    <ColorName :scale="scale" :top="top" :oid="curOid" />
     <RingPicker v-if="curRid != 0" v-model="curRid" :scale="scale" :top="top" />
   </div>
 </template>
