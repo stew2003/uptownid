@@ -12,8 +12,8 @@ const schemas = require('../validation_schemas/part_schemas')
 const sys = require('../utils/system')
 const Errors = require('../utils/errors')
 
-const partController = require('../database/part')
-const metaController = require('../database/partMeta')
+const partController = require('../queries/part')
+const metaController = require('../queries/partMeta')
 
 const router = express.Router()
 

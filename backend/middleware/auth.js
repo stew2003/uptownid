@@ -1,5 +1,5 @@
 const fetch = require('node-fetch')
-const adminController = require('../database/admin')
+const adminController = require('../queries/admin')
 const Errors = require('../utils/errors')
 
 // verify the authentication token sent in the header

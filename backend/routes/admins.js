@@ -4,7 +4,7 @@ const { validate } = require('../middleware/validator')
 const schemas = require('../validation_schemas/admin_schemas')
 
 const auth = require('../middleware/auth')
-const adminController = require('../database/admin')
+const adminController = require('../queries/admin')
 const Errors = require('../utils/errors')
 
 const router = express.Router()

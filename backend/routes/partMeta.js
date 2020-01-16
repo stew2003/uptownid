@@ -12,7 +12,7 @@ const schemas = require('../validation_schemas/partMeta_schemas')
 const sys = require('../utils/system')
 const Errors = require('../utils/errors')
 
-const metaController = require('../database/partMeta')
+const metaController = require('../queries/partMeta')
 
 const router = express.Router()
 

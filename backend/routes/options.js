@@ -4,13 +4,14 @@ const util = require('util')
 const exec = util.promisify(require('child_process').exec)
 const fs = require('fs').promises
 const fileUpload = require('express-fileupload')
+const spaceController = require('../spaces/space')
 
 const { validate } = require('../middleware/validator')
 const schemas = require('../validation_schemas/option_schemas')
 
 const sys = require('../utils/system')
 const auth = require('../middleware/auth')
-const optionController = require('../database/option')
+const optionController = require('../queries/option')
 const Errors = require('../utils/errors')
 
 const router = express.Router()
@@ -42,15 +43,12 @@ router.post(
     try {
       // create the new option in the db and make a preliminary path based off of the resulting UID
       const result = await optionController.new(req.body)
-      let iconPath = `${sys.optionIconPath}/${result.rid}/${result.oid}`
+      const iconPath = `${sys.optionIconPath}/${result.rid}/${result.oid}/${req.files.file.name}`
 
-      // make the new directory and make sure there is nothing already in it.
-      await fs.mkdir(iconPath, { recursive: true, mode: 0o770 })
-      await exec(`rm -rf ${iconPath}/*`)
+      // upload to the digital ocean space
+      await spaceController.upload(req.files.file.data, iconPath)
 
-      // update the path with filename and write the file to the path.
-      iconPath = `${iconPath}/${req.files.file.name}`
-      await req.files.file.mv(iconPath)
+      // set the path of the option to reflect its key on the space
       await optionController.editPath(result.oid, iconPath)
       result.iconPath = iconPath
 
@@ -70,31 +68,31 @@ router.put(
   validate('files', schemas.editIcon),
   async (req, res, next) => {
     try {
+      // edit the option in the db
       const editedOption = await optionController.edit(req.body)
 
       // create the path to the image
       let iconPath = `${sys.optionIconPath}/${editedOption.rid}/${editedOption.oid}`
-      await fs.mkdir(iconPath, { recursive: true, mode: 0o770 })
 
-      // if a new files is uploaded
-      if (req.files && req.files.file) {
-        // make the new directory and make sure there is nothing already in it.
-        await exec(`rm -rf ${iconPath}/*`)
-
-        // update the path with the filename and write the file to the path.
-        iconPath = `${iconPath}/${req.files.file.name}`
-        await req.files.file.mv(iconPath)
-      }
       // if the image is already somewhere in the system
-      else if (req.body.file) {
-        // eslint-disable-next-line no-useless-escape
+      if (req.body.file) {
+        // update the icon path to reflect the file's new location (the regex isolates just the name from the old file path)
         iconPath = `${iconPath}/${req.body.file.replace(/^.*[\\\/]/, '')}`
 
-        // if the image has moved
-        if (iconPath !== req.body.file) {
-          await fs.copyFile(req.body.file, iconPath)
-          await exec(`rm -rf $(dirname -- ${req.body.file})`)
-        }
+        // then move the file to its new location
+        await spaceController.move(editedOption.iconPath, iconPath)
+      }
+
+      // if a new files is uploaded
+      else if (req.files && req.files.file) {
+        // update the path with the filename and write the file to the path.
+        iconPath = `${iconPath}/${req.files.file.name}`
+
+        // delete the old one
+        await spaceController.delete(editedOption.iconPath)
+
+        // upload to the digital ocean space
+        await spaceController.upload(req.files.file.data, iconPath)
       }
 
       await optionController.editPath(editedOption.oid, iconPath)
@@ -136,7 +134,7 @@ router.delete(
     try {
       // apply deletion
       const deletedPath = await optionController.delete(req.query.oid)
-      await exec(`rm -rf $(dirname -- ${deletedPath})`)
+      await spaceController.delete(deletedPath)
       res.send()
     } catch (err) {
       next(new Errors.InternalServerError(err.message))

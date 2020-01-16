@@ -1,4 +1,4 @@
-const pool = require('./database')
+const pool = require('./connection')
 const Errors = require('../utils/errors')
 
 module.exports = {

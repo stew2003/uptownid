@@ -10,7 +10,7 @@ const schemas = require('../validation_schemas/option_schemas')
 
 const sys = require('../utils/system')
 const auth = require('../middleware/auth')
-const shadowController = require('../database/shadows')
+const shadowController = require('../queries/shadows')
 const Errors = require('../utils/errors')
 
 const router = express.Router()

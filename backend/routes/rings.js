@@ -4,7 +4,7 @@ const { validate } = require('../middleware/validator')
 const schemas = require('../validation_schemas/ring_schemas')
 
 const auth = require('../middleware/auth')
-const ringController = require('../database/ring')
+const ringController = require('../queries/ring')
 const Errors = require('../utils/errors')
 
 const router = express.Router()

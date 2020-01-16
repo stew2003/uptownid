@@ -13,8 +13,8 @@ const schemas = require('../validation_schemas/shoe_schemas')
 const sys = require('../utils/system')
 const Errors = require('../utils/errors')
 
-const shoeController = require('../database/shoe')
-const partController = require('../database/part')
+const shoeController = require('../queries/shoe')
+const partController = require('../queries/part')
 
 const router = express.Router()
 
