@@ -43,14 +43,14 @@
               >
                 <SvgImage
                   :id="id"
-                  :src="this.$store.state.shoes.curShoe.svgPath"
+                  :src="this.$store.state.shoes.curShoe.path"
                 />
                 <vue-draggable-resizable
                   v-if="imgPreview"
-                  :x="imgX"
-                  :y="imgY"
-                  :w="imgWidth"
-                  :h="imgWidth"
+                  :x="x"
+                  :y="y"
+                  :w="width"
+                  :h="width"
                   @dragging="onDrag"
                   @resizing="onResize"
                 >
@@ -88,12 +88,12 @@ export default {
   data() {
     const defaults = this.$store.state.partMeta.defaultPartMeta
       ? {
-          imgX: this.$store.state.partMeta.defaultPartMeta.imgX,
-          imgY: this.$store.state.partMeta.defaultPartMeta.imgY,
-          imgWidth: this.$store.state.partMeta.defaultPartMeta.imgWidth,
+          x: this.$store.state.partMeta.defaultPartMeta.x,
+          y: this.$store.state.partMeta.defaultPartMeta.y,
+          width: this.$store.state.partMeta.defaultPartMeta.width,
           price: this.$store.state.partMeta.defaultPartMeta.price
         }
-      : { imgX: 0, imgY: 0, imgWidth: 50, price: 0 }
+      : { x: 0, y: 0, width: 50, price: 0 }
     return {
       dialog: false,
       loading: false,
@@ -142,9 +142,9 @@ export default {
           await this.$store.dispatch('partMeta/add_part_meta', {
             pid: this.pid,
             oid: this.oid,
-            imgX: this.imgX,
-            imgY: this.imgY,
-            imgWidth: this.imgWidth,
+            x: this.x,
+            y: this.y,
+            width: this.width,
             price: this.price,
             image: this.image
           })
@@ -158,19 +158,19 @@ export default {
         } catch (err) {
           this.$nuxt.error({
             message: err.response.data.message,
-            statusCode: err.response.status
+            statusCode: err.response.statuså
           })
         }
       }
     },
     onResize(x, y, width) {
-      this.imgX = x
-      this.imgY = y
-      this.imgWidth = width
+      this.x = x
+      this.y = y
+      this.width = width
     },
     onDrag(x, y) {
-      this.imgX = x
-      this.imgY = y
+      this.x = x
+      this.y = y
     }
   }
 }

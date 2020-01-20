@@ -38,20 +38,6 @@ module.exports = {
     }
   },
 
-  // edit the order of the rings
-  editOrder: async (rid, position) => {
-    try {
-      // apply edit to rings table
-      await pool.query('UPDATE Rings SET position = ? WHERE rid = ?;', [
-        position,
-        rid
-      ])
-      return
-    } catch (err) {
-      throw new Errors.InternalServerError(err.message)
-    }
-  },
-
   // remove an existing ring by rid
   delete: async (rid) => {
     try {

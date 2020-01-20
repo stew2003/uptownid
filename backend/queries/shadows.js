@@ -3,11 +3,11 @@ const Errors = require('../utils/errors')
 
 module.exports = {
   // add a new part meta
-  new: async ({ sid, imgX, imgY, imgWidth }) => {
+  new: async ({ sid, x, y, width }) => {
     try {
       const newShadow = await pool.query(
-        'INSERT INTO Shadows (sid, imgX, imgY, imgWidth) VALUES (?,?,?,?); SELECT * FROM Shadows shid = LAST_INSERT_ID();',
-        [sid, imgX, imgY, imgWidth]
+        'INSERT INTO Shadows (sid, x, y, width) VALUES (?,?,?,?); SELECT * FROM Shadows shid = LAST_INSERT_ID();',
+        [sid, x, y, width]
       )
 
       if (!newShadow[1][0]) {
@@ -21,11 +21,11 @@ module.exports = {
   },
 
   // edit the positioning of the shadow
-  edit: async ({ shid, imgX, imgY, imgWidth }) => {
+  edit: async ({ shid, x, y, width }) => {
     try {
       const editedShadow = await pool.query(
-        'UPDATE Shadows SET imgX = ?, imgY = ?, imgWidth = ? WHERE shid = ?; SELECT * FROM Shadows WHERE shid = ?;',
-        [imgX, imgY, imgWidth, shid, shid]
+        'UPDATE Shadows SET x = ?, y = ?, width = ? WHERE shid = ?; SELECT * FROM Shadows WHERE shid = ?;',
+        [x, y, width, shid, shid]
       )
       // if the  edited shadow does not exist
       if (!editedShadow[1][0]) {
@@ -38,14 +38,26 @@ module.exports = {
     }
   },
 
-  // edit the img_path attribute of a shadow
-  editPath: async (shid, imgPath) => {
+  // edit the path attribute of a shadow
+  editPath: async (shid, path) => {
     try {
       // apply edit within the shadows table
-      await pool.query('UPDATE Shadows SET imgPath = ? WHERE shid = ?;', [
-        imgPath,
+      await pool.query('UPDATE Shadows SET path = ? WHERE shid = ?;', [
+        path,
         shid
       ])
+
+      return
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // delete a shadow by it's shid
+  delete: async (shid) => {
+    try {
+      // apply deletion withing the shadows table
+      await pool.query('DELETE FROM Shadows WHERE shid = ?;', [shid])
 
       return
     } catch (err) {

@@ -66,9 +66,7 @@ export default {
           ctx.drawImage(background, 0, 0)
 
           // load in the shoe svg
-          const svg = await this.loadImage(
-            this.$store.state.shoes.curShoe.svgPath
-          )
+          const svg = await this.loadImage(this.$store.state.shoes.curShoe.path)
           const centerX = canvas.width / 2 - this.shoeWidth / 2
           const centerY =
             canvas.height / 2 -
@@ -78,13 +76,13 @@ export default {
           const scale = this.shoeWidth / process.env.DEFAULT_SHOE_WIDTH
 
           for (const meta of this.$store.state.partMeta.all) {
-            const metaImg = await this.loadImage(meta.imgPath)
+            const metaImg = await this.loadImage(meta.path)
             ctx.drawImage(
               metaImg,
-              centerX + meta.imgX * scale,
-              centerY + meta.imgY * scale,
-              meta.imgWidth * scale,
-              metaImg.height * (meta.imgWidth / metaImg.width) * scale // keep the aspect ratio the same
+              centerX + meta.x * scale,
+              centerY + meta.y * scale,
+              meta.width * scale,
+              metaImg.height * (meta.width / metaImg.width) * scale // keep the aspect ratio the same
             )
           }
         }

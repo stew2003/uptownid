@@ -1,18 +1,15 @@
 const express = require('express')
 
-const util = require('util')
-const exec = util.promisify(require('child_process').exec)
-const fs = require('fs').promises
 const fileUpload = require('express-fileupload')
-const spaceController = require('../spaces/space')
-
-const { validate } = require('../middleware/validator')
-const schemas = require('../validation_schemas/option_schemas')
-
 const sys = require('../utils/system')
 const auth = require('../middleware/auth')
-const optionController = require('../queries/option')
 const Errors = require('../utils/errors')
+
+const { validate } = require('../middleware/validator')
+const schemas = require('../validation/option')
+
+const spaceController = require('../spaces/space')
+const optionController = require('../queries/option')
 
 const router = express.Router()
 
@@ -37,22 +34,24 @@ router.post(
   '/option',
   auth.verifyToken,
   fileUpload(),
-  validate('body', schemas.newOption),
+  validate('body', schemas.new),
   validate('files', schemas.icon),
   async (req, res, next) => {
     try {
       // create the new option in the db and make a preliminary path based off of the resulting UID
-      const result = await optionController.new(req.body)
-      const iconPath = `${sys.optionIconPath}/${result.rid}/${result.oid}/${req.files.file.name}`
+      const newOption = await optionController.new(req.body)
+
+      // set the path of the new icon
+      const path = `${sys.optionIconPath}/${newOption.rid}/${newOption.oid}/${req.files.file.name}`
 
       // upload to the digital ocean space
-      await spaceController.upload(req.files.file.data, iconPath)
+      await spaceController.upload(req.files.file, path)
 
       // set the path of the option to reflect its key on the space
-      await optionController.editPath(result.oid, iconPath)
-      result.iconPath = iconPath
+      await optionController.editPath(newOption.oid, path)
+      newOption.path = path
 
-      res.send(result)
+      res.send(newOption)
     } catch (err) {
       next(new Errors.InternalServerError(err.message))
     }
@@ -64,7 +63,7 @@ router.put(
   '/option',
   auth.verifyToken,
   fileUpload(),
-  validate('body', schemas.editOption),
+  validate('body', schemas.edit),
   validate('files', schemas.editIcon),
   async (req, res, next) => {
     try {
@@ -72,31 +71,31 @@ router.put(
       const editedOption = await optionController.edit(req.body)
 
       // create the path to the image
-      let iconPath = `${sys.optionIconPath}/${editedOption.rid}/${editedOption.oid}`
+      let path = `${sys.optionIconPath}/${editedOption.rid}/${editedOption.oid}`
 
       // if the image is already somewhere in the system
       if (req.body.file) {
         // update the icon path to reflect the file's new location (the regex isolates just the name from the old file path)
-        iconPath = `${iconPath}/${req.body.file.replace(/^.*[\\\/]/, '')}`
+        path = `${path}/${req.body.file.replace(/^.*[\\\/]/, '')}`
 
         // then move the file to its new location
-        await spaceController.move(editedOption.iconPath, iconPath)
+        await spaceController.move(editedOption.path, path)
       }
 
       // if a new files is uploaded
       else if (req.files && req.files.file) {
         // update the path with the filename and write the file to the path.
-        iconPath = `${iconPath}/${req.files.file.name}`
+        path = `${path}/${req.files.file.name}`
 
         // delete the old one
-        await spaceController.delete(editedOption.iconPath)
+        await spaceController.delete(editedOption.path)
 
         // upload to the digital ocean space
-        await spaceController.upload(req.files.file.data, iconPath)
+        await spaceController.upload(req.files.file, path)
       }
 
-      await optionController.editPath(editedOption.oid, iconPath)
-      editedOption.iconPath = iconPath
+      await optionController.editPath(editedOption.oid, path)
+      editedOption.path = path
 
       res.send(editedOption)
     } catch (err) {
@@ -109,7 +108,7 @@ router.put(
 router.put(
   '/options/reorder',
   auth.verifyToken,
-  validate('body', schemas.editOptionOrder),
+  validate('body', schemas.editOption),
   async (req, res, next) => {
     try {
       const asyncStatements = []
@@ -129,7 +128,7 @@ router.put(
 router.delete(
   '/option',
   auth.verifyToken,
-  validate('query', schemas.deleteOption),
+  validate('query', schemas.delete),
   async (req, res, next) => {
     try {
       // apply deletion

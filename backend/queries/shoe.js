@@ -39,13 +39,10 @@ module.exports = {
   },
 
   // edit an existing shoe's path by sid
-  editPath: async (sid, svgPath) => {
+  editPath: async (sid, path) => {
     try {
       // apply edit to  shoes table
-      await pool.query('UPDATE Shoes SET svgPath = ? WHERE sid = ?;', [
-        svgPath,
-        sid
-      ])
+      await pool.query('UPDATE Shoes SET path = ? WHERE sid = ?;', [path, sid])
 
       return
     } catch (err) {
@@ -57,17 +54,17 @@ module.exports = {
   delete: async (sid) => {
     try {
       // apply deletion to options table
-      const queryRes = await pool.query(
-        'SELECT svgPath FROM Shoes WHERE sid = ?; DELETE FROM Shoes WHERE sid = ?;',
+      const deletedPath = await pool.query(
+        'SELECT path FROM Shoes WHERE sid = ?; DELETE FROM Shoes WHERE sid = ?;',
         [sid, sid]
       )
 
       // if the svg path is not defined
-      if (!queryRes[0][0].svgPath) {
+      if (!deletedPath[0][0].path) {
         throw new Error('Shoe was not deleted succesfully.')
       }
 
-      return queryRes[0][0].svgPath
+      return deletedPath[0][0].path
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
     }

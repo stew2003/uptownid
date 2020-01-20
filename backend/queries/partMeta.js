@@ -3,11 +3,11 @@ const Errors = require('../utils/errors')
 
 module.exports = {
   // add a new part meta
-  new: async ({ pid, oid, imgX, imgY, imgWidth, price }) => {
+  new: async ({ pid, oid, x, y, width, price }) => {
     try {
       const newPartMeta = await pool.query(
-        'INSERT INTO PartMeta (pid, oid, imgX, imgY, imgWidth, price) VALUES (?,?,?,?,?,?); SELECT pm.*, p.sid AS sid FROM PartMeta pm JOIN Parts p ON pm.pid = p.pid WHERE pmid = LAST_INSERT_ID();',
-        [pid, oid, imgX, imgY, imgWidth, price]
+        'INSERT INTO PartMeta (pid, oid, x, y, width, price) VALUES (?,?,?,?,?,?); SELECT pm.*, p.sid AS sid FROM PartMeta pm JOIN Parts p ON pm.pid = p.pid WHERE pmid = LAST_INSERT_ID();',
+        [pid, oid, x, y, width, price]
       )
 
       if (!newPartMeta[1][0]) {
@@ -21,11 +21,11 @@ module.exports = {
   },
 
   // edit part meta
-  edit: async ({ pmid, imgX, imgY, imgWidth, price }) => {
+  edit: async ({ pmid, x, y, width, price }) => {
     try {
       const editedPartMeta = await pool.query(
-        'UPDATE PartMeta SET imgX = ?, imgY = ?, imgWidth = ?, price = ? WHERE pmid = ?; SELECT pm.*, p.sid AS sid FROM PartMeta pm JOIN Parts p ON pm.pid = p.pid WHERE pmid = ?;',
-        [imgX, imgY, imgWidth, price, pmid, pmid]
+        'UPDATE PartMeta SET x = ?, y = ?, width = ?, price = ? WHERE pmid = ?; SELECT pm.*, p.sid AS sid FROM PartMeta pm JOIN Parts p ON pm.pid = p.pid WHERE pmid = ?;',
+        [x, y, width, price, pmid, pmid]
       )
 
       if (!editedPartMeta[1][0]) {
@@ -38,12 +38,12 @@ module.exports = {
     }
   },
 
-  // edit the img_path attribute of a part_meta
-  editPath: async (pmid, imgPath) => {
+  // edit the path attribute of a part_meta
+  editPath: async (pmid, path) => {
     try {
       // apply edit within the part_meta table
-      await pool.query('UPDATE PartMeta SET imgPath = ? WHERE pmid = ?;', [
-        imgPath,
+      await pool.query('UPDATE PartMeta SET path = ? WHERE pmid = ?;', [
+        path,
         pmid
       ])
 
@@ -53,15 +53,15 @@ module.exports = {
     }
   },
 
-  // delete a part meta by its primary keys
+  // delete a part meta by its primary paths
   delete: async (pmid) => {
     try {
       // apply deletion
       const deletedPath = await pool.query(
-        'SELECT imgPath FROM PartMeta WHERE pmid = ?; DELETE FROM PartMeta WHERE pmid = ?;',
+        'SELECT path FROM PartMeta WHERE pmid = ?; DELETE FROM PartMeta WHERE pmid = ?;',
         [pmid, pmid]
       )
-      return deletedPath[0][0].imgPath
+      return deletedPath[0][0].path
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
     }

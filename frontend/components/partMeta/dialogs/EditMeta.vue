@@ -45,16 +45,13 @@
             <div
               style="height: auto; width: 600px; position: relative; display: flex;"
             >
-              <SvgImage
-                :id="id"
-                :src="this.$store.state.shoes.curShoe.svgPath"
-              />
+              <SvgImage :id="id" :src="this.$store.state.shoes.curShoe.path" />
               <vue-draggable-resizable
                 v-if="imgPreview"
-                :x="imgX"
-                :y="imgY"
-                :w="imgWidth"
-                :h="imgWidth"
+                :x="x"
+                :y="y"
+                :w="width"
+                :h="width"
                 @dragging="onDrag"
                 @resizing="onResize"
               >
@@ -104,18 +101,18 @@ export default {
       pmid: this.meta.pmid,
       pid: this.meta.pid,
       oid: this.meta.oid,
-      imgX: this.meta.imgX,
-      imgY: this.meta.imgY,
-      imgWidth: this.meta.imgWidth,
+      x: this.meta.x,
+      y: this.meta.y,
+      width: this.meta.width,
       image: {
         // eslint-disable-next-line no-useless-escape
-        name: this.meta.imgPath.replace(/^.*[\\\/]/, ''),
+        name: this.meta.path.replace(/^.*[\\\/]/, ''),
         type: 'image/png',
         isServerImage: true,
-        src: this.meta.imgPath
+        src: this.meta.path
       },
       price: this.meta.price,
-      imgPreview: `${this.meta.imgPath}?${new Date().getTime()}`,
+      imgPreview: `${this.meta.path}?${new Date().getTime()}`,
       selectRules: [(v) => !!v || 'Selection is required'],
       imgRules: [
         (v) => !!v || 'File is required',
@@ -155,9 +152,9 @@ export default {
           this.loading = true
           await this.$store.dispatch('partMeta/edit_part_meta', {
             pmid: this.pmid,
-            imgX: this.imgX,
-            imgY: this.imgY,
-            imgWidth: this.imgWidth,
+            x: this.x,
+            y: this.y,
+            width: this.width,
             price: this.price,
             image: this.image.isServerImage ? this.image.src : this.image
           })
@@ -176,13 +173,13 @@ export default {
       }
     },
     onResize(x, y, width) {
-      this.imgX = x
-      this.imgY = y
-      this.imgWidth = width
+      this.x = x
+      this.y = y
+      this.width = width
     },
     onDrag(x, y) {
-      this.imgX = x
-      this.imgY = y
+      this.x = x
+      this.y = y
     }
   }
 }

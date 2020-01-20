@@ -63,14 +63,14 @@
                   >
                     <SvgImage
                       :id="part.htmlId"
-                      :src="this.$store.state.shoes.curShoe.svgPath"
+                      :src="this.$store.state.shoes.curShoe.path"
                     />
                     <vue-draggable-resizable
                       v-if="imgPreview"
-                      :x="defaultPartMeta.imgX"
-                      :y="defaultPartMeta.imgY"
-                      :w="defaultPartMeta.imgWidth"
-                      :h="defaultPartMeta.imgWidth"
+                      :x="defaultPartMeta.x"
+                      :y="defaultPartMeta.y"
+                      :w="defaultPartMeta.width"
+                      :h="defaultPartMeta.width"
                       @dragging="onDrag"
                       @resizing="onResize"
                     >
@@ -113,9 +113,9 @@ export default {
       friendlyName: this.part.friendlyName,
       defaultPartMeta: {
         oid: 0,
-        imgX: 0,
-        imgY: 0,
-        imgWidth: 50,
+        x: 0,
+        y: 0,
+        width: 50,
         price: 0,
         image: null
       },
@@ -170,13 +170,13 @@ export default {
       }
     },
     onResize(x, y, width) {
-      this.defaultPartMeta.imgX = x
-      this.defaultPartMeta.imgY = y
-      this.defaultPartMeta.imgWidth = width
+      this.defaultPartMeta.x = x
+      this.defaultPartMeta.y = y
+      this.defaultPartMeta.width = width
     },
     onDrag(x, y) {
-      this.defaultPartMeta.imgX = x
-      this.defaultPartMeta.imgY = y
+      this.defaultPartMeta.x = x
+      this.defaultPartMeta.y = y
     }
   }
 }

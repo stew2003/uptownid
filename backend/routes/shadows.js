@@ -1,17 +1,6 @@
 const express = require('express')
 
-const util = require('util')
-const exec = util.promisify(require('child_process').exec)
-const fs = require('fs').promises
-const fileUpload = require('express-fileupload')
-
-const { validate } = require('../middleware/validator')
-const schemas = require('../validation_schemas/option_schemas')
-
-const sys = require('../utils/system')
-const auth = require('../middleware/auth')
 const shadowController = require('../queries/shadows')
-const Errors = require('../utils/errors')
 
 const router = express.Router()
 

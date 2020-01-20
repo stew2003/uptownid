@@ -1,19 +1,17 @@
 const express = require('express')
 
 const fileUpload = require('express-fileupload')
-const util = require('util')
-const exec = util.promisify(require('child_process').exec)
-const fs = require('fs').promises
 
 const auth = require('../middleware/auth')
-const { validate } = require('../middleware/validator')
-const schemas = require('../validation_schemas/part_schemas')
-
 const sys = require('../utils/system')
 const Errors = require('../utils/errors')
 
+const { validate } = require('../middleware/validator')
+const schemas = require('../validation/part')
+
 const partController = require('../queries/part')
 const metaController = require('../queries/partMeta')
+const spaceController = require('../spaces/space')
 
 const router = express.Router()
 
@@ -33,7 +31,7 @@ router.post(
   '/part',
   auth.verifyToken,
   fileUpload(),
-  validate('body', schemas.newPart),
+  validate('body', schemas.new),
   validate('files', schemas.png),
   async (req, res, next) => {
     try {
@@ -50,17 +48,13 @@ router.post(
       })
 
       // create the path to the image
-      let imgPath = `${sys.shoePath}/${newPart.sid}/${newPartMeta.pid}/${newPartMeta.pmid}`
+      const path = `${sys.shoePath}/${newPart.sid}/${newPartMeta.pid}/${newPartMeta.pmid}/${req.files.image.name}`
 
-      // make the new directory and make sure there is nothing already in it.
-      await fs.mkdir(imgPath, { recursive: true, mode: 0o770 })
-      await exec(`rm -rf ${imgPath}/*`)
+      // upload to the digital ocean space
+      await spaceController.upload(req.files.image, path)
 
-      // update the path with the filename and write the file to the path.
-      imgPath = `${imgPath}/${req.files.image.name}`
-
-      await req.files.image.mv(imgPath)
-      await metaController.editPath(newPartMeta.pmid, imgPath)
+      // edit the path of the newly created partMeta
+      await metaController.editPath(newPartMeta.pmid, path)
 
       res.send(newPart)
     } catch (err) {
@@ -73,12 +67,11 @@ router.post(
 router.put(
   '/part',
   auth.verifyToken,
-  validate('body', schemas.editPart),
+  validate('body', schemas.edit),
   async (req, res, next) => {
     try {
-      // edit the part in the database.
-      const editedPart = await partController.edit(req.body)
-      res.send(editedPart)
+      // edit the part in the database and send the result.
+      res.send(await partController.edit(req.body))
     } catch (err) {
       next(new Errors.InternalServerError(err.message))
     }

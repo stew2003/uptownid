@@ -1,17 +1,14 @@
 const express = require('express')
 
 const fileUpload = require('express-fileupload')
-const util = require('util')
-const exec = util.promisify(require('child_process').exec)
-const fs = require('fs').promises
-
-const auth = require('../middleware/auth')
-const { validate } = require('../middleware/validator')
-const schemas = require('../validation_schemas/partMeta_schemas')
-
 const sys = require('../utils/system')
+const auth = require('../middleware/auth')
 const Errors = require('../utils/errors')
 
+const { validate } = require('../middleware/validator')
+const schemas = require('../validation/partMeta')
+
+const spaceController = require('../spaces/space')
 const metaController = require('../queries/partMeta')
 
 const router = express.Router()
@@ -20,8 +17,7 @@ const router = express.Router()
 router.get('/partMeta', async (req, res, next) => {
   try {
     if (req.query.pid && req.query.oid) {
-      const partMeta = await metaController.getByKeys(req.query)
-      res.send(partMeta)
+      res.send(await metaController.getByKeys(req.query))
       return
     }
 
@@ -43,8 +39,7 @@ router.get('/partMeta', async (req, res, next) => {
 // handle request to get all the default part meta associated with a specific shoe
 router.get('/partMeta/default', async (req, res, next) => {
   try {
-    const defaultPartMeta = await metaController.getDefaults(req.query.sid)
-    res.send(defaultPartMeta)
+    res.send(await metaController.getDefaults(req.query.sid))
   } catch (err) {
     next(err)
   }
@@ -55,7 +50,7 @@ router.post(
   '/partMeta',
   auth.verifyToken,
   fileUpload(),
-  validate('body', schemas.newPartMeta),
+  validate('body', schemas.new),
   validate('files', schemas.png),
   async (req, res, next) => {
     try {
@@ -63,17 +58,14 @@ router.post(
       const newPartMeta = await metaController.new(req.body)
 
       // create the path to the image
-      let imgPath = `${sys.shoePath}/${newPartMeta.sid}/${newPartMeta.pid}/${newPartMeta.pmid}`
+      const path = `${sys.shoePath}/${newPartMeta.sid}/${newPartMeta.pid}/${newPartMeta.pmid}/${req.files.image.name}`
 
-      // make the new directory and make sure there is nothing already in it.
-      await fs.mkdir(imgPath, { recursive: true, mode: 0o770 })
-      await exec(`rm -rf ${imgPath}/*`)
+      // upload to the digital ocean space
+      await spaceController.upload(req.files.image, path)
 
-      // update the path with the filename and write the file to the path.
-      imgPath = `${imgPath}/${req.files.image.name}`
-      await req.files.image.mv(imgPath)
-      await metaController.editPath(newPartMeta.pmid, imgPath)
-      newPartMeta.imgPath = imgPath
+      // set the path of the option to reflect its key on the space
+      await metaController.editPath(newPartMeta.pmid, path)
+      newPartMeta.path = path
 
       res.send(newPartMeta)
     } catch (err) {
@@ -87,37 +79,37 @@ router.put(
   '/partMeta',
   auth.verifyToken,
   fileUpload(),
-  validate('body', schemas.editPartMeta),
+  validate('body', schemas.edit),
   validate('files', schemas.editPng),
   async (req, res, next) => {
     try {
       const editedPartMeta = await metaController.edit(req.body)
 
       // create the path to the image
-      let imgPath = `${sys.shoePath}/${editedPartMeta.sid}/${editedPartMeta.pid}/${editedPartMeta.pmid}`
-      await fs.mkdir(imgPath, { recursive: true, mode: 0o770 })
+      let path = `${sys.shoePath}/${editedPartMeta.sid}/${editedPartMeta.pid}/${editedPartMeta.pmid}`
 
-      // if a new files is uploaded
-      if (req.files && req.files.image) {
-        // make the new directory and make sure there is nothing already in it.
-        await exec(`rm -rf ${imgPath}/*`)
-
-        // update the path with the filename and write the file to the path.
-        imgPath = `${imgPath}/${req.files.image.name}`
-        await req.files.image.mv(imgPath)
-      }
       // if the image is already somewhere in the system
-      else if (req.body.image) {
-        // eslint-disable-next-line no-useless-escape
-        imgPath = `${imgPath}/${req.body.image.replace(/^.*[\\\/]/, '')}`
-        // if the image has not moved anywhere
-        if (imgPath !== req.body.image) {
-          await fs.copyFile(req.body.image, imgPath)
-        }
+      if (req.body.image) {
+        // update the img path to reflect the file's new location (the regex isolates just the name from the old file path)
+        path = `${path}/${req.body.image.replace(/^.*[\\\/]/, '')}`
+
+        // then move the file to its new location
+        await spaceController.move(editedPartMeta.path, path)
+      }
+      // if a new files is uploaded
+      else if (req.files && req.files.image) {
+        // update the path with the filename and write the file to the path.
+        path = `${path}/${req.files.image.name}`
+
+        // delete the old one
+        await spaceController.delete(editedPartMeta.path)
+
+        // upload to the digital ocean space
+        await spaceController.upload(req.files.image, path)
       }
 
-      await metaController.editPath(editedPartMeta.pmid, imgPath)
-      editedPartMeta.imgPath = imgPath
+      await metaController.editPath(editedPartMeta.pmid, path)
+      editedPartMeta.path = path
 
       res.send(editedPartMeta)
     } catch (err) {
@@ -130,12 +122,12 @@ router.put(
 router.delete(
   '/partMeta',
   auth.verifyToken,
-  validate('query', schemas.deletePartMeta),
+  validate('query', schemas.delete),
   async (req, res, next) => {
     try {
       // apply deletion
-      const deletedPath = await metaController.delete(req.query.pmid)
-      await exec(`rm -rf $(dirname -- ${deletedPath})`)
+      const deletedPath = await metaController.delete(req.query.oid)
+      await spaceController.delete(deletedPath)
       res.send()
     } catch (err) {
       next(new Errors.InternalServerError(err.message))

@@ -1,28 +1,25 @@
 const express = require('express')
 
 const fileUpload = require('express-fileupload')
-const util = require('util')
-const exec = util.promisify(require('child_process').exec)
-const fs = require('fs').promises
 const { parse } = require('svgson')
 
 const auth = require('../middleware/auth')
-const { validate } = require('../middleware/validator')
-const schemas = require('../validation_schemas/shoe_schemas')
-
 const sys = require('../utils/system')
 const Errors = require('../utils/errors')
 
+const { validate } = require('../middleware/validator')
+const schemas = require('../validation/shoe')
+
 const shoeController = require('../queries/shoe')
 const partController = require('../queries/part')
+const spaceController = require('../spaces/space')
 
 const router = express.Router()
 
 // handle request to get all shoes
 router.get('/shoes', auth.verifyToken, async (req, res, next) => {
   try {
-    const shoes = await shoeController.getAll()
-    res.send(shoes)
+    res.send(await shoeController.getAll())
   } catch (err) {
     next(err)
   }
@@ -31,9 +28,7 @@ router.get('/shoes', auth.verifyToken, async (req, res, next) => {
 // handle request to get all available shoes
 router.get('/shoes/available', async (req, res, next) => {
   try {
-    // get only shoes with the isReady flag set to true
-    const shoes = await shoeController.getAvailable()
-    res.send(shoes)
+    res.send(await shoeController.getAvailable())
   } catch (err) {
     next(err)
   }
@@ -44,30 +39,27 @@ router.post(
   '/shoe',
   auth.verifyToken,
   fileUpload(),
-  validate('body', schemas.newShoe),
+  validate('body', schemas.new),
   validate('files', schemas.svg),
   async (req, res, next) => {
     try {
       // create the new shoe in the db and make a preliminary path based off of the resulting UID
       const newShoe = await shoeController.new(req.body)
-      let svgPath = `${sys.shoePath}/${newShoe.sid}`
+      const path = `${sys.shoePath}/${newShoe.sid}/${req.files.file.name}`
 
-      // make the new directory and make sure there is nothing already in it.
-      await fs.mkdir(svgPath, { recursive: true, mode: 0o770 })
-      await exec(`rm -rf ${svgPath}/*`)
+      // upload to the digital ocean space
+      await spaceController.upload(req.files.file, path)
 
-      // update the path with the filename and write the file to the path.
-      svgPath = `${svgPath}/${req.files.file.name}`
-      await req.files.file.mv(svgPath)
-      await shoeController.editPath(newShoe.sid, svgPath)
-      newShoe.svgPath = svgPath
+      // edit the path of the newly created shoe
+      await shoeController.editPath(newShoe.sid, path)
+      newShoe.path = path
 
       const partQueries = []
       let unsavedParts
       try {
         // read the svg file and parse it
-        const file = await fs.readFile(svgPath, 'utf8')
-        const parsedSvg = await parse(file)
+        const parsedSvg = await parse(req.files.file.data.toString('utf8'))
+
         // if the svg is properly formatted
         if (parsedSvg.children[0].children.length > 0) {
           // loop through each of the "path" elements of the svg and push it to an partQuery array.
@@ -88,13 +80,14 @@ router.post(
           // execute all queries concurrently
           unsavedParts = await Promise.all(partQueries)
         } else {
-          throw new Error()
+          throw new Error('The svg file is formatted incorrectly.')
         }
       } catch (err) {
         // if there is an error with the svg format, delete all traces of the shoe.
         const deletedPath = await shoeController.delete(newShoe.sid)
-        await exec(`rm -rf $(dirname -- ${deletedPath})`)
-        throw new Error('The svg file is formatted incorrectly.')
+        await spaceController.delete(deletedPath)
+
+        throw new Error(err.message)
       }
       res.send({ newShoe, unsavedParts })
     } catch (err) {
@@ -107,12 +100,11 @@ router.post(
 router.put(
   '/shoe',
   auth.verifyToken,
-  validate('body', schemas.editShoe),
+  validate('body', schemas.edit),
   async (req, res, next) => {
     try {
       // edit the shoe in the database
-      const editedShoe = await shoeController.edit(req.body)
-      res.send(editedShoe)
+      res.send(await shoeController.edit(req.body))
     } catch (err) {
       next(new Errors.InternalServerError(err.message))
     }
@@ -122,12 +114,14 @@ router.put(
 // handle request to remove an existing shoe
 router.delete(
   '/shoe',
-  validate('query', schemas.deleteShoe),
+  validate('query', schemas.delete),
   async (req, res, next) => {
     try {
       // apply deletion to database
       const deletedPath = await shoeController.delete(req.query.sid)
-      await exec(`rm -rf $(dirname -- ${deletedPath})`)
+
+      // apply deletion to the digital ocean space
+      await spaceController.delete(deletedPath)
       res.send()
     } catch (err) {
       next(new Errors.InternalServerError(err.message))

@@ -1,19 +1,18 @@
 const express = require('express')
 
-const { validate } = require('../middleware/validator')
-const schemas = require('../validation_schemas/ring_schemas')
-
 const auth = require('../middleware/auth')
+
+const { validate } = require('../middleware/validator')
+const schemas = require('../validation/ring')
+
 const ringController = require('../queries/ring')
-const Errors = require('../utils/errors')
 
 const router = express.Router()
 
 // handle request to get all options
 router.get('/rings', async (req, res, next) => {
   try {
-    const rings = await ringController.getAll()
-    res.send(rings)
+    res.send(await ringController.getAll())
   } catch (err) {
     next(err)
   }
@@ -23,11 +22,10 @@ router.get('/rings', async (req, res, next) => {
 router.post(
   '/ring',
   auth.verifyToken,
-  validate('body', schemas.newRing),
+  validate('body', schemas.new),
   async (req, res, next) => {
     try {
-      const newRing = await ringController.new(req.body)
-      res.send(newRing)
+      res.send(await ringController.new(req.body))
     } catch (err) {
       next(err)
     }
@@ -38,32 +36,12 @@ router.post(
 router.put(
   '/ring',
   auth.verifyToken,
-  validate('body', schemas.editRing),
+  validate('body', schemas.edit),
   async (req, res, next) => {
     try {
-      const editedRing = await ringController.edit(req.body)
-      res.send(editedRing)
+      res.send(await ringController.edit(req.body))
     } catch (err) {
       next(err)
-    }
-  }
-)
-
-// handle request to edit the order of the rings
-router.put(
-  '/rings/redorder',
-  auth.verifyToken,
-  validate('body', schemas.editRingOrder),
-  async (req, res, next) => {
-    try {
-      const asyncStatements = []
-      for (let i = 0; i < req.body.length; i += 1) {
-        asyncStatements.push(ringController.editOrder(req.body[i].rid, i))
-      }
-      await Promise.all(asyncStatements)
-      res.send()
-    } catch (err) {
-      next(new Errors.InternalServerError(err.message))
     }
   }
 )
@@ -72,7 +50,7 @@ router.put(
 router.delete(
   '/ring',
   auth.verifyToken,
-  validate('query', schemas.deleteRing),
+  validate('query', schemas.delete),
   async (req, res, next) => {
     try {
       await ringController.delete(req.query.rid)

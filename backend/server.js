@@ -2,7 +2,6 @@ require('dotenv').config()
 
 const express = require('express')
 const bodyParser = require('body-parser')
-const cookieParser = require('cookie-parser')
 const cors = require('cors')
 
 const adminRoutes = require('./routes/admins')
@@ -25,9 +24,6 @@ app.use('/static', express.static('static'))
 // get body parser ready
 app.use(bodyParser.urlencoded({ extended: true }))
 app.use(bodyParser.json())
-
-// configure the session
-app.use(cookieParser())
 
 // configure the router
 app.use('/', adminRoutes)

@@ -1,7 +1,7 @@
 <template>
   <v-list-item>
     <v-list-item-avatar size="72" tile>
-      <ServerImage :src="meta.imgPath" :contain="true" />
+      <ServerImage :src="meta.path" :contain="true" />
     </v-list-item-avatar>
     <v-spacer></v-spacer>
     <v-list-item-action>

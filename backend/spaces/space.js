@@ -15,10 +15,11 @@ module.exports = {
     try {
       await s3
         .putObject({
-          Body: file,
+          Body: file.data,
           Bucket: process.env.BUCKET,
           Key: path,
-          ACL: 'public-read'
+          ACL: 'public-read',
+          ContentType: file.mimetype
         })
         .promise()
       return

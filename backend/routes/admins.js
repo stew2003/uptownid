@@ -1,7 +1,7 @@
 const express = require('express')
 
 const { validate } = require('../middleware/validator')
-const schemas = require('../validation_schemas/admin_schemas')
+const schemas = require('../validation/admin')
 
 const auth = require('../middleware/auth')
 const adminController = require('../queries/admin')
@@ -12,8 +12,7 @@ const router = express.Router()
 // handle request to get all admins
 router.get('/admins', async (req, res, next) => {
   try {
-    const admins = await adminController.getAll()
-    res.send(admins)
+    res.send(await adminController.getAll())
   } catch (err) {
     next(err)
   }
@@ -23,12 +22,11 @@ router.get('/admins', async (req, res, next) => {
 router.post(
   '/admin',
   auth.verifyToken,
-  validate('body', schemas.newAdmin),
+  validate('body', schemas.new),
   async (req, res, next) => {
     try {
       // create the new admin in the db
-      const result = await adminController.new(req.body)
-      res.send(result)
+      res.send(await adminController.new(req.body))
     } catch (err) {
       next(new Errors.InternalServerError(err.message))
     }
@@ -39,7 +37,7 @@ router.post(
 router.delete(
   '/admin',
   auth.verifyToken,
-  validate('query', schemas.deleteAdmin),
+  validate('query', schemas.delete),
   async (req, res, next) => {
     try {
       // apply deletion

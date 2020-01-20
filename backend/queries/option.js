@@ -54,11 +54,11 @@ module.exports = {
   },
 
   // edit an existing option's path by oid
-  editPath: async (oid, iconPath) => {
+  editPath: async (oid, path) => {
     try {
       // apply edit options table
-      await pool.query('UPDATE Options SET iconPath = ? WHERE oid = ?;', [
-        iconPath,
+      await pool.query('UPDATE Options SET path = ? WHERE oid = ?;', [
+        path,
         oid
       ])
       return
@@ -71,17 +71,17 @@ module.exports = {
   delete: async (oid) => {
     try {
       // apply deletion to options table
-      const queryRes = await pool.query(
-        'SELECT iconPath FROM Options WHERE oid = ?; DELETE FROM Options WHERE oid = ?;',
+      const deletedPath = await pool.query(
+        'SELECT path FROM Options WHERE oid = ?; DELETE FROM Options WHERE oid = ?;',
         [oid, oid]
       )
 
-      // if the iconPath is not defined
-      if (!queryRes[0][0].iconPath) {
+      // if the path is not defined
+      if (!deletedPath[0][0].path) {
         throw new Error('Option was not deleted succesfully.')
       }
 
-      return queryRes[0][0].iconPath
+      return deletedPath[0][0].path
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
     }

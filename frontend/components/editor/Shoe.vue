@@ -13,12 +13,12 @@
         v-for="meta in partMeta"
         :id="`${meta.htmlId}-img`"
         :key="meta.pmid"
-        :src="meta.imgPath"
+        :src="meta.path"
         :style="style(meta)"
-        class="shoeImg"
+        class="meta"
       />
       <SvgImage
-        :src="$store.state.shoes.curShoe.svgPath"
+        :src="$store.state.shoes.curShoe.path"
         style="pointer-events: all;"
       />
     </div>
@@ -51,14 +51,13 @@ export default {
   },
   methods: {
     style(meta) {
-      return `position: absolute; top: ${meta.imgY *
-        this.scale}px; left: ${meta.imgX *
-        this.scale}px; width: ${meta.imgWidth *
+      return `position: absolute; top: ${meta.y *
+        this.scale}px; left: ${meta.x * this.scale}px; width: ${meta.width *
         this.scale}px; height: auto; pointer-events: none;`
     },
     async svgClick(event) {
       // get rid of any other brightness filters
-      const allImg = document.getElementsByClassName('shoeImg')
+      const allImg = document.getElementsByClassName('meta')
       for (let i = 0; i < allImg.length; i++) {
         allImg[i].style.filter = 'brightness(100%)'
       }

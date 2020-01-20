@@ -1,0 +1,45 @@
+const Joi = require('@hapi/joi')
+const global = require('./global')
+
+module.exports = {
+  new: Joi.object()
+    .keys({
+      strictName: global.strictName,
+      friendlyName: global.friendlyName
+    })
+    .required(),
+
+  svg: Joi.object()
+    .keys({
+      file: Joi.object()
+        .keys({
+          name: global.strictName,
+          mimetype: Joi.string().valid('image/svg+xml')
+        })
+        .unknown()
+        .required()
+    })
+    .required(),
+
+  edit: Joi.object()
+    .keys({
+      sid: global.id,
+      strictName: global.strictName,
+      friendlyName: global.friendlyName,
+      isReady: Joi.number()
+        .integer()
+        .min(0)
+        .max(1)
+        .required(),
+
+      // the svg path is not actually editable, it is just sent along
+      path: Joi.string().optional()
+    })
+    .required(),
+
+  delete: Joi.object()
+    .keys({
+      sid: global.id
+    })
+    .required()
+}
