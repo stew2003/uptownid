@@ -1,11 +1,10 @@
 {
-    "eslint.alwaysShowStatus": true,
-    "git.ignoreLimitWarning": true,
     "editor.codeActionsOnSave": {
         "source.fixAll": true
     },
+    "eslint.alwaysShowStatus": true,
     "eslint.workingDirectories": [
-      "frontend",
-      "backend"
-    ]
+        "frontend"
+    ],
+    "git.ignoreLimitWarning": true
 }
