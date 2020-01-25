@@ -1,10 +1,10 @@
 const express = require('express')
 
 const { validate } = require('../middleware/validator')
-const schemas = require('../validation/admin')
+const schemas = require('./admins.schemas')
 
 const auth = require('../middleware/auth')
-const adminController = require('../queries/admin')
+const adminService = require('./admins.service')
 const Errors = require('../utils/errors')
 
 const router = express.Router()
@@ -12,7 +12,7 @@ const router = express.Router()
 // handle request to get all admins
 router.get('/admins', async (req, res, next) => {
   try {
-    res.send(await adminController.getAll())
+    res.send(await adminService.getAll())
   } catch (err) {
     next(err)
   }
@@ -22,11 +22,11 @@ router.get('/admins', async (req, res, next) => {
 router.post(
   '/admin',
   auth.verifyToken,
-  validate('body', schemas.new),
+  validate('body', schemas.create),
   async (req, res, next) => {
     try {
       // create the new admin in the db
-      res.send(await adminController.new(req.body))
+      res.send(await adminService.create(req.body))
     } catch (err) {
       next(new Errors.InternalServerError(err.message))
     }
@@ -41,7 +41,7 @@ router.delete(
   async (req, res, next) => {
     try {
       // apply deletion
-      await adminController.delete(req.query.uid)
+      await adminService.delete(req.query.uid)
       res.send()
     } catch (err) {
       next(new Errors.InternalServerError(err.message))

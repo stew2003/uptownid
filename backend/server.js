@@ -3,15 +3,7 @@ require('dotenv').config()
 const express = require('express')
 const bodyParser = require('body-parser')
 const cors = require('cors')
-
-const adminRoutes = require('./routes/admins')
-const ringRoutes = require('./routes/rings')
-const optionRoutes = require('./routes/options')
-const shoeRoutes = require('./routes/shoes')
-const partRoutes = require('./routes/parts')
-const partMetaRoutes = require('./routes/partMeta')
-const authRoutes = require('./routes/auths')
-const shadowRoutes = require('./routes/shadows')
+const routes = require('./src/routes')
 
 const app = express()
 
@@ -26,14 +18,7 @@ app.use(bodyParser.urlencoded({ extended: true }))
 app.use(bodyParser.json())
 
 // configure the router
-app.use('/', adminRoutes)
-app.use('/', ringRoutes)
-app.use('/', optionRoutes)
-app.use('/', shoeRoutes)
-app.use('/', partRoutes)
-app.use('/', partMetaRoutes)
-app.use('/', shadowRoutes)
-app.use('/', authRoutes)
+app.use('/', routes)
 
 // create an error middleware!
 // eslint-disable-next-line no-unused-vars

@@ -1,9 +1,9 @@
-const pool = require('./connection')
+const pool = require('../utils/connection')
 const Errors = require('../utils/errors')
 
 module.exports = {
   // add a new option to the database
-  new: async ({ rid, strictName, friendlyName }) => {
+  create: async ({ rid, strictName, friendlyName }) => {
     try {
       const newOption = await pool.query(
         'INSERT INTO Options (rid, strictName, friendlyName) VALUES (?,?,?); SELECT * FROM Options WHERE oid = LAST_INSERT_ID();',

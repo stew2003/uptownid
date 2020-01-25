@@ -1,9 +1,9 @@
-const pool = require('./connection')
+const pool = require('../utils/connection')
 const Errors = require('../utils/errors')
 
 module.exports = {
   // add a new part meta
-  new: async ({ sid, x, y, width }) => {
+  create: async ({ sid, x, y, width }) => {
     try {
       const newShadow = await pool.query(
         'INSERT INTO Shadows (sid, x, y, width) VALUES (?,?,?,?); SELECT * FROM Shadows shid = LAST_INSERT_ID();',

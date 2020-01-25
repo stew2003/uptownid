@@ -6,10 +6,10 @@ const auth = require('../middleware/auth')
 const Errors = require('../utils/errors')
 
 const { validate } = require('../middleware/validator')
-const schemas = require('../validation/option')
+const schemas = require('./options.schemas')
 
-const spaceController = require('../spaces/space')
-const optionController = require('../queries/option')
+const spaceService = require('../spaces/space.service')
+const optionService = require('./options.service')
 
 const router = express.Router()
 
@@ -18,10 +18,10 @@ router.get('/options', async (req, res, next) => {
   try {
     // if the user is trying to get all the options associated with a part
     if (req.query.pid) {
-      const options = await optionController.getByPart(req.query.pid)
+      const options = await optionService.getByPart(req.query.pid)
       res.send(options)
     } else {
-      const options = await optionController.getAll()
+      const options = await optionService.getAll()
       res.send(options)
     }
   } catch (err) {
@@ -34,21 +34,21 @@ router.post(
   '/option',
   auth.verifyToken,
   fileUpload(),
-  validate('body', schemas.new),
+  validate('body', schemas.create),
   validate('files', schemas.icon),
   async (req, res, next) => {
     try {
       // create the new option in the db and make a preliminary path based off of the resulting UID
-      const newOption = await optionController.new(req.body)
+      const newOption = await optionService.create(req.body)
 
       // set the path of the new icon
       const path = `${sys.optionIconPath}/${newOption.rid}/${newOption.oid}/${req.files.file.name}`
 
       // upload to the digital ocean space
-      await spaceController.upload(req.files.file, path)
+      await spaceService.upload(req.files.file, path)
 
       // set the path of the option to reflect its key on the space
-      await optionController.editPath(newOption.oid, path)
+      await optionService.editPath(newOption.oid, path)
       newOption.path = path
 
       res.send(newOption)
@@ -68,7 +68,7 @@ router.put(
   async (req, res, next) => {
     try {
       // edit the option in the db
-      const editedOption = await optionController.edit(req.body)
+      const editedOption = await optionService.edit(req.body)
 
       // create the path to the image
       let path = `${sys.optionIconPath}/${editedOption.rid}/${editedOption.oid}`
@@ -79,7 +79,7 @@ router.put(
         path = `${path}/${req.body.file.replace(/^.*[\\\/]/, '')}`
 
         // then move the file to its new location
-        await spaceController.move(editedOption.path, path)
+        await spaceService.move(editedOption.path, path)
       }
 
       // if a new files is uploaded
@@ -88,13 +88,13 @@ router.put(
         path = `${path}/${req.files.file.name}`
 
         // delete the old one
-        await spaceController.delete(editedOption.path)
+        await spaceService.delete(editedOption.path)
 
         // upload to the digital ocean space
-        await spaceController.upload(req.files.file, path)
+        await spaceService.upload(req.files.file, path)
       }
 
-      await optionController.editPath(editedOption.oid, path)
+      await optionService.editPath(editedOption.oid, path)
       editedOption.path = path
 
       res.send(editedOption)
@@ -113,10 +113,10 @@ router.put(
     try {
       const asyncStatements = []
       for (let i = 0; i < req.body.length; i += 1) {
-        asyncStatements.push(optionController.editOrder(req.body[i].oid, i))
+        asyncStatements.push(optionService.editOrder(req.body[i].oid, i))
       }
       await Promise.all(asyncStatements)
-      const options = await optionController.getAll()
+      const options = await optionService.getAll()
       res.send(options)
     } catch (err) {
       next(new Errors.InternalServerError(err.message))
@@ -132,8 +132,8 @@ router.delete(
   async (req, res, next) => {
     try {
       // apply deletion
-      const deletedPath = await optionController.delete(req.query.oid)
-      await spaceController.delete(deletedPath)
+      const deletedPath = await optionService.delete(req.query.oid)
+      await spaceService.delete(deletedPath)
       res.send()
     } catch (err) {
       next(new Errors.InternalServerError(err.message))

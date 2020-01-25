@@ -1,9 +1,9 @@
-const pool = require('./connection')
+const pool = require('../utils/connection')
 const Errors = require('../utils/errors')
 
 module.exports = {
   // add a new shoe to the database
-  new: async ({ strictName, friendlyName }) => {
+  create: async ({ strictName, friendlyName }) => {
     try {
       const newShoe = await pool.query(
         'INSERT INTO Shoes (strictName, friendlyName) VALUES (?,?); SELECT * FROM Shoes WHERE sid = LAST_INSERT_ID();',

@@ -1,9 +1,9 @@
-const pool = require('./connection')
+const pool = require('../utils/connection')
 const Errors = require('../utils/errors')
 
 module.exports = {
   // add a new part meta
-  new: async ({ pid, oid, x, y, width, price }) => {
+  create: async ({ pid, oid, x, y, width, price }) => {
     try {
       const newPartMeta = await pool.query(
         'INSERT INTO PartMeta (pid, oid, x, y, width, price) VALUES (?,?,?,?,?,?); SELECT pm.*, p.sid AS sid FROM PartMeta pm JOIN Parts p ON pm.pid = p.pid WHERE pmid = LAST_INSERT_ID();',

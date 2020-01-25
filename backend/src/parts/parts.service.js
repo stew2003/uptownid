@@ -1,9 +1,9 @@
-const pool = require('./connection')
+const pool = require('../utils/connection')
 const Errors = require('../utils/errors')
 
 module.exports = {
   // add a new part
-  new: async ({ sid, htmlId, strictName, friendlyName }) => {
+  create: async ({ sid, htmlId, strictName, friendlyName }) => {
     try {
       const newPart = await pool.query(
         'INSERT INTO Parts (sid, htmlId, strictName, friendlyName) VALUES (?, ?, ?,?); SELECT * FROM Parts WHERE pid = LAST_INSERT_ID()',

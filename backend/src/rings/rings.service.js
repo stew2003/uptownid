@@ -1,9 +1,9 @@
-const pool = require('./connection')
+const pool = require('../utils/connection')
 const Errors = require('../utils/errors')
 
 module.exports = {
   // add a new ring
-  new: async ({ strictName, friendlyName }) => {
+  create: async ({ strictName, friendlyName }) => {
     try {
       const newRing = await pool.query(
         'INSERT INTO Rings (strictName, friendlyName) VALUES (?, ?); SELECT * FROM Rings WHERE rid = LAST_INSERT_ID()',

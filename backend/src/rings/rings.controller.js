@@ -3,16 +3,16 @@ const express = require('express')
 const auth = require('../middleware/auth')
 
 const { validate } = require('../middleware/validator')
-const schemas = require('../validation/ring')
+const ringSchemas = require('./rings.schemas')
 
-const ringController = require('../queries/ring')
+const ringService = require('./rings.service')
 
 const router = express.Router()
 
 // handle request to get all options
 router.get('/rings', async (req, res, next) => {
   try {
-    res.send(await ringController.getAll())
+    res.send(await ringService.getAll())
   } catch (err) {
     next(err)
   }
@@ -22,10 +22,10 @@ router.get('/rings', async (req, res, next) => {
 router.post(
   '/ring',
   auth.verifyToken,
-  validate('body', schemas.new),
+  validate('body', ringSchemas.create),
   async (req, res, next) => {
     try {
-      res.send(await ringController.new(req.body))
+      res.send(await ringService.create(req.body))
     } catch (err) {
       next(err)
     }
@@ -36,10 +36,10 @@ router.post(
 router.put(
   '/ring',
   auth.verifyToken,
-  validate('body', schemas.edit),
+  validate('body', ringSchemas.edit),
   async (req, res, next) => {
     try {
-      res.send(await ringController.edit(req.body))
+      res.send(await ringService.edit(req.body))
     } catch (err) {
       next(err)
     }
@@ -50,10 +50,10 @@ router.put(
 router.delete(
   '/ring',
   auth.verifyToken,
-  validate('query', schemas.delete),
+  validate('query', ringSchemas.delete),
   async (req, res, next) => {
     try {
-      await ringController.delete(req.query.rid)
+      await ringService.delete(req.query.rid)
       res.send()
     } catch (err) {
       next(err)

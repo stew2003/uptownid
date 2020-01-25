@@ -1,5 +1,5 @@
 const fetch = require('node-fetch')
-const adminController = require('../queries/admin')
+const adminService = require('../admins/admins.service')
 const Errors = require('../utils/errors')
 
 // verify the authentication token sent in the header
@@ -10,7 +10,7 @@ const verifyToken = async (req, res, next) => {
     token = req.headers.authorization.replace('Bearer ', '')
 
     // try and find an admin who has logged in with this token before
-    await adminController.getByToken(token)
+    await adminService.getByToken(token)
     next()
   } catch (err) {
     // if no admin was found
@@ -26,10 +26,10 @@ const verifyToken = async (req, res, next) => {
       }
 
       // check if the email is in the system
-      const uid = await adminController.getByEmail(userJson.email)
+      const uid = await adminService.getByEmail(userJson.email)
 
       // update that admin's token to this one
-      await adminController.setToken(uid, token)
+      await adminService.setToken(uid, token)
       next()
     } catch (err2) {
       console.log(err2)

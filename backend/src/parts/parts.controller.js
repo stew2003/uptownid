@@ -7,19 +7,19 @@ const sys = require('../utils/system')
 const Errors = require('../utils/errors')
 
 const { validate } = require('../middleware/validator')
-const schemas = require('../validation/part')
+const schemas = require('./parts.schemas')
 
-const partController = require('../queries/part')
-const metaController = require('../queries/partMeta')
-const spaceController = require('../spaces/space')
+const partService = require('./parts.service')
+const metaService = require('../partMeta/partMeta.service')
+const spaceService = require('../spaces/space.service')
 
 const router = express.Router()
 
 // handle request to get all parts associated with shoe
 router.get('/parts', async (req, res, next) => {
   try {
-    const saved = await partController.getByShoe(req.query.sid, 1)
-    const unsaved = await partController.getByShoe(req.query.sid, 0)
+    const saved = await partService.getByShoe(req.query.sid, 1)
+    const unsaved = await partService.getByShoe(req.query.sid, 0)
     res.send({ saved, unsaved })
   } catch (err) {
     next(err)
@@ -31,18 +31,18 @@ router.post(
   '/part',
   auth.verifyToken,
   fileUpload(),
-  validate('body', schemas.new),
+  validate('body', schemas.create),
   validate('files', schemas.png),
   async (req, res, next) => {
     try {
       // create the part meta with the posted information
-      const newPartMeta = await metaController.new({
+      const newPartMeta = await metaService.create({
         ...req.body,
         pid: req.body.pid
       })
 
       // update the default part meta
-      const newPart = await partController.edit({
+      const newPart = await partService.edit({
         ...req.body,
         defaultPmid: newPartMeta.pmid
       })
@@ -51,10 +51,10 @@ router.post(
       const path = `${sys.shoePath}/${newPart.sid}/${newPartMeta.pid}/${newPartMeta.pmid}/${req.files.image.name}`
 
       // upload to the digital ocean space
-      await spaceController.upload(req.files.image, path)
+      await spaceService.upload(req.files.image, path)
 
       // edit the path of the newly created partMeta
-      await metaController.editPath(newPartMeta.pmid, path)
+      await metaService.editPath(newPartMeta.pmid, path)
 
       res.send(newPart)
     } catch (err) {
@@ -71,7 +71,7 @@ router.put(
   async (req, res, next) => {
     try {
       // edit the part in the database and send the result.
-      res.send(await partController.edit(req.body))
+      res.send(await partService.edit(req.body))
     } catch (err) {
       next(new Errors.InternalServerError(err.message))
     }

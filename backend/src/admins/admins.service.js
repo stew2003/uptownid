@@ -1,9 +1,9 @@
-const pool = require('./connection')
+const pool = require('../utils/connection')
 const Errors = require('../utils/errors')
 
 module.exports = {
   // create a new administrator
-  new: async ({ name, email }) => {
+  create: async ({ name, email }) => {
     try {
       const newAdmin = await pool.query(
         'INSERT INTO Admins (name, email) VALUES (?,?); SELECT * FROM Admins WHERE uid = LAST_INSERT_ID();',

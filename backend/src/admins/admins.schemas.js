@@ -1,8 +1,8 @@
 const Joi = require('@hapi/joi')
-const global = require('./global')
+const global = require('../utils/global.schemas')
 
 module.exports = {
-  new: Joi.object()
+  create: Joi.object()
     .keys({
       name: global.friendlyName,
       email: Joi.string()
