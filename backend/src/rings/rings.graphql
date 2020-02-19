@@ -1,0 +1,30 @@
+type Ring {
+  id: Int!
+  strictName: String!
+  friendlyName: String!
+  isFinished: Boolean!
+  options: [Option]!
+}
+
+type Option {
+  id: Int!
+  strictName: String!
+  friendlyName: String!
+  key: String!
+}
+
+input EditRing {
+  friendlyName: String!
+  isFinished: Boolean!
+}
+
+type Query {
+  rings(all: Boolean): [Ring]
+  ring(id: Int!): Ring
+}
+
+type Mutation {
+  createRing(friendlyName: String!): Ring!
+  editRing(id: Int! input: EditRing!): Ring!
+  deleteRing(id: Int!): Ring!
+}

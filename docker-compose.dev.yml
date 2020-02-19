@@ -2,7 +2,7 @@ version: "3.3"
 
 services:
   mysql:
-    container_name: mysql_uptownid
+    container_name: mysql
     image: mysql:5.7
     environment:
       MYSQL_USER: ${MYSQL_DEV_USER}
@@ -14,63 +14,59 @@ services:
     restart: always
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./database/create_db.sql:/docker-entrypoint-initdb.d/create_db.sql
-      - ./database/insert_db.sql:/docker-entrypoint-initdb.d/insert_db.sql
 
   api:
-    container_name: api_uptownid
+    container_name: api
     depends_on:
       - mysql
     links:
       - mysql
     build:
       context: ./backend
-      dockerfile: Dockerfile-dev
+      dockerfile: Dockerfile.dev
     environment:
       NODE_ENV: development
       MYSQL_USER: ${MYSQL_DEV_USER}
       MYSQL_PASSWORD: ${MYSQL_DEV_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DEV_DATABASE}
       MYSQL_HOST_IP: mysql
-      SESSION_SECRET: ${SESSION_SECRET}
-      PORT: ${API_PORT}
-      HOST: ${API_HOST}
+      PORT: 8080
     expose:
       - 8080
     ports:
       - 8080:8080
     volumes:
       - ./backend:/app
-    command: npm run dev
+    command: npm run start:dev
 
-  frontend:
-    container_name: frontend_uptownid
-    depends_on:
-      - api
-    links:
-      - api
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile-dev
-    environment:
-      NUXT_PORT: 3000
-      NUXT_HOST: 0.0.0.0
-      NODE_ENV: development
-      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
-    expose:
-      - 3000
-    ports:
-      - 3000:3000
-    volumes:
-      - ./frontend:/app
-    command: npm run dev
+  # frontend:
+  #   container_name: frontend
+  #   depends_on:
+  #     - api
+  #   links:
+  #     - api
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: Dockerfile.dev
+  #   environment:
+  #     NUXT_PORT: 3000
+  #     NUXT_HOST: 0.0.0.0
+  #     NODE_ENV: development
+  #     GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+  #   expose:
+  #     - 3000
+  #   ports:
+  #     - 3000:3000
+  #   volumes:
+  #     - ./frontend:/app
+  #   command: npm run dev
 
   ngnix:
-    container_name: nginx_uptownid
+    container_name: nginx
     image: nginx:latest
     depends_on:
       - api
-      - frontend
+      # - frontend
     restart: always
     volumes:
       - ./nginx/nginx.dev.conf:/etc/nginx/conf.d/default.conf

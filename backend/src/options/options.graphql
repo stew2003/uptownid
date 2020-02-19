@@ -1,0 +1,34 @@
+scalar Upload
+
+type Option {
+  id: Int!
+  strictName: String!
+  friendlyName: String!
+  key: String!
+  ring: Ring!
+}
+
+type Ring {
+  id: Int!
+  strictName: String!
+  friendlyName: String!
+  isFinished: Boolean!
+}
+
+input EditOption {
+  friendlyName: String!
+  key: String!
+  position: Int!
+  ringId: Int!
+}
+
+type Query {
+  options(ringId: Int): [Option]
+  option(id: Int!): Option
+}
+
+type Mutation {
+  createOption(friendlyName: String! ringId: Int! icon: Upload!): Option!
+  editOption(id: Int! input: EditOption!): Option!
+  deleteOption(id: Int!): Option!
+}
