@@ -2,7 +2,7 @@ const AWS = require('aws-sdk')
 const Errors = require('../utils/errors')
 
 // Configure client for use with Spaces
-const endpoint = new AWS.Endpoint(process.env.ENDPOINT)
+const endpoint = new AWS.Endpoint(process.env.AWS_ENDPOINT)
 const s3 = new AWS.S3({
   endpoint,
   accessKeyId: process.env.AWS_KEY,

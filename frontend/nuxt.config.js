@@ -58,7 +58,7 @@ export default {
    ** See https://axios.nuxtjs.org/options
    */
   axios: {
-    baseURL: 'https://wwww.uptownidlab.com/api/v1'
+    baseURL: 'https://www.uptownidlab.com/api/v1'
   },
   /*
    ** Auth module configuration

@@ -11,14 +11,14 @@
   ],
   "env": {
     "GOOGLE_CLIENT_ID": "@google_client_id",
-    "DEFAULT_SHOE_WIDTH": 600,
+    "DEFAULT_SHOE_WIDTH": "600",
     "CDN": "nyc3.cdn.digitaloceanspaces.com",
     "BUCKET": "uptownid"
   },
   "build": {
     "env": {
       "GOOGLE_CLIENT_ID": "@google_client_id",
-      "DEFAULT_SHOE_WIDTH": 600,
+      "DEFAULT_SHOE_WIDTH": "600",
       "CDN": "nyc3.cdn.digitaloceanspaces.com",
       "BUCKET": "uptownid"
     }
