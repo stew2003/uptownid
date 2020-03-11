@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "nuxt.config.js",
+      "use": "@nuxtjs/now-builder",
+      "config": {
+
+      }
+    }
+  ],
+  "env": {
+    "GOOGLE_CLIENT_ID": "@google_client_id",
+    "DEFAULT_SHOE_WIDTH": 600,
+    "CDN": "nyc3.cdn.digitaloceanspaces.com",
+    "BUCKET": "uptownid"
+  },
+  "build": {
+    "env": {
+      "GOOGLE_CLIENT_ID": "@google_client_id",
+      "DEFAULT_SHOE_WIDTH": 600,
+      "CDN": "nyc3.cdn.digitaloceanspaces.com",
+      "BUCKET": "uptownid"
+    }
+  }
+}
