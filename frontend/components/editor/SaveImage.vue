@@ -12,6 +12,7 @@
 </template>
 
 <script>
+import formData from '@/plugins/FormData'
 /* eslint-disable no-console */
 
 export default {
@@ -23,6 +24,10 @@ export default {
     top: {
       type: Number,
       default: 50
+    },
+    loading: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
@@ -32,26 +37,29 @@ export default {
     }
   },
   methods: {
-    loadImage(url) {
+    loadImage(url, isSpace = true) {
       return new Promise((resolve) => {
         const image = new Image()
         image.onload = () => {
           resolve(image)
         }
-        image.src =
-          url.slice(0, 5) === '/app/'
-            ? `${this.$axios.defaults.baseURL}/${url.replace('/app/', '')}`
-            : url
+        image.crossOrigin = 'anonymous'
+        image.src = isSpace
+          ? `https://${process.env.BUCKET}.${process.env.CDN}/${url}?crossorigin`
+          : url
       })
     },
     async save() {
       try {
+        /// start the loading
+        this.$emit('loading', true)
         const canvas = document.createElement('canvas')
         canvas.id = 'UptownIDesign'
 
         // load in the background image
         const background = await this.loadImage(
-          require('~/assets/background.png')
+          require('~/assets/background.png'),
+          false
         )
 
         // set the canavs dimensions to be the same as those of the background image
@@ -67,6 +75,8 @@ export default {
 
           // load in the shoe svg
           const svg = await this.loadImage(this.$store.state.shoes.curShoe.path)
+
+          // use the svg to calculate the center of the shoe
           const centerX = canvas.width / 2 - this.shoeWidth / 2
           const centerY =
             canvas.height / 2 -
@@ -75,6 +85,18 @@ export default {
 
           const scale = this.shoeWidth / process.env.DEFAULT_SHOE_WIDTH
 
+          // draw the shadow
+          const shadow = this.$store.state.shadows.shadow
+          const shadowImg = await this.loadImage(shadow.path)
+          ctx.drawImage(
+            shadowImg,
+            centerX + shadow.x * scale,
+            centerY + shadow.y * scale,
+            shadow.width * scale,
+            shadowImg.height * (shadow.width / shadowImg.width) * scale // keep the aspect ratio the same)
+          )
+
+          // draw the part meta's
           for (const meta of this.$store.state.partMeta.all) {
             const metaImg = await this.loadImage(meta.path)
             ctx.drawImage(
@@ -91,9 +113,17 @@ export default {
         const link = document.createElement('a')
         link.download = 'UptownIDLab.png'
 
-        canvas.toBlob(function(blob) {
+        canvas.toBlob(async (blob) => {
+          // convert the blob to a file
+          const file = new File([blob], 'entry', { type: 'image/png' })
+
+          // upload the file to the gallery
+          await this.$axios.$post('/gallery', formData({ image: file }))
+
+          // download the file
           link.href = URL.createObjectURL(blob)
           link.click()
+          this.$emit('loading', false)
         }, 'image/png')
       } catch (err) {
         this.$nuxt.error(err)

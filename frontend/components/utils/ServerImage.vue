@@ -8,7 +8,7 @@ export default {
   props: {
     src: {
       type: String,
-      required: true
+      default: null
     },
     contain: {
       type: Boolean,
@@ -17,7 +17,9 @@ export default {
   },
   computed: {
     path() {
-      return `https://${process.env.BUCKET}.${process.env.CDN}/${this.src}`
+      return this.src
+        ? `https://${process.env.BUCKET}.${process.env.CDN}/${this.src}`
+        : require('~/assets/error.jpg')
     }
   }
 }

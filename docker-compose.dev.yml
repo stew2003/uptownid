@@ -9,6 +9,7 @@ services:
       MYSQL_PASSWORD: ${MYSQL_DEV_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DEV_DATABASE}
       MYSQL_ROOT_PASSWORD: ${MYSQL_DEV_ROOT_PASSWORD}
+      NODE_ENV: development
     ports:
       - 3306:3306
     restart: always
@@ -32,9 +33,6 @@ services:
       MYSQL_PASSWORD: ${MYSQL_DEV_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DEV_DATABASE}
       MYSQL_HOST_IP: mysql
-      SESSION_SECRET: ${SESSION_SECRET}
-      PORT: ${API_PORT}
-      HOST: ${API_HOST}
     expose:
       - 8080
     ports:
@@ -56,7 +54,6 @@ services:
       NUXT_PORT: 3000
       NUXT_HOST: 0.0.0.0
       NODE_ENV: development
-      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
     expose:
       - 3000
     ports:

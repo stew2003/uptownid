@@ -16,10 +16,14 @@ export default {
       store.commit('parts/SET_SAVED_PARTS', [])
       store.commit('partMeta/SET_PART_META', [])
       store.commit('options/SET_OPTIONS', [])
+      store.commit('shadows/SET_SHADOW', {})
 
       await store.dispatch('rings/get_rings')
       await store.dispatch('shoes/get_available_shoes')
-      await store.dispatch('shoes/set_shoe', store.state.shoes.all[0].sid)
+
+      if (store.state.shoes.all.length > 0) {
+        await store.dispatch('shoes/set_shoe', store.state.shoes.all[0].sid)
+      }
     } catch (err) {
       error({
         message: err.response.data.message,

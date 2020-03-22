@@ -1,19 +1,39 @@
 <template>
   <div>
-    <Pedestal :scale="scale" :top="top" />
-    <ColorName :scale="scale" :top="top" :oid="curOid" />
-    <Shoe :scale="scale" :top="top" @part-click="partClick" />
-    <Ring
-      v-if="curRid != 0"
-      :rid="curRid"
-      :scale="scale"
-      :top="top"
-      :oid="curOid"
-      @replace-meta="replaceMeta"
-    />
-    <SaveImage :scale="scale" :top="top" />
-    <!-- <Total :scale="scale" :top="top" /> -->
-    <RingPicker v-if="curRid != 0" v-model="curRid" :scale="scale" :top="top" />
+    <template v-if="$store.state.shoes.curShoe">
+      <ColorName :scale="scale" :top="top" :oid="curOid" />
+      <Shoe :scale="scale" :top="top" @part-click="partClick" />
+      <Ring
+        v-if="curRid != 0"
+        :rid="curRid"
+        :scale="scale"
+        :top="top"
+        :oid="curOid"
+        @replace-meta="replaceMeta"
+      />
+      <SaveImage :scale="scale" :top="top" @loading="loading = $event" />
+      <!-- <Total :scale="scale" :top="top" /> -->
+      <RingPicker
+        v-if="curRid != 0"
+        v-model="curRid"
+        :scale="scale"
+        :top="top"
+      />
+      <v-overlay :value="loading">
+        <v-progress-circular indeterminate size="64"></v-progress-circular>
+      </v-overlay>
+    </template>
+    <template v-else>
+      <div
+        :style="
+          `position: absolute; left: 50%; top: ${top}%; transform: translate(-50%, -50%);`
+        "
+      >
+        <h1 :style="`text-align: center; font-size: ${80 * scale}px;`">
+          Come Back Soon
+        </h1>
+      </div>
+    </template>
   </div>
 </template>
 
@@ -21,7 +41,6 @@
 import Shoe from '@/components/editor/Shoe.vue'
 import Ring from '@/components/editor/Ring.vue'
 import RingPicker from '@/components/editor/RingPicker.vue'
-import Pedestal from '@/components/editor/Pedestal.vue'
 // import Total from '@/components/editor/Total.vue'
 import ColorName from '@/components/editor/ColorName.vue'
 import SaveImage from '@/components/editor/SaveImage.vue'
@@ -31,7 +50,6 @@ export default {
     Shoe,
     Ring,
     RingPicker,
-    Pedestal,
     // Total,
     ColorName,
     SaveImage
@@ -44,7 +62,8 @@ export default {
       scale: 3 / 4,
       top: 50,
       widthLimit: 650,
-      heightLimit: 900
+      heightLimit: 900,
+      loading: false
     }
   },
   created() {

@@ -10,9 +10,14 @@
       @click="svgClick"
     >
       <ServerImage
+        :key="`shadow-${shadow.shid}`"
+        :src="shadow.path"
+        :style="`${style(shadow)} max-width: none;`"
+      />
+      <ServerImage
         v-for="meta in partMeta"
         :id="`${meta.htmlId}-img`"
-        :key="meta.pmid"
+        :key="`meta-${meta.pmid}`"
         :src="meta.path"
         :style="style(meta)"
         class="meta"
@@ -47,12 +52,15 @@ export default {
   computed: {
     partMeta() {
       return this.$store.state.partMeta.all
+    },
+    shadow() {
+      return this.$store.state.shadows.shadow
     }
   },
   methods: {
-    style(meta) {
-      return `position: absolute; top: ${meta.y *
-        this.scale}px; left: ${meta.x * this.scale}px; width: ${meta.width *
+    style(image) {
+      return `position: absolute; top: ${image.y *
+        this.scale}px; left: ${image.x * this.scale}px; width: ${image.width *
         this.scale}px; height: auto; pointer-events: none;`
     },
     async svgClick(event) {

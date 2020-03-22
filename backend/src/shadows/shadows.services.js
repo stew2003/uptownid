@@ -6,7 +6,7 @@ module.exports = {
   create: async ({ sid, x, y, width }) => {
     try {
       const newShadow = await pool.query(
-        'INSERT INTO Shadows (sid, x, y, width) VALUES (?,?,?,?); SELECT * FROM Shadows shid = LAST_INSERT_ID();',
+        'INSERT INTO Shadows (sid, x, y, width) VALUES (?,?,?,?); SELECT * FROM Shadows WHERE shid = LAST_INSERT_ID();',
         [sid, x, y, width]
       )
 
@@ -29,7 +29,7 @@ module.exports = {
       )
       // if the  edited shadow does not exist
       if (!editedShadow[1][0]) {
-        throw new Error('The ring wa snot edited correctly')
+        throw new Error('The shadow was not edited correctly')
       }
 
       return editedShadow[1][0]
@@ -70,6 +70,18 @@ module.exports = {
     try {
       const shadow = await pool.query('SELECT * FROM Shadows WHERE shid = ?;', [
         shid
+      ])
+      return shadow[0]
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // get a specific shadow by shoe
+  getByShoe: async (sid) => {
+    try {
+      const shadow = await pool.query('SELECT * FROM Shadows WHERE sid = ?;', [
+        sid
       ])
       return shadow[0]
     } catch (err) {
