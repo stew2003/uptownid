@@ -9,7 +9,6 @@ services:
       MYSQL_PASSWORD: ${MYSQL_DEV_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DEV_DATABASE}
       MYSQL_ROOT_PASSWORD: ${MYSQL_DEV_ROOT_PASSWORD}
-      NODE_ENV: development
     ports:
       - 3306:3306
     restart: always
@@ -21,8 +20,6 @@ services:
   api:
     container_name: api_uptownid
     depends_on:
-      - mysql
-    links:
       - mysql
     build:
       context: ./backend
@@ -45,8 +42,6 @@ services:
   frontend:
     container_name: frontend_uptownid
     depends_on:
-      - api
-    links:
       - api
     build:
       context: ./frontend

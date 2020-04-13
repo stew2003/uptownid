@@ -60,7 +60,10 @@ export default {
    */
   axios: {
     baseURL: 'http://api:8080',
-    browserBaseURL: 'https://uptownidlab.com/api/v1'
+    browserBaseURL:
+      process.env.NODE_ENV === 'development'
+        ? 'http://localhost/api/v1'
+        : 'https://wwww.uptownidlab.com/api/v1'
   },
   /*
    ** Auth module configuration
