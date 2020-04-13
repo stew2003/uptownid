@@ -1,6 +1,6 @@
 <template>
   <v-app>
-    <v-content class="background font">
+    <v-content id="background" class="font">
       <v-row class="nav font" justify="center">
         <v-col cols="4" class="pl-3 text-center">
           <nuxt-link to="/gallery" exact>GALLERY</nuxt-link>
@@ -19,13 +19,6 @@
 
 <script>
 export default {
-  data() {
-    return {
-      hoverLeft: false,
-      hoverCenter: false,
-      hoverRight: false
-    }
-  },
   methods: {
     async logout() {
       await this.$auth.logout()
@@ -41,10 +34,15 @@ export default {
   src: url('~assets/BaronNeue.woff') format('opentype');
 }
 
-.background {
+#background {
   background-image: url('~assets/background.png');
   background-origin: content-box content-box;
   background-position: center center;
+}
+
+.white {
+  background-color: white !important;
+  background-image: none !important;
 }
 
 .font {

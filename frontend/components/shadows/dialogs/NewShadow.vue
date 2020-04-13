@@ -24,7 +24,9 @@
             </v-row>
             <v-row justify="center">
               <div
-                style="height: auto; width: 600px; position: relative; display: flex;"
+                :style="
+                  `height: auto; width: ${defaultShoeWidth}px; position: relative; display: flex;`
+                "
               >
                 <SvgImage :src="this.$store.state.shoes.curShoe.path" />
                 <vue-draggable-resizable
@@ -69,6 +71,7 @@ export default {
     return {
       dialog: false,
       loading: false,
+      defaultShoeWidth: process.env.DEFAULT_SHOE_WIDTH,
       x: 0,
       y: 0,
       width: 100,

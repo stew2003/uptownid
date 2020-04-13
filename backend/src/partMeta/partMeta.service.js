@@ -80,6 +80,16 @@ module.exports = {
     }
   },
 
+  // get many partMetas by an array of pmids
+  getMany: async (pmids) => {
+    try {
+      const partMeta = await pool.query('SELECT * FROM PartMeta WHERE pmid IN (?);', [pmids])
+      return partMeta
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
   // get a partMeta by its different foreign keys
   getByKeys: async ({ pid, oid }) => {
     try {

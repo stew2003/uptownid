@@ -26,10 +26,10 @@ const verifyToken = async (req, res, next) => {
       }
 
       // check if the email is in the system
-      const uid = await adminService.getByEmail(userJson.email)
+      const aid = await adminService.getByEmail(userJson.email)
 
       // update that admin's token to this one
-      await adminService.setToken(uid, token)
+      await adminService.setToken(aid, token)
       next()
     } catch (err2) {
       console.log(err2)

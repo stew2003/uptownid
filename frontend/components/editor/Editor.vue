@@ -11,7 +11,7 @@
         :oid="curOid"
         @replace-meta="replaceMeta"
       />
-      <SaveImage :scale="scale" :top="top" @loading="loading = $event" />
+      <SaveDesign :scale="scale" :top="top" />
       <!-- <Total :scale="scale" :top="top" /> -->
       <RingPicker
         v-if="curRid != 0"
@@ -19,9 +19,6 @@
         :scale="scale"
         :top="top"
       />
-      <v-overlay :value="loading">
-        <v-progress-circular indeterminate size="64"></v-progress-circular>
-      </v-overlay>
     </template>
     <template v-else>
       <div
@@ -43,7 +40,7 @@ import Ring from '@/components/editor/Ring.vue'
 import RingPicker from '@/components/editor/RingPicker.vue'
 // import Total from '@/components/editor/Total.vue'
 import ColorName from '@/components/editor/ColorName.vue'
-import SaveImage from '@/components/editor/SaveImage.vue'
+import SaveDesign from '@/components/editor/SaveDesign.vue'
 
 export default {
   components: {
@@ -52,7 +49,7 @@ export default {
     RingPicker,
     // Total,
     ColorName,
-    SaveImage
+    SaveDesign
   },
   data() {
     return {

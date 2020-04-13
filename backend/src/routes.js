@@ -9,6 +9,7 @@ const partMetaController = require('./partMeta/partMeta.controller')
 const authsController = require('./auths/auths.controller')
 const shadowsController = require('./shadows/shadows.controller')
 const galleryController = require('./gallery/gallery.controller')
+const usersController = require('./users/users.controller')
 
 const router = express.Router()
 
@@ -22,5 +23,6 @@ router.use('/', partMetaController)
 router.use('/', authsController)
 router.use('/', shadowsController)
 router.use('/', galleryController)
+router.use('/', usersController)
 
 module.exports = router

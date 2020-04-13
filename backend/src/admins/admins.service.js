@@ -6,7 +6,7 @@ module.exports = {
   create: async ({ name, email }) => {
     try {
       const newAdmin = await pool.query(
-        'INSERT INTO Admins (name, email) VALUES (?,?); SELECT * FROM Admins WHERE uid = LAST_INSERT_ID();',
+        'INSERT INTO Admins (name, email) VALUES (?,?); SELECT * FROM Admins WHERE aid = LAST_INSERT_ID();',
         [name, email]
       )
       // if the new_option isn't null
@@ -22,12 +22,12 @@ module.exports = {
     }
   },
 
-  // set an admin token by uid
-  setToken: async (uid, token) => {
+  // set an admin token by aid
+  setToken: async (aid, token) => {
     try {
-      await pool.query('UPDATE Admins SET token = ? WHERE uid = ?;', [
+      await pool.query('UPDATE Admins SET token = ? WHERE aid = ?;', [
         token,
-        uid
+        aid
       ])
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
@@ -35,10 +35,10 @@ module.exports = {
   },
 
   // delete an admin
-  delete: async (uid) => {
+  delete: async (aid) => {
     try {
       // apply deletion to admins table
-      await pool.query('DELETE FROM Admins WHERE uid = ?;', [uid])
+      await pool.query('DELETE FROM Admins WHERE aid = ?;', [aid])
       return
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
@@ -49,7 +49,7 @@ module.exports = {
   getAll: async () => {
     try {
       // get all admins
-      const admins = await pool.query('SELECT uid, name, email FROM Admins;')
+      const admins = await pool.query('SELECT aid, name, email FROM Admins;')
       return admins
     } catch (err) {
       throw new Errors.InternalServerError('Could not get admins.')
@@ -70,7 +70,7 @@ module.exports = {
         if (!admin[0]) {
           throw new Error('There is no admin with that email!')
         }
-        return admin[0].uid
+        return admin[0].aid
       } catch (err) {
         throw new Errors.InternalServerError(err.message)
       }

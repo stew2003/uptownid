@@ -13,7 +13,7 @@ module.exports = {
 
   delete: Joi.object()
     .keys({
-      uid: global.id
+      aid: global.id
     })
     .required()
 }

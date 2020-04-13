@@ -1,6 +1,6 @@
 <template>
-  <v-container>
-    <v-row justify="center">
+  <v-container style="align-items: start; width: 95%;" fluid fill-height>
+    <v-row justify="start">
       <GalleryEntry
         v-for="entry in gallery"
         :key="`entry-${entry.gid}`"
@@ -28,8 +28,9 @@ export default {
         statusCode: err.response.status
       })
     }
+  },
+  mounted() {
+    document.getElementById('background').classList.add('white')
   }
 }
 </script>
-
-<style></style>

@@ -3,10 +3,11 @@ const Errors = require('../utils/errors')
 
 module.exports = {
   // add a new entry in teh gallery
-  add: async () => {
+  add: async ({ uid, name }) => {
     try {
       const newEntry = await pool.query(
-        'INSERT INTO Gallery (created) VALUES (NOW()); SELECT * FROM Gallery WHERE gid = LAST_INSERT_ID();'
+        'INSERT INTO Gallery (uid, name, created) VALUES (?, ?, NOW()); SELECT g.*, u.name AS user FROM Gallery g JOIN Users u ON g.uid = u.uid WHERE gid = LAST_INSERT_ID();',
+        [uid, name]
       )
 
       // if the new entry isn't null
@@ -58,7 +59,9 @@ module.exports = {
   // get the gallery
   get: async () => {
     try {
-      const gallery = await pool.query('SELECT * FROM Gallery;')
+      const gallery = await pool.query(
+        'SELECT g.*, u.name AS user FROM Gallery g JOIN Users u ON g.uid = u.uid;'
+      )
       return gallery
     } catch (err) {
       throw new Errors.InternalServerError(err.message)

@@ -2,11 +2,24 @@ const Joi = require('@hapi/joi')
 const global = require('../utils/global.schemas')
 
 module.exports = {
-  png: Joi.object()
+  create: Joi.object()
     .keys({
-      image: global.png.required()
+      sid: global.id,
+      pmids: Joi.array()
+        .items(global.id)
+        .min(1),
+      designName: Joi.string()
+        .allow('')
+        .optional(),
+      userName: Joi.string()
+        .allow('')
+        .optional(),
+      userEmail: Joi.string()
+        .email()
+        .required()
     })
     .required(),
+
   delete: Joi.object()
     .keys({
       gid: global.id

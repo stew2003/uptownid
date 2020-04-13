@@ -30,6 +30,9 @@ export default {
         statusCode: err.response.status
       })
     }
+  },
+  mounted() {
+    document.getElementById('background').classList.remove('white')
   }
 }
 </script>

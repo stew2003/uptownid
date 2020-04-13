@@ -41,7 +41,7 @@ router.delete(
   async (req, res, next) => {
     try {
       // apply deletion
-      await adminService.delete(req.query.uid)
+      await adminService.delete(req.query.aid)
       res.send()
     } catch (err) {
       next(new Errors.InternalServerError(err.message))

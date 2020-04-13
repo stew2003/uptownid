@@ -59,7 +59,9 @@
                 </v-row>
                 <v-row justify="center">
                   <div
-                    style="height: auto; width: 600px; position: relative; display: flex;"
+                    :style="
+                      `height: auto; width: ${defaultShoeWidth}px; position: relative; display: flex;`
+                    "
                   >
                     <SvgImage
                       :id="part.htmlId"
@@ -110,6 +112,7 @@ export default {
   data() {
     return {
       dialog: false,
+      defaultShoeWidth: process.env.DEFAULT_SHOE_WIDTH,
       friendlyName: this.part.friendlyName,
       defaultPartMeta: {
         oid: 0,

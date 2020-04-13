@@ -43,7 +43,7 @@ router.post(
   validate('files', schemas.svg),
   async (req, res, next) => {
     try {
-      // create the new shoe in the db and make a preliminary path based off of the resulting UID
+      // create the new shoe in the db and make a preliminary path based off of the resulting sid
       const newShoe = await shoeService.create(req.body)
       const path = `${sys.shoePath}/${newShoe.sid}/${req.files.file.name}`
 

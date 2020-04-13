@@ -38,7 +38,7 @@ router.post(
   validate('files', schemas.icon),
   async (req, res, next) => {
     try {
-      // create the new option in the db and make a preliminary path based off of the resulting UID
+      // create the new option in the db and make a preliminary path based off of the resulting oid
       const newOption = await optionService.create(req.body)
 
       // set the path of the new icon
