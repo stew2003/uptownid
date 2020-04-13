@@ -8,7 +8,7 @@
     >
       <ServerImage
         :id="`option-${option.oid}`"
-        :src="option.iconPath"
+        :src="option.path"
         :class="`optionIcon ${option.oid === oid ? 'activeIcon' : ''}`"
       />
     </div>

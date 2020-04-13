@@ -9,14 +9,14 @@ export const mutations = {
 
   ADD_ADMIN(state, admin) {
     state.all.push({
-      uid: admin.uid,
+      aid: admin.aid,
       name: admin.name,
       email: admin.email
     })
   },
 
-  REMOVE_ADMIN(state, deletedUid) {
-    state.all = state.all.filter((admin) => admin.uid !== deletedUid)
+  REMOVE_ADMIN(state, deletedAid) {
+    state.all = state.all.filter((admin) => admin.aid !== deletedAid)
   }
 }
 
@@ -31,10 +31,10 @@ export const actions = {
     }
   },
 
-  async remove_admin({ commit }, uid) {
+  async remove_admin({ commit }, aid) {
     try {
-      await this.$axios.$delete(`/admin?uid=${uid}`)
-      commit('REMOVE_ADMIN', uid)
+      await this.$axios.$delete(`/admin?aid=${aid}`)
+      commit('REMOVE_ADMIN', aid)
       return
     } catch (err) {
       throw err

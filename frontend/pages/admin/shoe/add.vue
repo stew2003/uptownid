@@ -31,7 +31,16 @@
               <v-btn @click="next" class="success">Next</v-btn>
             </v-card-actions>
           </template>
-          <template v-if="step == 2">
+          <template v-if="step === 2">
+            <v-card-text>
+              <ShadowItem />
+            </v-card-text>
+            <v-card-actions class="grey lighten-2">
+              <v-spacer></v-spacer>
+              <v-btn @click="next" class="success">Next</v-btn>
+            </v-card-actions>
+          </template>
+          <template v-if="step === 3">
             <v-card-text>
               <v-form ref="isReady" lazy-validation>
                 <v-switch
@@ -49,35 +58,31 @@
         </v-card>
       </v-col>
     </v-row>
-
-    <v-snackbar v-model="snackbar" :top="true" color="error">
-      {{ snackbarText }}
-      <v-btn @click="snackbar = false" dark text>
-        Close
-      </v-btn>
-    </v-snackbar>
   </v-container>
 </template>
 
 <script>
 import AddAsset from '@/components/assets/AddAsset.vue'
 import Parts from '@/components/parts/Parts.vue'
+import ShadowItem from '@/components/shadows/ShadowItem.vue'
 
 export default {
   middleware: ['auth', 'verify'],
   components: {
     AddAsset,
-    Parts
+    Parts,
+    ShadowItem
   },
   data() {
     return {
-      snackbar: false,
-      snackbarText: '',
       isReady: false,
       switchRules: [
         (v) =>
           !(v && this.$store.state.parts.unsaved.length > 0) ||
-          'The shoe needs to be fully configured before you can sell it'
+          'The shoe needs to be fully configured before you can sell it',
+        (v) =>
+          !(v && this.$store.state.shadows.shadow) ||
+          'The shoe needs a shadow before you can sell it'
       ]
     }
   },
@@ -94,6 +99,9 @@ export default {
   async fetch({ store, error }) {
     try {
       await store.dispatch('options/get_options')
+      store.commit('shoes/SET_CUR_SHOE', {})
+      store.commit('parts/SET_SAVED_PARTS', [])
+      store.commit('parts/SET_UNSAVED_PARTS', [])
     } catch (err) {
       error({
         message: err.response.data.message,
@@ -103,15 +111,28 @@ export default {
   },
   methods: {
     next() {
-      if (
-        this.$store.state.parts.unsaved.length === 0 &&
-        this.$store.state.parts.saved.length > 0
-      ) {
-        this.$store.commit('shoes/INCREMENT_ADD_STEP')
-      } else {
-        this.snackbarText =
-          'You need to finish configuring this shoe before you can finish'
-        this.snackbar = true
+      if (this.step === 1) {
+        if (
+          this.$store.state.parts.unsaved.length === 0 &&
+          this.$store.state.parts.saved.length > 0
+        ) {
+          this.$store.commit('shoes/INCREMENT_ADD_STEP')
+        } else {
+          this.$store.commit('snackbar/SHOW', {
+            message: 'Finish shoe configuration first',
+            color: 'warning'
+          })
+        }
+      }
+      if (this.step === 2) {
+        if (this.$store.state.shadows.shadow) {
+          this.$store.commit('shoes/INCREMENT_ADD_STEP')
+        } else {
+          this.$store.commit('snackbar/SHOW', {
+            message: 'Add shadow first',
+            color: 'warning'
+          })
+        }
       }
     },
     async finish() {

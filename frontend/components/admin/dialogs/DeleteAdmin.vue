@@ -46,7 +46,7 @@ export default {
     async deleteAdmin() {
       try {
         this.loading = true
-        await this.$store.dispatch('admins/remove_admin', this.admin.uid)
+        await this.$store.dispatch('admins/remove_admin', this.admin.aid)
         this.loading = false
         this.dialog = false
         this.$store.commit('snackbar/SHOW', {

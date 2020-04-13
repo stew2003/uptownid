@@ -36,7 +36,7 @@
                       <AssetSelect
                         v-model="defaultPmid"
                         :rules="selectRules"
-                        :label="Default"
+                        label="Default"
                         type="partMeta"
                       />
                     </v-row>

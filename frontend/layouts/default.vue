@@ -70,7 +70,7 @@ export default {
         },
         {
           title: 'Options',
-          icon: 'mdi-settings',
+          icon: 'mdi-checkbox-blank-circle',
           to: '/admin/manage/options'
         },
         {
@@ -82,6 +82,11 @@ export default {
           title: 'Edit Shoe',
           icon: 'mdi-pencil',
           to: '/admin/shoe/edit'
+        },
+        {
+          title: 'Gallery',
+          icon: 'mdi-image',
+          to: '/admin/manage/gallery'
         }
       ]
     }

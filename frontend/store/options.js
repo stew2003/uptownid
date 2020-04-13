@@ -15,7 +15,7 @@ export const mutations = {
       rid: option.rid,
       friendlyName: option.friendlyName,
       strictName: option.strictName,
-      iconPath: option.iconPath
+      path: option.path
     })
   },
 

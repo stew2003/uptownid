@@ -48,14 +48,20 @@
           </v-col>
         </v-row>
       </v-container>
+
+      <v-container v-if="step === 3">
+        <ShadowItem />
+      </v-container>
     </v-card-text>
     <v-card-actions class="grey lighten-2">
       <v-btn v-if="step > 0" @click="step -= 1" class="error">Back</v-btn>
       <v-spacer></v-spacer>
       <!-- eslint-disable-next-line prettier/prettier -->
       <v-btn v-if="step === 0" @click="selectShoe" class="success">Select Shoe</v-btn>
-      <v-btn v-if="step === 1" @click="step++" class="success">Next</v-btn>
-      <v-btn v-if="step === 2" @click="step = 0" class="success">Done</v-btn>
+      <v-btn v-if="step > 0 && step < 3" @click="step++" class="success">
+        Next
+      </v-btn>
+      <v-btn v-if="step === 3" @click="step = 0" class="success">Done</v-btn>
     </v-card-actions>
   </v-card>
 </template>
@@ -63,12 +69,14 @@
 <script>
 import AssetSelect from '@/components/utils/AssetSelect.vue'
 import Parts from '@/components/parts/Parts.vue'
+import ShadowItem from '@/components/shadows/ShadowItem.vue'
 
 export default {
   middleware: ['auth', 'verify'],
   components: {
     AssetSelect,
-    Parts
+    Parts,
+    ShadowItem
   },
   data() {
     return {
@@ -128,6 +136,7 @@ export default {
             return shoe.sid === this.sid
           })
         )
+        await this.$store.dispatch('shadows/get_shadow', this.sid)
         await this.$store.dispatch('parts/get_parts', this.sid)
         this.step = 1
       }

@@ -58,6 +58,7 @@ export const actions = {
     try {
       await dispatch('parts/get_parts', sid, { root: true })
       await dispatch('partMeta/get_default_meta', sid, { root: true })
+      await dispatch('shadows/get_shadow', sid, { root: true })
       commit(
         'SET_CUR_SHOE',
         state.all.find((shoe) => {

@@ -1,7 +1,7 @@
 <template>
   <v-list-item>
     <v-list-item-avatar size="25px">
-      <ServerImage :src="option.iconPath" />
+      <ServerImage :src="option.path" />
     </v-list-item-avatar>
     <v-list-item-content>
       {{ option.friendlyName }}

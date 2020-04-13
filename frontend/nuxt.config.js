@@ -42,9 +42,9 @@ export default {
     '@nuxtjs/eslint-module',
     // Doc: https://github.com/nuxt-community/stylelint-module
     '@nuxtjs/stylelint-module',
+    '@nuxtjs/vuetify',
     // Doc: https://github.com/nuxt-community/dotenv-module
-    '@nuxtjs/dotenv',
-    '@nuxtjs/vuetify'
+    ['@nuxtjs/dotenv', { only: ['DEFAULT_SHOE_WIDTH', 'BUCKET', 'CDN'] }]
   ],
   /*
    ** Nuxt.js modules

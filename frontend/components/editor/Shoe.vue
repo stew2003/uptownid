@@ -10,15 +10,20 @@
       @click="svgClick"
     >
       <ServerImage
+        :key="`shadow-${shadow.shid}`"
+        :src="shadow.path"
+        :style="`${style(shadow)} max-width: none;`"
+      />
+      <ServerImage
         v-for="meta in partMeta"
         :id="`${meta.htmlId}-img`"
-        :key="meta.pmid"
-        :src="meta.imgPath"
+        :key="`meta-${meta.pmid}`"
+        :src="meta.path"
         :style="style(meta)"
-        class="shoeImg"
+        class="meta"
       />
       <SvgImage
-        :src="$store.state.shoes.curShoe.svgPath"
+        :src="$store.state.shoes.curShoe.path"
         style="pointer-events: all;"
       />
     </div>
@@ -47,18 +52,20 @@ export default {
   computed: {
     partMeta() {
       return this.$store.state.partMeta.all
+    },
+    shadow() {
+      return this.$store.state.shadows.shadow
     }
   },
   methods: {
-    style(meta) {
-      return `position: absolute; top: ${meta.imgY *
-        this.scale}px; left: ${meta.imgX *
-        this.scale}px; width: ${meta.imgWidth *
+    style(image) {
+      return `position: absolute; top: ${image.y *
+        this.scale}px; left: ${image.x * this.scale}px; width: ${image.width *
         this.scale}px; height: auto; pointer-events: none;`
     },
     async svgClick(event) {
       // get rid of any other brightness filters
-      const allImg = document.getElementsByClassName('shoeImg')
+      const allImg = document.getElementsByClassName('meta')
       for (let i = 0; i < allImg.length; i++) {
         allImg[i].style.filter = 'brightness(100%)'
       }

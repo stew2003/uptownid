@@ -25,7 +25,7 @@ export default {
       immediate: true,
       async handler(src) {
         const content = await this.$axios.$get(
-          `/${this.src.replace('/app/', '')}`
+          `https://${process.env.BUCKET}.${process.env.CDN}/${this.src}`
         )
         if (this.id) {
           const parsedSvg = await parse(content)

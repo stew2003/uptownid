@@ -68,14 +68,5 @@ export const actions = {
     } catch (err) {
       throw err
     }
-  },
-
-  async reorder({ commit, state }) {
-    try {
-      const rings = await this.$axios.put('/rings/reorder', state.all)
-      commit('SET_RINGS', rings)
-    } catch (err) {
-      throw err
-    }
   }
 }

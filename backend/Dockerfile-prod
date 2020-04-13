@@ -2,8 +2,6 @@ FROM node:12.7.0
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY . .
 
 RUN npm install
-
-COPY . .

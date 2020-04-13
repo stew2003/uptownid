@@ -84,16 +84,16 @@ export default {
       ringSelectRules: [(v) => !!v || 'Ring selection is required'],
       file: {
         // eslint-disable-next-line no-useless-escape
-        name: this.option.iconPath.replace(/^.*[\\\/]/, ''),
+        name: this.option.path.replace(/^.*[\\\/]/, ''),
         type: 'image/png',
         isServerImage: true,
-        src: this.option.iconPath
+        src: this.option.path
       },
       fileRules: [
         (v) => !!v || 'File is required',
         (v) => (v !== null && v.type === 'image/png') || 'File must be a png'
       ],
-      filePreview: `${this.option.iconPath}?${new Date().getTime()}`
+      filePreview: `${this.option.path}?${new Date().getTime()}`
     }
   },
   watch: {

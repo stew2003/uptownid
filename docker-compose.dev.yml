@@ -1,0 +1,79 @@
+version: "3.3"
+
+services:
+  mysql:
+    container_name: mysql_uptownid
+    image: mysql:5.7
+    environment:
+      MYSQL_USER: ${MYSQL_DEV_USER}
+      MYSQL_PASSWORD: ${MYSQL_DEV_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DEV_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_DEV_ROOT_PASSWORD}
+      NODE_ENV: development
+    ports:
+      - 3306:3306
+    restart: always
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/create_db.sql:/docker-entrypoint-initdb.d/create_db.sql
+      - ./database/insert_db.sql:/docker-entrypoint-initdb.d/insert_db.sql
+
+  api:
+    container_name: api_uptownid
+    depends_on:
+      - mysql
+    links:
+      - mysql
+    build:
+      context: ./backend
+      dockerfile: Dockerfile-dev
+    environment:
+      NODE_ENV: development
+      MYSQL_USER: ${MYSQL_DEV_USER}
+      MYSQL_PASSWORD: ${MYSQL_DEV_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DEV_DATABASE}
+      MYSQL_HOST_IP: mysql
+    expose:
+      - 8080
+    ports:
+      - 8080:8080
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    command: npm run dev
+
+  frontend:
+    container_name: frontend_uptownid
+    depends_on:
+      - api
+    links:
+      - api
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile-dev
+    environment:
+      NUXT_PORT: 3000
+      NUXT_HOST: 0.0.0.0
+      NODE_ENV: development
+    expose:
+      - 3000
+    ports:
+      - 3000:3000
+    volumes:
+      - ./frontend:/app
+    command: npm run dev
+
+  ngnix:
+    container_name: nginx_uptownid
+    image: nginx:latest
+    depends_on:
+      - api
+      - frontend
+    restart: always
+    volumes:
+      - ./nginx/nginx.dev.conf:/etc/nginx/conf.d/default.conf
+    ports:
+       - 80:80
+
+volumes:
+  mysql_data:
