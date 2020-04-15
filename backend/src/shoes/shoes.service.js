@@ -93,7 +93,9 @@ module.exports = {
   // get all of the availible shoes
   getAvailable: async () => {
     try {
-      const shoes = await pool.query('SELECT * FROM Shoes WHERE isReady = 1;')
+      const shoes = await pool.query(
+        'SELECT sid, friendlyName, path FROM Shoes WHERE isReady = 1;'
+      )
       return shoes
     } catch (err) {
       throw new Errors.InternalServerError(err.message)

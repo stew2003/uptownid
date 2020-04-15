@@ -1,5 +1,10 @@
 <template>
-  <v-img :src="path" :contain="contain" :lazy-src="placeholder">
+  <v-img
+    :src="path"
+    :contain="contain"
+    :lazy-src="placeholder"
+    @load="$emit('loaded')"
+  >
     <template v-if="placeholder" v-slot:placeholder>
       <v-row class="fill-height ma-0" align="center" justify="center">
         <v-progress-circular

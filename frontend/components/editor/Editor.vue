@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div style="height: 100%; width: 100%; display: flex; align-items: center;">
     <template v-if="$store.state.shoes.curShoe">
       <ColorName :scale="scale" :top="top" :oid="curOid" />
       <Shoe :scale="scale" :top="top" @part-click="partClick" />
@@ -20,6 +20,9 @@
         :top="top"
       />
     </template>
+    <template v-else-if="$store.state.shoes.all.length > 1">
+      <ShoePicker />
+    </template>
     <template v-else>
       <div
         :style="
@@ -35,6 +38,7 @@
 </template>
 
 <script>
+import ShoePicker from '@/components/editor/ShoePicker.vue'
 import Shoe from '@/components/editor/Shoe.vue'
 import Ring from '@/components/editor/Ring.vue'
 import RingPicker from '@/components/editor/RingPicker.vue'
@@ -44,6 +48,7 @@ import SaveDesign from '@/components/editor/SaveDesign.vue'
 
 export default {
   components: {
+    ShoePicker,
     Shoe,
     Ring,
     RingPicker,
