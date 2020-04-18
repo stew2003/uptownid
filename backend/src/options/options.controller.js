@@ -108,7 +108,7 @@ router.put(
 router.put(
   '/options/reorder',
   auth.verifyToken,
-  validate('body', schemas.editOption),
+  validate('body', schemas.editOrder),
   async (req, res, next) => {
     try {
       const asyncStatements = []
