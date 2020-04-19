@@ -1,12 +1,14 @@
 const express = require('express')
 
+const stripe = require('stripe')(process.env.STRIPE_SECRET)
+
 const auth = require('../middleware/auth')
 const Errors = require('../utils/errors')
 
 const { validate } = require('../middleware/validator')
 const schemas = require('./payments.schemas')
 
-const stripe = require('stripe')(process.env.STRIPE_SECRET)
+const paymentService = require('./payments.service')
 
 const router = express.Router()
 
@@ -15,7 +17,8 @@ router.post(
   validate('body', schemas.createPaymentIntent),
   async (req, res, next) => {
     try {
-      const shoe = 100
+      const total = await paymentService.total(req.body)
+      console.log(total)
     } catch (err) {
       next(new Errors.InternalServerError(err.message))
     }
