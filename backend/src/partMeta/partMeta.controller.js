@@ -126,7 +126,7 @@ router.delete(
   async (req, res, next) => {
     try {
       // apply deletion
-      const deletedPath = await metaService.delete(req.query.oid)
+      const deletedPath = await metaService.delete(req.query.pmid)
       await spaceService.delete(deletedPath)
       res.send()
     } catch (err) {
