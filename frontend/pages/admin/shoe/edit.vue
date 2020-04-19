@@ -27,11 +27,30 @@
                 label="Shoe Name"
               ></v-text-field>
             </v-col>
+          </v-row>
+          <v-row>
             <v-col cols="12">
+              <v-text-field
+                v-model="price"
+                :rules="priceRules"
+                label="Shoe Price"
+                prepend-icon="mdi-currency-usd"
+                type="number"
+              ></v-text-field>
+            </v-col>
+          </v-row>
+          <v-row justify="start">
+            <v-col cols="3">
               <v-switch
                 v-model="isReady"
-                :rules="switchRules"
-                label="Is this shoe ready to sell?"
+                :rules="readyRules"
+                label="Is this shoe ready for designing?"
+              ></v-switch>
+            </v-col>
+            <v-col cols="3">
+              <v-switch
+                v-model="isPurchasable"
+                label="Is this shoe going to be sold?"
               ></v-switch>
             </v-col>
           </v-row>
@@ -83,10 +102,16 @@ export default {
       step: 0,
       sid: 0,
       isReady: 0,
+      isPurchasable: 0,
       friendlyName: '',
+      price: 0,
       selectRules: [(v) => !!v || 'Selection is required'],
       nameRules: [(v) => !!v || `Shoe name is required`],
-      switchRules: [
+      priceRules: [
+        (v) => !!v || 'The shoe needs a price',
+        (v) => parseInt(v) > 0 || 'The shoe needs a price more than $0'
+      ],
+      readyRules: [
         (v) =>
           !(v && this.$store.state.parts.unsaved.length > 0) ||
           'The shoe needs to be fully configured before you can sell it'
@@ -113,7 +138,9 @@ export default {
   watch: {
     curShoe(shoe) {
       this.isReady = shoe.isReady
+      this.isPurchasable = shoe.isPurchasable
       this.friendlyName = shoe.friendlyName
+      this.price = shoe.price
     }
   },
   async fetch({ store, error }) {
@@ -151,7 +178,9 @@ export default {
               .toLowerCase()
               .split(' ')
               .join('_'),
-            isReady: +this.isReady // convert to 0/1
+            price: this.price,
+            isReady: +this.isReady, // convert to 0/1
+            isPurchasable: +this.isPurchasable
           })
         } catch (err) {
           this.$nuxt.error({

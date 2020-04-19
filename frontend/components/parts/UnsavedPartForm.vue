@@ -130,7 +130,7 @@ export default {
       ],
       priceRules: [
         (v) => !!v || 'The part needs a price',
-        (v) => parseInt(v) > 0 || 'The part needs a price more that $0'
+        (v) => parseInt(v) >= 0 || 'The part needs a price'
       ],
       selectRules: [(v) => !!v || 'Selection is required']
     }

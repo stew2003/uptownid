@@ -19,6 +19,11 @@ module.exports = {
 
   float: Joi.number().required(),
 
+  price: Joi.number()
+    .precision(2)
+    .min(0)
+    .required(),
+
   png: Joi.object()
     .keys({
       name: Joi.string()

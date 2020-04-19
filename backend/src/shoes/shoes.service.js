@@ -3,11 +3,11 @@ const Errors = require('../utils/errors')
 
 module.exports = {
   // add a new shoe to the database
-  create: async ({ strictName, friendlyName }) => {
+  create: async ({ strictName, friendlyName, price }) => {
     try {
       const newShoe = await pool.query(
-        'INSERT INTO Shoes (strictName, friendlyName) VALUES (?,?); SELECT * FROM Shoes WHERE sid = LAST_INSERT_ID();',
-        [strictName, friendlyName]
+        'INSERT INTO Shoes (strictName, friendlyName, price) VALUES (?, ?, ?); SELECT * FROM Shoes WHERE sid = LAST_INSERT_ID();',
+        [strictName, friendlyName, price]
       )
       // if the the new shoe isn't null
       if (!newShoe[1][0]) {
@@ -21,11 +21,18 @@ module.exports = {
   },
 
   // edit a shoe
-  edit: async ({ sid, strictName, friendlyName, isReady }) => {
+  edit: async ({
+    sid,
+    strictName,
+    friendlyName,
+    price,
+    isReady,
+    isPurchasable
+  }) => {
     try {
       const editedShoe = await pool.query(
-        'UPDATE Shoes SET strictName = ?, friendlyName = ?, isReady = ? WHERE sid = ?; SELECT * FROM Shoes WHERE sid = ?;',
-        [strictName, friendlyName, isReady, sid, sid]
+        'UPDATE Shoes SET strictName = ?, friendlyName = ?, price = ?, isReady = ?, isPurchasable =? WHERE sid = ?; SELECT * FROM Shoes WHERE sid = ?;',
+        [strictName, friendlyName, price, isReady, isPurchasable, sid, sid]
       )
 
       if (!editedShoe[1][0]) {
