@@ -9,10 +9,7 @@ module.exports = {
       x: global.float,
       y: global.float,
       width: global.float.min(0),
-      price: Joi.number()
-        .precision(2)
-        .min(0)
-        .required()
+      price: global.price
     })
     .required(),
 
@@ -28,10 +25,7 @@ module.exports = {
       x: global.float,
       y: global.float,
       width: global.float.min(0),
-      price: Joi.number()
-        .precision(2)
-        .min(0)
-        .required(),
+      price: global.price,
       // optional image for editing
       image: Joi.string().optional()
     })

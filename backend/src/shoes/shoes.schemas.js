@@ -5,7 +5,8 @@ module.exports = {
   create: Joi.object()
     .keys({
       strictName: global.strictName,
-      friendlyName: global.friendlyName
+      friendlyName: global.friendlyName,
+      price: global.price
     })
     .required(),
 
@@ -26,12 +27,17 @@ module.exports = {
       sid: global.id,
       strictName: global.strictName,
       friendlyName: global.friendlyName,
+      price: global.price,
       isReady: Joi.number()
         .integer()
         .min(0)
         .max(1)
         .required(),
-
+      isPurchasable: Joi.number()
+        .integer()
+        .min(0)
+        .max(1)
+        .required(),
       // the svg path is not actually editable, it is just sent along
       path: Joi.string().optional()
     })

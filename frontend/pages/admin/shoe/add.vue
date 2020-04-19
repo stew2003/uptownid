@@ -42,12 +42,20 @@
           </template>
           <template v-if="step === 3">
             <v-card-text>
-              <v-form ref="isReady" lazy-validation>
-                <v-switch
-                  v-model="isReady"
-                  :rules="switchRules"
-                  label="Is this shoe ready to sell?"
-                ></v-switch>
+              <v-form ref="switches" lazy-validation>
+                <v-row>
+                  <v-switch
+                    v-model="isReady"
+                    :rules="readyRules"
+                    label="Is this shoe ready for designing?"
+                  ></v-switch>
+                </v-row>
+                <v-row>
+                  <v-switch
+                    v-model="isPurchasable"
+                    label="Is this shoe going to be sold?"
+                  ></v-switch>
+                </v-row>
               </v-form>
             </v-card-text>
             <v-card-actions class="grey lighten-2">
@@ -76,7 +84,8 @@ export default {
   data() {
     return {
       isReady: false,
-      switchRules: [
+      isPurchasable: false,
+      readyRules: [
         (v) =>
           !(v && this.$store.state.parts.unsaved.length > 0) ||
           'The shoe needs to be fully configured before you can sell it',
@@ -123,8 +132,7 @@ export default {
             color: 'warning'
           })
         }
-      }
-      if (this.step === 2) {
+      } else if (this.step === 2) {
         if (this.$store.state.shadows.shadow) {
           this.$store.commit('shoes/INCREMENT_ADD_STEP')
         } else {
@@ -136,11 +144,12 @@ export default {
       }
     },
     async finish() {
-      if (this.$refs.isReady.validate()) {
+      if (this.$refs.switches.validate()) {
         try {
           await this.$store.dispatch('shoes/edit_shoe', {
             ...this.$store.state.shoes.curShoe,
-            isReady: +this.isReady // convert to 0/1
+            isReady: +this.isReady, // convert to 0/1
+            isPurchasable: +this.isPurchasable
           })
           this.$store.commit('shoes/RESET_ADD_STEP')
         } catch (err) {

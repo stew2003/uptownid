@@ -15,7 +15,7 @@ router.post(
   validate('body', schemas.createPaymentIntent),
   async (req, res, next) => {
     try {
-      const
+      const shoe = 100
     } catch (err) {
       next(new Errors.InternalServerError(err.message))
     }

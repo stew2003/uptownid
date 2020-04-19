@@ -19,6 +19,17 @@
               <AssetSelect v-model="rid" :rules="ringSelectRules" type="ring" />
             </v-col>
           </v-row>
+          <v-row v-if="type === 'shoe'">
+            <v-col>
+              <v-text-field
+                v-model="price"
+                :rules="priceRules"
+                :label="`${title} Price`"
+                prepend-icon="mdi-currency-usd"
+                type="number"
+              ></v-text-field>
+            </v-col>
+          </v-row>
           <v-row>
             <v-col v-if="isFile === true" cols="12">
               <v-file-input
@@ -61,10 +72,15 @@ export default {
   data() {
     return {
       friendlyName: '',
+      price: 0,
       file: null,
       filePreview: '',
       rid: null,
       nameRules: [(v) => !!v || `${this.title} name is required`],
+      priceRules: [
+        (v) => !!v || 'The shoe needs a price',
+        (v) => parseInt(v) > 0 || 'The shoe needs a price more than $0'
+      ],
       fileRules: [
         (v) => !!v || 'File is required',
         (v) =>
@@ -144,6 +160,7 @@ export default {
               .split(' ')
               .join('_'),
             friendlyName: this.friendlyName,
+            ...(this.type === 'shoe' && { price: this.price }),
             ...(this.file !== null && { file: this.file }),
             ...(this.rid !== null && { rid: this.rid })
           })
