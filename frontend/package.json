@@ -27,6 +27,7 @@
     "dom-to-image": "^2.6.0",
     "file-saver": "^2.0.2",
     "nuxt": "^2.0.0",
+    "nuxt-stripe-module": "^2.0.0",
     "svgson": "^4.0.0",
     "vue-draggable-resizable": "^2.1.0",
     "vuedraggable": "^2.23.2"

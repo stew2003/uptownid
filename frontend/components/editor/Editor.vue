@@ -11,6 +11,7 @@
         :oid="curOid"
         @replace-meta="replaceMeta"
       />
+      <Checkout />
       <SaveDesign :scale="scale" :top="top" />
       <!-- <Total :scale="scale" :top="top" /> -->
       <RingPicker
@@ -45,6 +46,7 @@ import RingPicker from '@/components/editor/RingPicker.vue'
 // import Total from '@/components/editor/Total.vue'
 import ColorName from '@/components/editor/ColorName.vue'
 import SaveDesign from '@/components/editor/SaveDesign.vue'
+import Checkout from '@/components/editor/Checkout.vue'
 
 export default {
   components: {
@@ -54,7 +56,8 @@ export default {
     RingPicker,
     // Total,
     ColorName,
-    SaveDesign
+    SaveDesign,
+    Checkout
   },
   data() {
     return {
