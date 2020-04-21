@@ -60,7 +60,7 @@ module.exports = {
   get: async () => {
     try {
       const gallery = await pool.query(
-        'SELECT g.*, u.name AS user FROM Gallery g JOIN Users u ON g.uid = u.uid;'
+        'SELECT g.*, u.name AS user FROM Gallery g JOIN Users u ON g.uid = u.uid ORDER BY created DESC;'
       )
       return gallery
     } catch (err) {
