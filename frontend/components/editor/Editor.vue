@@ -11,7 +11,7 @@
         :oid="curOid"
         @replace-meta="replaceMeta"
       />
-      <SaveDesign :scale="scale" :top="top" />
+      <SaveDesign v-if="curRid != 0" :scale="scale" :top="top" />
       <!-- <Total :scale="scale" :top="top" /> -->
       <RingPicker
         v-if="curRid != 0"
