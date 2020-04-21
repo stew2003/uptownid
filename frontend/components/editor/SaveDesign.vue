@@ -3,7 +3,7 @@
     <template v-slot:activator="{ on }">
       <div
         :style="
-          `position: absolute; left: 50%; top: ${top}%; transform: translateY(${200 *
+          `position: absolute; left: 50%; top: ${top}%; transform: translateY(${600 *
             scale}px) translate(-50%, -50%); text-align: center;`
         "
       >
