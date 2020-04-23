@@ -2,14 +2,14 @@
   <v-app>
     <v-content id="background" class="font">
       <v-row class="nav font" justify="center">
-        <v-col cols="4" class="pl-3 text-center">
-          <nuxt-link to="/gallery" exact>GALLERY</nuxt-link>
+        <v-col cols="5" class="text-center">
+          <nuxt-link to="/gallery" exact>gallery</nuxt-link>
         </v-col>
-        <v-col cols="3" class="text-center">
-          <nuxt-link to="/" exact>LAB</nuxt-link>
+        <v-col cols="2" class="text-center">
+          <nuxt-link to="/" exact>lab</nuxt-link>
         </v-col>
-        <v-col cols="4" class="pr-3 text-center">
-          <nuxt-link to="/faq" exact>FAQ</nuxt-link>
+        <v-col cols="5" class="text-center">
+          <nuxt-link to="/faq" exact>about us</nuxt-link>
         </v-col>
       </v-row>
       <nuxt />
@@ -30,8 +30,8 @@ export default {
 
 <style scoped>
 @font-face {
-  font-family: 'Baron Neue';
-  src: url('~assets/BaronNeue.woff') format('opentype');
+  font-family: 'Coolvetica Rg';
+  src: url('~assets/coolvetica-rg.woff') format('opentype');
 }
 
 #background {
@@ -46,29 +46,29 @@ export default {
 }
 
 .font {
-  font-family: 'Baron Neue';
+  font-family: 'Coolvetica Rg';
   color: #cac6c7;
 }
 
 .nav {
-  font-size: 20px;
+  font-size: 30px;
 }
 
 @media screen and (min-width: 400px) {
-  .nav {
-    font-size: 30px;
-  }
-}
-
-@media screen and (min-width: 600px) {
   .nav {
     font-size: 40px;
   }
 }
 
-@media screen and (min-width: 950px) {
+@media screen and (min-width: 600px) {
   .nav {
     font-size: 60px;
+  }
+}
+
+@media screen and (min-width: 950px) {
+  .nav {
+    font-size: 80px;
   }
 }
 

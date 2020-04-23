@@ -1,7 +1,7 @@
 <template>
   <div
     :style="
-      `position: absolute; width: 100%; left: 50%; top: ${top}%; transform: translateY(${500 *
+      `position: absolute; width: 100%; left: 50%; top: ${top}%; transform: translateY(${200 *
         scale}px) translate(-50%, -50%);`
     "
   >
@@ -20,9 +20,9 @@
       <div style="display: flex;">
         <h1
           :style="
-            `margin: auto; text-align: center; font-size: ${1.2 *
+            `margin: auto; text-align: center; padding-bottom: 10px; font-size: ${1.2 *
               scale *
-              80}px;`
+              60}px;`
           "
         >
           {{ ring.friendlyName }}
