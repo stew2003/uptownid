@@ -12,7 +12,7 @@ const paymentService = require('./payments.service')
 const router = express.Router()
 
 router.post(
-  '/payments/create-payment-intent',
+  '/payments/payment-intent',
   validate('body', schemas.createPaymentIntent),
   async (req, res, next) => {
     try {
@@ -21,7 +21,8 @@ router.post(
       // create a PaymentIntent with the order amount and currency
       const paymentIntent = await stripe.paymentIntents.create({
         amount: total * 100,
-        currency: 'usd'
+        currency: 'usd',
+        payment_method_types: ['card']
       })
 
       // send publishable key and PaymentIntent details to client
@@ -53,5 +54,18 @@ router.post('/payments/webhook', async (req, res, next) => {
     next(new Errors.InternalServerError(err.message))
   }
 })
+
+router.get(
+  '/payments/payment_intents/status',
+  validate('query', schemas.getStatus),
+  async (req, res, next) => {
+    try {
+      const paymentIntent = await stripe.paymentIntents.retrieve(req.query.id)
+      res.send({ paymentIntent: { status: paymentIntent.status } })
+    } catch (err) {
+      next(new Errors.InternalServerError(err.message))
+    }
+  }
+)
 
 module.exports = router

@@ -1,5 +1,7 @@
 <template>
   <v-app>
+    <Snackbar />
+
     <v-content id="background" class="font">
       <v-row class="nav font" justify="center">
         <v-col cols="4" class="pl-3 text-center">
@@ -18,7 +20,12 @@
 </template>
 
 <script>
+import Snackbar from '@/components/utils/Snackbar.vue'
+
 export default {
+  components: {
+    Snackbar
+  },
   methods: {
     async logout() {
       await this.$auth.logout()

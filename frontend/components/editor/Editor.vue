@@ -13,7 +13,7 @@
       />
       <Checkout />
       <SaveDesign v-if="curRid != 0" :scale="scale" :top="top" />
-      <!-- <Total :scale="scale" :top="top" /> -->
+      <Total :scale="scale" :top="top" />
       <RingPicker
         v-if="curRid != 0"
         v-model="curRid"
@@ -43,7 +43,7 @@ import ShoePicker from '@/components/editor/ShoePicker.vue'
 import Shoe from '@/components/editor/Shoe.vue'
 import Ring from '@/components/editor/Ring.vue'
 import RingPicker from '@/components/editor/RingPicker.vue'
-// import Total from '@/components/editor/Total.vue'
+import Total from '@/components/editor/Total.vue'
 import ColorName from '@/components/editor/ColorName.vue'
 import SaveDesign from '@/components/editor/SaveDesign.vue'
 import Checkout from '@/components/editor/Checkout.vue'
@@ -54,7 +54,7 @@ export default {
     Shoe,
     Ring,
     RingPicker,
-    // Total,
+    Total,
     ColorName,
     SaveDesign,
     Checkout

@@ -23,7 +23,7 @@ export default {
   },
   computed: {
     total() {
-      let total = 0
+      let total = this.$store.state.shoes.curShoe.price
       for (const meta of this.$store.state.partMeta.all) {
         total += meta.price
       }

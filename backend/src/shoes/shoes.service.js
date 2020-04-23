@@ -101,7 +101,7 @@ module.exports = {
   getAvailable: async () => {
     try {
       const shoes = await pool.query(
-        'SELECT sid, friendlyName, path FROM Shoes WHERE isReady = 1;'
+        'SELECT sid, friendlyName, path, price FROM Shoes WHERE isReady = 1;'
       )
       return shoes
     } catch (err) {
