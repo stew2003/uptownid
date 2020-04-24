@@ -51,24 +51,24 @@ export default {
 }
 
 .nav {
-  font-size: 30px;
+  font-size: 20px;
 }
 
 @media screen and (min-width: 400px) {
   .nav {
-    font-size: 40px;
+    font-size: 30px;
   }
 }
 
 @media screen and (min-width: 600px) {
   .nav {
-    font-size: 60px;
+    font-size: 50px;
   }
 }
 
 @media screen and (min-width: 950px) {
   .nav {
-    font-size: 80px;
+    font-size: 70px;
   }
 }
 

@@ -1,7 +1,7 @@
 <template>
   <div
     :style="
-      `position: absolute; width: 100%; left: 50%; top: ${top}%; transform: translateY(${200 *
+      `position: absolute; width: 100%; left: 50%; top: ${top}%; transform: translateY(${230 *
         scale}px) translate(-50%, -50%);`
     "
   >
