@@ -3,6 +3,12 @@
     <template v-if="$store.state.shoes.curShoe">
       <ColorName :scale="scale" :top="top" :oid="curOid" />
       <Shoe :scale="scale" :top="top" @part-click="partClick" />
+      <RingPicker
+        v-if="curRid != 0"
+        v-model="curRid"
+        :scale="scale"
+        :top="top"
+      />
       <Ring
         v-if="curRid != 0"
         :rid="curRid"
@@ -13,12 +19,6 @@
       />
       <SaveDesign v-if="curRid != 0" :scale="scale" :top="top" />
       <!-- <Total :scale="scale" :top="top" /> -->
-      <RingPicker
-        v-if="curRid != 0"
-        v-model="curRid"
-        :scale="scale"
-        :top="top"
-      />
     </template>
     <template v-else-if="$store.state.shoes.all.length > 1">
       <ShoePicker />
