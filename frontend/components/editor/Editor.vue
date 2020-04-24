@@ -84,7 +84,10 @@ export default {
     partClick(payload) {
       this.curPid = payload.pid
       this.curOid = payload.oid
-      this.curRid = payload.rid
+
+      if (this.curRid === 0) {
+        this.curRid = payload.rid
+      }
     },
     handleResize() {
       if (!process.client) {
