@@ -1,5 +1,9 @@
 <template>
-  <v-container style="align-items: start; width: 95%;" fluid fill-height>
+  <v-container
+    style="align-items: start; justify-content: center; width: 95%;"
+    fluid
+    fill-height
+  >
     <v-row justify="start">
       <GalleryEntry
         v-for="entry in gallery"
