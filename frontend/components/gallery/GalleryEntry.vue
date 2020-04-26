@@ -8,11 +8,11 @@
       />
       <div
         v-if="loaded"
-        style="position: absolute; bottom: 0; left: 0; padding-left: 8px; padding-bottom: 5px; font-size: 1vw;"
+        style="position: absolute; bottom: 0; left: 0; padding-left: 10px; padding-bottom: 7px; font-size: 1vw;"
       >
-        <span v-if="entry.name">Name: {{ entry.name }}</span>
+        <span v-if="entry.name">"{{ entry.name }}"</span>
         <br />
-        <span v-if="entry.user">By: {{ entry.user }}</span>
+        <span>By {{ entry.user ? entry.user : 'Anonymous' }}</span>
       </div>
     </v-card>
   </v-col>
