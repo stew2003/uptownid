@@ -1,55 +1,68 @@
 <template>
-  <v-card>
-    <v-card-title class="grey lighten-2">
-      <div>{{ title }} Parts</div>
-    </v-card-title>
-    <v-card-text>
-      <v-list>
-        <!-- eslint-disable-next-line vue/require-component-is -->
-        <component
-          :is="componentName"
-          v-for="part in parts"
-          :key="part[key]"
-          :part="part"
-        />
-      </v-list>
-    </v-card-text>
-  </v-card>
+  <v-row>
+    <v-col cols="12" lg="6">
+      <v-card>
+        <v-card-title>
+          Unconfigured Parts
+        </v-card-title>
+        <v-divider></v-divider>
+        <v-card-text class="pt-0 pb-0">
+          <v-list dense>
+            <UnsavedPartItem
+              v-for="part in unsaved"
+              :key="`unsavedPart-${part.pid}`"
+              :part="part"
+            />
+          </v-list>
+        </v-card-text>
+      </v-card>
+    </v-col>
+    <v-col cols="12" lg="6">
+      <v-card>
+        <v-card-title>
+          Saved Parts
+        </v-card-title>
+        <v-divider></v-divider>
+        <v-card-text class="pt-0 pb-0">
+          <v-list dense>
+            <draggable v-model="saved">
+              <SavedPartItem
+                v-for="part in saved"
+                :key="`savedPart-${part.pid}`"
+                :part="part"
+              />
+            </draggable>
+          </v-list>
+        </v-card-text>
+      </v-card>
+    </v-col>
+  </v-row>
 </template>
 
 <script>
-import UnsavedPartForm from '@/components/parts/UnsavedPartForm.vue'
-import SavedPartForm from '@/components/parts/SavedPartForm.vue'
+import UnsavedPartItem from '@/components/parts/unsaved/UnsavedPartItem.vue'
+import SavedPartItem from '@/components/parts/saved/SavedPartItem.vue'
 
 export default {
   name: 'Parts',
   components: {
-    // eslint-disable-next-line vue/no-unused-components
-    UnsavedPartForm,
-    // eslint-disable-next-line vue/no-unused-components
-    SavedPartForm
-  },
-  props: {
-    type: {
-      required: true,
-      validator(val) {
-        return ['saved', 'unsaved'].includes(val)
-      }
-    }
+    UnsavedPartItem,
+    SavedPartItem
   },
   computed: {
-    parts() {
-      return this.$store.state.parts[`${this.type}`]
+    unsaved() {
+      return this.$store.state.parts.unsaved
     },
-    title() {
-      return this.type.charAt(0).toUpperCase() + this.type.slice(1)
-    },
-    componentName() {
-      return `${this.title}PartForm`
-    },
-    key() {
-      return 'pid'
+    saved: {
+      get() {
+        return this.$store.state.parts.saved
+      },
+      set(list) {
+        this.$store.dispatch('parts/reorder', list)
+      }
     }
   }
 }
 </script>
+
+<style></style>

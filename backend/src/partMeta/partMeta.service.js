@@ -83,7 +83,10 @@ module.exports = {
   // get many partMetas by an array of pmids
   getMany: async (pmids) => {
     try {
-      const partMeta = await pool.query('SELECT * FROM PartMeta WHERE pmid IN (?);', [pmids])
+      const partMeta = await pool.query(
+        'SELECT * FROM PartMeta WHERE pmid IN (?);',
+        [pmids]
+      )
       return partMeta
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
@@ -133,9 +136,10 @@ module.exports = {
   getDefaults: async (sid) => {
     try {
       const defaultPartMeta = await pool.query(
-        'SELECT pm.*, p.htmlId FROM PartMeta pm JOIN Parts p ON p.pid = pm.pid WHERE pmid IN (SELECT defaultPmid FROM Parts WHERE sid = ?);',
+        'SELECT pm.*, p.htmlId FROM PartMeta pm JOIN Parts p ON p.pid = pm.pid WHERE pmid IN (SELECT defaultPmid FROM Parts WHERE sid = ?) ORDER BY p.position DESC;',
         [sid]
       )
+      console.log(defaultPartMeta)
       return defaultPartMeta
     } catch (err) {
       throw new Errors.InternalServerError(err.message)

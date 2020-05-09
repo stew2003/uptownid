@@ -1,8 +1,9 @@
 <template>
-  <v-card>
-    <v-card-title class="grey lighten-2">
+  <v-card raised>
+    <v-card-title>
       <div>Add {{ title }}</div>
     </v-card-title>
+    <v-divider></v-divider>
     <v-form ref="addForm" lazy-validation>
       <v-card-text>
         <v-container fluid>
@@ -42,14 +43,19 @@
           </v-row>
         </v-container>
       </v-card-text>
+      <v-divider></v-divider>
       <v-card-actions>
-        <v-avatar :size="size" :tile="tile" class="ml-2">
+        <v-avatar v-if="filePreview" :size="size" :tile="tile" class="ml-2">
           <v-img :src="filePreview" alt="preview" contain></v-img>
         </v-avatar>
         <v-spacer></v-spacer>
-        <v-btn @click="submitNew" class="success">New {{ title }}</v-btn>
+        <v-btn @click="submitNew" text color="success">New {{ title }}</v-btn>
       </v-card-actions>
     </v-form>
+
+    <v-overlay :value="loading" absolute>
+      <v-progress-circular indeterminate size="64"></v-progress-circular>
+    </v-overlay>
   </v-card>
 </template>
 
@@ -71,6 +77,7 @@ export default {
   },
   data() {
     return {
+      loading: false,
       friendlyName: '',
       price: 0,
       file: null,
@@ -154,6 +161,7 @@ export default {
     async submitNew() {
       if (this.$refs.addForm.validate()) {
         try {
+          this.loading = true
           await this.$store.dispatch(`${this.type}s/add_${this.type}`, {
             strictName: this.friendlyName
               .toLowerCase()
@@ -167,6 +175,11 @@ export default {
           this.$emit('add-asset')
           this.$refs.addForm.reset()
           this.file = null
+          this.loading = false
+          this.$store.commit('snackbar/SHOW', {
+            message: `${this.title} Saved`,
+            color: 'success'
+          })
         } catch (err) {
           this.$nuxt.error({
             message: err.response.data.message,

@@ -7,37 +7,35 @@
           @add-asset="$store.commit('shoes/INCREMENT_ADD_STEP')"
           type="shoe"
         />
-        <v-card v-if="step >= 1">
-          <v-card-title class="grey lighten-2">
-            <div>
-              {{ shoeName }}
-            </div>
+        <v-card v-if="step >= 1" raised>
+          <v-card-title>
+            {{ shoeName }}
           </v-card-title>
+          <v-divider></v-divider>
           <template v-if="step === 1">
-            <v-card-text>
-              <v-container grid-list-xs>
-                <v-row>
-                  <v-col cols="12" lg="6">
-                    <Parts type="unsaved" />
-                  </v-col>
-                  <v-col cols="12" lg="6">
-                    <Parts type="saved" />
-                  </v-col>
-                </v-row>
+            <v-card-text class="py-0">
+              <v-container>
+                <Parts />
               </v-container>
             </v-card-text>
-            <v-card-actions class="grey lighten-2">
+            <v-divider></v-divider>
+            <v-card-actions>
               <v-spacer></v-spacer>
-              <v-btn @click="next" class="success">Next</v-btn>
+              <v-btn @click="next" text large color="grey">
+                <v-icon>mdi-chevron-right</v-icon>
+              </v-btn>
             </v-card-actions>
           </template>
           <template v-if="step === 2">
             <v-card-text>
               <ShadowItem />
             </v-card-text>
-            <v-card-actions class="grey lighten-2">
+            <v-divider></v-divider>
+            <v-card-actions>
               <v-spacer></v-spacer>
-              <v-btn @click="next" class="success">Next</v-btn>
+              <v-btn @click="next" text large color="grey">
+                <v-icon>mdi-chevron-right</v-icon>
+              </v-btn>
             </v-card-actions>
           </template>
           <template v-if="step === 3">
@@ -58,11 +56,18 @@
                 </v-row>
               </v-form>
             </v-card-text>
-            <v-card-actions class="grey lighten-2">
+            <v-divider></v-divider>
+            <v-card-actions>
               <v-spacer></v-spacer>
-              <v-btn @click="finish" class="success">Done</v-btn>
+              <v-btn @click="finish" text large color="#cac6c7">
+                <v-icon>mdi-check</v-icon>
+              </v-btn>
             </v-card-actions>
           </template>
+
+          <v-overlay :value="loading" absolute>
+            <v-progress-circular indeterminate size="64"></v-progress-circular>
+          </v-overlay>
         </v-card>
       </v-col>
     </v-row>
@@ -71,18 +76,19 @@
 
 <script>
 import AddAsset from '@/components/assets/AddAsset.vue'
-import Parts from '@/components/parts/Parts.vue'
 import ShadowItem from '@/components/shadows/ShadowItem.vue'
+import Parts from '@/components/parts/Parts.vue'
 
 export default {
   middleware: ['auth', 'verify'],
   components: {
     AddAsset,
-    Parts,
-    ShadowItem
+    ShadowItem,
+    Parts
   },
   data() {
     return {
+      loading: false,
       isReady: false,
       isPurchasable: false,
       readyRules: [
@@ -111,6 +117,7 @@ export default {
       store.commit('shoes/SET_CUR_SHOE', {})
       store.commit('parts/SET_SAVED_PARTS', [])
       store.commit('parts/SET_UNSAVED_PARTS', [])
+      store.commit('shadows/SET_SHADOW', null)
     } catch (err) {
       error({
         message: err.response.data.message,
@@ -146,10 +153,16 @@ export default {
     async finish() {
       if (this.$refs.switches.validate()) {
         try {
+          this.loading = true
           await this.$store.dispatch('shoes/edit_shoe', {
             ...this.$store.state.shoes.curShoe,
             isReady: +this.isReady, // convert to 0/1
             isPurchasable: +this.isPurchasable
+          })
+          this.loading = false
+          this.$store.commit('snackbar/SHOW', {
+            message: 'Edits Saved',
+            color: 'success'
           })
           this.$store.commit('shoes/RESET_ADD_STEP')
         } catch (err) {

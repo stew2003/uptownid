@@ -89,8 +89,8 @@ export const actions = {
 
   async reorder({ commit }, options) {
     try {
-      const orderedOptions = await this.$axios.put('/options/reorder', options)
-      commit('SET_OPTIONS', orderedOptions.data)
+      const orderedOptions = await this.$axios.$put('/options/reorder', options)
+      commit('SET_OPTIONS', orderedOptions)
       return
     } catch (err) {
       throw err

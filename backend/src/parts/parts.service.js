@@ -38,6 +38,20 @@ module.exports = {
     }
   },
 
+  // edit the order of parts
+  editOrder: async (pid, position) => {
+    try {
+      // apply edits to the parts table
+      await pool.query('UPDATE Parts SET position = ? WHERE pid = ?;', [
+        position,
+        pid
+      ])
+      return
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
   // get a a specific part by pid
   get: async (pid) => {
     try {
@@ -52,11 +66,11 @@ module.exports = {
     }
   },
 
-  // get all part related to a sid
+  // get all parts related to a sid
   getByShoe: async (sid, isFinished = 1) => {
     try {
       const parts = await pool.query(
-        'SELECT * FROM Parts WHERE sid = ? AND isFinished = ?;',
+        'SELECT * FROM Parts WHERE sid = ? AND isFinished = ? ORDER BY position ASC;',
         [sid, isFinished]
       )
       return parts

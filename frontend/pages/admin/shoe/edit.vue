@@ -1,88 +1,104 @@
 <template>
-  <v-card>
-    <v-card-title class="grey lighten-2">
-      <div>{{ heading }}</div>
-      <v-spacer></v-spacer>
-      <v-btn v-if="step === 1" @click="edit" class="success">Edit</v-btn>
-    </v-card-title>
-    <v-card-text>
-      <v-container v-if="step === 0">
-        <v-form ref="selectShoe" lazy-validation>
-          <v-row>
-            <v-col cols="12">
-              <AssetSelect v-model="sid" :rules="selectRules" type="shoe" />
-            </v-col>
-          </v-row>
-        </v-form>
-      </v-container>
+  <v-row justify="center">
+    <v-col cols="11">
+      <v-card raised>
+        <v-card-title>
+          {{ heading }}
+          <v-spacer></v-spacer>
+          <v-btn v-if="step === 1" @click="edit" color="success" text
+            >Save</v-btn
+          >
+        </v-card-title>
+        <v-divider></v-divider>
+        <v-card-text class="py-0">
+          <v-container v-if="step === 0">
+            <v-form ref="selectShoe" lazy-validation>
+              <v-row>
+                <v-col cols="12">
+                  <AssetSelect v-model="sid" :rules="selectRules" type="shoe" />
+                </v-col>
+              </v-row>
+            </v-form>
+          </v-container>
 
-      <v-container v-if="step === 1">
-        <v-form ref="editShoe" lazy-validation>
-          <v-row>
-            <v-col cols="12">
-              <v-text-field
-                v-model="friendlyName"
-                :rules="nameRules"
-                prepend-icon="mdi-shoe-formal"
-                label="Shoe Name"
-              ></v-text-field>
-            </v-col>
-          </v-row>
-          <v-row>
-            <v-col cols="12">
-              <v-text-field
-                v-model="price"
-                :rules="priceRules"
-                label="Shoe Price"
-                prepend-icon="mdi-currency-usd"
-                type="number"
-              ></v-text-field>
-            </v-col>
-          </v-row>
-          <v-row justify="start">
-            <v-col cols="3">
-              <v-switch
-                v-model="isReady"
-                :rules="readyRules"
-                label="Is this shoe ready for designing?"
-              ></v-switch>
-            </v-col>
-            <v-col cols="3">
-              <v-switch
-                v-model="isPurchasable"
-                label="Is this shoe going to be sold?"
-              ></v-switch>
-            </v-col>
-          </v-row>
-        </v-form>
-      </v-container>
+          <v-container v-if="step === 1">
+            <v-form ref="editShoe" lazy-validation>
+              <v-row>
+                <v-col cols="12">
+                  <v-text-field
+                    v-model="friendlyName"
+                    :rules="nameRules"
+                    prepend-icon="mdi-shoe-formal"
+                    label="Shoe Name"
+                  ></v-text-field>
+                </v-col>
+              </v-row>
+              <v-row>
+                <v-col cols="12">
+                  <v-text-field
+                    v-model="price"
+                    :rules="priceRules"
+                    label="Shoe Price"
+                    prepend-icon="mdi-currency-usd"
+                    type="number"
+                  ></v-text-field>
+                </v-col>
+              </v-row>
+              <v-row justify="start">
+                <v-col cols="3">
+                  <v-switch
+                    v-model="isReady"
+                    :rules="readyRules"
+                    label="Is this shoe ready for designing?"
+                  ></v-switch>
+                </v-col>
+                <v-col cols="3">
+                  <v-switch
+                    v-model="isPurchasable"
+                    label="Is this shoe going to be sold?"
+                  ></v-switch>
+                </v-col>
+              </v-row>
+            </v-form>
+          </v-container>
 
-      <v-container v-if="step === 2" grid-list-xs>
-        <v-row>
-          <v-col cols="12" lg="6">
-            <Parts type="unsaved" />
-          </v-col>
-          <v-col cols="12" lg="6">
-            <Parts type="saved" />
-          </v-col>
-        </v-row>
-      </v-container>
+          <v-container v-if="step === 2">
+            <Parts />
+          </v-container>
 
-      <v-container v-if="step === 3">
-        <ShadowItem />
-      </v-container>
-    </v-card-text>
-    <v-card-actions class="grey lighten-2">
-      <v-btn v-if="step > 0" @click="step -= 1" class="error">Back</v-btn>
-      <v-spacer></v-spacer>
-      <!-- eslint-disable-next-line prettier/prettier -->
-      <v-btn v-if="step === 0" @click="selectShoe" class="success">Select Shoe</v-btn>
-      <v-btn v-if="step > 0 && step < 3" @click="step++" class="success">
-        Next
-      </v-btn>
-      <v-btn v-if="step === 3" @click="step = 0" class="success">Done</v-btn>
-    </v-card-actions>
-  </v-card>
+          <v-container v-if="step === 3">
+            <ShadowItem />
+          </v-container>
+        </v-card-text>
+        <v-divider></v-divider>
+        <v-card-actions>
+          <v-btn v-if="step > 0" @click="step -= 1" text large color="grey">
+            <v-icon>mdi-chevron-left</v-icon>
+          </v-btn>
+          <v-spacer></v-spacer>
+          <v-btn v-if="step === 0" @click="selectShoe" color="success" text>
+            Select
+          </v-btn>
+          <v-btn
+            v-if="step > 0 && step < 3"
+            @click="step++"
+            text
+            large
+            color="grey"
+          >
+            <v-icon>mdi-chevron-right</v-icon>
+          </v-btn>
+          <v-btn v-if="step === 3" @click="step = 0" color="success" text>
+            Done
+          </v-btn>
+        </v-card-actions>
+
+        <v-overlay :value="loading" absolute>
+          <v-progress-circular indeterminate size="64"></v-progress-circular>
+        </v-overlay>
+      </v-card>
+    </v-col>
+  </v-row>
 </template>
 
 <script>
@@ -99,6 +115,7 @@ export default {
   },
   data() {
     return {
+      loading: false,
       step: 0,
       sid: 0,
       isReady: 0,
@@ -163,14 +180,17 @@ export default {
             return shoe.sid === this.sid
           })
         )
+        this.loading = true
         await this.$store.dispatch('shadows/get_shadow', this.sid)
         await this.$store.dispatch('parts/get_parts', this.sid)
+        this.loading = false
         this.step = 1
       }
     },
     async edit() {
       if (this.$refs.editShoe.validate()) {
         try {
+          this.loading = true
           await this.$store.dispatch('shoes/edit_shoe', {
             sid: this.curShoe.sid,
             friendlyName: this.friendlyName,
@@ -181,6 +201,11 @@ export default {
             price: this.price,
             isReady: +this.isReady, // convert to 0/1
             isPurchasable: +this.isPurchasable
+          })
+          this.loading = false
+          this.$store.commit('snackbar/SHOW', {
+            message: 'Shoe edits saved',
+            color: 'success'
           })
         } catch (err) {
           this.$nuxt.error({

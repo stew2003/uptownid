@@ -4,11 +4,11 @@
     :rules="rules"
     :items="assets"
     :item-value="selectValue"
-    :label="title"
+    :label="label ? label : title"
     :disabled="disabled"
     @input="change"
+    outlined
     dense
-    solo
   >
     <template v-slot:selection="{ item }">
       <v-list-item-avatar :size="size" :tile="tile">

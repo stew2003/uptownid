@@ -47,7 +47,10 @@
                 `height: auto; width: ${defaultShoeWidth}px; position: relative; display: flex;`
               "
             >
-              <SvgImage :id="id" :src="this.$store.state.shoes.curShoe.path" />
+              <SvgImage
+                :id="htmlId"
+                :src="this.$store.state.shoes.curShoe.path"
+              />
               <vue-draggable-resizable
                 v-if="imgPreview"
                 :x="x"
@@ -94,6 +97,10 @@ export default {
     meta: {
       type: Object,
       required: true
+    },
+    htmlId: {
+      type: String,
+      required: true
     }
   },
   data() {
@@ -125,13 +132,6 @@ export default {
         (v) => !!v || 'The part needs a price',
         (v) => parseInt(v) >= 0 || 'The part needs a price more that $0'
       ]
-    }
-  },
-  computed: {
-    id() {
-      return this.$store.state.parts.curPart
-        ? this.$store.state.parts.curPart.htmlId
-        : null
     }
   },
   watch: {

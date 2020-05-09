@@ -1,62 +1,60 @@
 <template>
-  <div>
-    <v-dialog v-model="dialog" max-width="800px">
-      <template v-slot:activator="{ on }">
-        <v-btn v-on="on" text small>
-          <v-icon>mdi-pencil</v-icon>
-        </v-btn>
-      </template>
-      <v-card>
-        <v-card-title>Edit Shadow</v-card-title>
-        <v-divider></v-divider>
-        <v-form ref="editShadow" lazy-validation>
-          <v-card-text>
-            <v-row>
-              <v-col cols="12">
-                <v-file-input
-                  v-model="image"
-                  :rules="imgRules"
-                  accept="image/png"
-                  label="Choose Shadow Image"
-                ></v-file-input>
-              </v-col>
-            </v-row>
-            <v-row justify="center">
-              <div
-                :style="
-                  `height: auto; width: ${defaultShoeWidth}px; position: relative; display: flex;`
-                "
+  <v-dialog v-model="dialog" max-width="800px">
+    <template v-slot:activator="{ on }">
+      <v-btn v-on="on" text small>
+        <v-icon>mdi-pencil</v-icon>
+      </v-btn>
+    </template>
+    <v-card>
+      <v-card-title>Edit Shadow</v-card-title>
+      <v-divider></v-divider>
+      <v-form ref="editShadow" lazy-validation>
+        <v-card-text>
+          <v-row>
+            <v-col cols="12">
+              <v-file-input
+                v-model="image"
+                :rules="imgRules"
+                accept="image/png"
+                label="Choose Shadow Image"
+              ></v-file-input>
+            </v-col>
+          </v-row>
+          <v-row justify="center">
+            <div
+              :style="
+                `height: auto; width: ${defaultShoeWidth}px; position: relative; display: flex;`
+              "
+            >
+              <SvgImage :src="this.$store.state.shoes.curShoe.path" />
+              <vue-draggable-resizable
+                v-if="imgPreview"
+                :x="x"
+                :y="y"
+                :w="width"
+                :h="width"
+                @dragging="onDrag"
+                @resizing="onResize"
               >
-                <SvgImage :src="this.$store.state.shoes.curShoe.path" />
-                <vue-draggable-resizable
-                  v-if="imgPreview"
-                  :x="x"
-                  :y="y"
-                  :w="width"
-                  :h="width"
-                  @dragging="onDrag"
-                  @resizing="onResize"
-                >
-                  <ServerImage v-if="image.isServerImage" :src="imgPreview" />
-                  <v-img v-else :src="imgPreview"></v-img>
-                </vue-draggable-resizable>
-              </div>
-            </v-row>
-          </v-card-text>
-          <v-divider></v-divider>
-          <v-card-actions>
-            <v-btn @click="dialog = false" color="error" text>Close</v-btn>
-            <v-spacer></v-spacer>
-            <v-btn @click="editShadow" color="success" text>Save</v-btn>
-          </v-card-actions>
-        </v-form>
+                <ServerImage v-if="image.isServerImage" :src="imgPreview" />
+                <v-img v-else :src="imgPreview"></v-img>
+              </vue-draggable-resizable>
+            </div>
+          </v-row>
+        </v-card-text>
+        <v-divider></v-divider>
+        <v-card-actions>
+          <v-btn @click="dialog = false" color="error" text>Close</v-btn>
+          <v-spacer></v-spacer>
+          <v-btn @click="editShadow" color="success" text>Save</v-btn>
+        </v-card-actions>
+      </v-form>
 
-        <v-overlay :value="loading" absolute>
-          <v-progress-circular indeterminate size="64"></v-progress-circular>
-        </v-overlay>
-      </v-card>
-    </v-dialog>
-  </div>
+      <v-overlay :value="loading" absolute>
+        <v-progress-circular indeterminate size="64"></v-progress-circular>
+      </v-overlay>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script>
