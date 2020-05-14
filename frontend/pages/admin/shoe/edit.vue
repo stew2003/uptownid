@@ -67,7 +67,16 @@
           </v-container>
 
           <v-container v-if="step === 3">
-            <ShadowItem />
+            <v-row>
+              <v-col cols="12">
+                <ShadowItem />
+              </v-col>
+            </v-row>
+            <v-row>
+              <v-col cols="12">
+                <WatermarkItem />
+              </v-col>
+            </v-row>
           </v-container>
         </v-card-text>
         <v-divider></v-divider>
@@ -105,13 +114,15 @@
 import AssetSelect from '@/components/utils/AssetSelect.vue'
 import Parts from '@/components/parts/Parts.vue'
 import ShadowItem from '@/components/shadows/ShadowItem.vue'
+import WatermarkItem from '@/components/watermarks/WatermarkItem.vue'
 
 export default {
   middleware: ['auth', 'verify'],
   components: {
     AssetSelect,
     Parts,
-    ShadowItem
+    ShadowItem,
+    WatermarkItem
   },
   data() {
     return {

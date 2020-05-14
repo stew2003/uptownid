@@ -29,6 +29,7 @@
           <template v-if="step === 2">
             <v-card-text>
               <ShadowItem />
+              <WatermarkItem />
             </v-card-text>
             <v-divider></v-divider>
             <v-card-actions>
@@ -77,6 +78,7 @@
 <script>
 import AddAsset from '@/components/assets/AddAsset.vue'
 import ShadowItem from '@/components/shadows/ShadowItem.vue'
+import WatermarkItem from '@/components/watermarks/WatermarkItem.vue'
 import Parts from '@/components/parts/Parts.vue'
 
 export default {
@@ -84,6 +86,7 @@ export default {
   components: {
     AddAsset,
     ShadowItem,
+    WatermarkItem,
     Parts
   },
   data() {
