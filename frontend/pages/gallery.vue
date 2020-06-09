@@ -3,6 +3,7 @@
     style="align-items: start; justify-content: center; width: 95%;"
     fluid
     fill-height
+    class="pt-0"
   >
     <v-row justify="start">
       <GalleryEntry

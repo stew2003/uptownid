@@ -25,7 +25,7 @@ export default {
       immediate: true,
       async handler(src) {
         const content = await this.$axios.$get(
-          `https://${process.env.BUCKET}.${process.env.CDN}/${this.src}?crossorigin`
+          `https://${process.env.BUCKET}.${process.env.CDN}/${this.src}?crossed`
         )
         if (this.id) {
           const parsedSvg = await parse(content)

@@ -21,7 +21,7 @@
       <!-- <Total :scale="scale" :top="top" /> -->
     </template>
     <template v-else-if="$store.state.shoes.all.length > 1">
-      <ShoePicker />
+      <ShoePicker :top="top" />
     </template>
     <template v-else>
       <div

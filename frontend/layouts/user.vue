@@ -1,15 +1,18 @@
 <template>
   <v-app>
     <v-content id="background" class="font">
+      <v-row justify="center" class="nav-header">
+        <v-img :src="require('~/assets/logo.png')" class="nav-header-item" />
+      </v-row>
       <v-row class="nav font" justify="center">
-        <v-col cols="5" class="text-center">
+        <v-col cols="5" class="nav-item">
           <nuxt-link to="/gallery" exact>gallery</nuxt-link>
         </v-col>
-        <v-col cols="2" class="text-center">
+        <v-col cols="2" class="nav-item">
           <nuxt-link to="/" exact>lab</nuxt-link>
         </v-col>
-        <v-col cols="5" class="text-center">
-          <nuxt-link to="/faq" exact>about us</nuxt-link>
+        <v-col cols="5" class="nav-item">
+          <nuxt-link to="/about" exact>about us</nuxt-link>
         </v-col>
       </v-row>
       <nuxt />
@@ -50,13 +53,31 @@ export default {
   color: #cac6c7;
 }
 
+.nav-item {
+  text-align: center;
+  vertical-align: text-top;
+  padding-top: 0;
+}
+
 .nav {
   font-size: 20px;
+}
+
+.nav-header {
+  padding-left: 0.5px;
+}
+
+.nav-header-item {
+  max-width: 40px;
 }
 
 @media screen and (min-width: 400px) {
   .nav {
     font-size: 30px;
+  }
+
+  .nav-header-item {
+    max-width: 60px;
   }
 }
 
@@ -64,11 +85,19 @@ export default {
   .nav {
     font-size: 50px;
   }
+
+  .nav-header-item {
+    max-width: 80px;
+  }
 }
 
 @media screen and (min-width: 950px) {
   .nav {
     font-size: 70px;
+  }
+
+  .nav-header-item {
+    max-width: 100px;
   }
 }
 

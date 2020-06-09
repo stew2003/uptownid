@@ -1,6 +1,6 @@
 <template>
-  <v-col cols="6" sm="4">
-    <v-card>
+  <v-col cols="6" sm="4" class="padding">
+    <v-card tile>
       <ServerImage
         :src="entry.path"
         :placeholder="placeholder"
@@ -41,4 +41,11 @@ export default {
 }
 </script>
 
-<style></style>
+<style scoped>
+.padding {
+  padding: 0px;
+  padding-bottom: 4px;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+</style>

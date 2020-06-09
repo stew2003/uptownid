@@ -72,6 +72,7 @@
                 <ShadowItem />
               </v-col>
             </v-row>
+            <v-divider></v-divider>
             <v-row>
               <v-col cols="12">
                 <WatermarkItem />
@@ -193,6 +194,7 @@ export default {
         )
         this.loading = true
         await this.$store.dispatch('shadows/get_shadow', this.sid)
+        await this.$store.dispatch('watermarks/get_watermark', this.sid)
         await this.$store.dispatch('parts/get_parts', this.sid)
         this.loading = false
         this.step = 1

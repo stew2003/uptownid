@@ -29,6 +29,7 @@
           <template v-if="step === 2">
             <v-card-text>
               <ShadowItem />
+              <v-divider></v-divider>
               <WatermarkItem />
             </v-card-text>
             <v-divider></v-divider>

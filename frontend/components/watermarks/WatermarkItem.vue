@@ -2,8 +2,10 @@
   <div style="color: grey;">
     <NewWatermark v-if="!watermark" />
     <v-row v-else>
-      <v-col cols="6">
-        <ServerImage :src="watermark.path" :contain="true" />
+      <v-col cols="2" offset="2" outline>
+        <v-card color="grey">
+          <ServerImage :src="watermark.path" :contain="true" />
+        </v-card>
       </v-col>
       <v-spacer></v-spacer>
       <v-col cols="3" class="d-flex justify-center align-center">
