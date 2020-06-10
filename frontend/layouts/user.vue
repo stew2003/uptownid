@@ -91,16 +91,6 @@ export default {
   }
 }
 
-@media screen and (min-width: 950px) {
-  .nav {
-    font-size: 70px;
-  }
-
-  .nav-header-item {
-    max-width: 100px;
-  }
-}
-
 a {
   text-decoration: none;
   color: #cac6c7 !important;
