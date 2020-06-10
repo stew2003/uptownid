@@ -68,7 +68,7 @@ export default {
 }
 
 .nav-header {
-  padding-top: 5px;
+  padding-top: 25px;
 }
 
 .nav-header-item {
@@ -91,7 +91,7 @@ export default {
   }
 
   .nav-header-item {
-    max-width: 80px;
+    max-width: 70px;
   }
 }
 
