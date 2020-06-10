@@ -64,7 +64,7 @@ export default {
       scale: 3 / 4,
       top: 50,
       widthLimit: 650,
-      heightLimit: 900,
+      heightLimit: 1000,
       loading: false
     }
   },
@@ -94,7 +94,7 @@ export default {
         return
       }
 
-      if (window.innerWidth >= 650 && window.innerHeight >= 860) {
+      if (window.innerWidth >= 650 && window.innerHeight >= 1000) {
         this.scale = 3 / 4
         this.top = 50
         return
@@ -110,7 +110,7 @@ export default {
     },
     setTop() {
       const widthTop = 50 + (this.widthLimit - window.innerWidth) / 150
-      const heightTop = 50 + (this.heightLimit - window.innerHeight) / 150
+      const heightTop = 50 + (this.heightLimit - window.innerHeight) / 50
       this.top = Math.max(widthTop, heightTop)
     },
     async replaceMeta(oid) {

@@ -4,15 +4,19 @@
       <v-row justify="center" class="nav-header">
         <v-img :src="require('~/assets/logo.png')" class="nav-header-item" />
       </v-row>
-      <v-row class="nav font" justify="center">
-        <v-col cols="5" class="nav-item">
-          <nuxt-link to="/gallery" exact>gallery</nuxt-link>
-        </v-col>
-        <v-col cols="2" class="nav-item">
-          <nuxt-link to="/" exact>lab</nuxt-link>
-        </v-col>
-        <v-col cols="5" class="nav-item">
-          <nuxt-link to="/about" exact>about us</nuxt-link>
+      <v-row justify="center">
+        <v-col cols="12" md="6">
+          <v-row class="nav font" justify="center">
+            <v-col cols="5" class="nav-item">
+              <nuxt-link to="/gallery" exact>gallery</nuxt-link>
+            </v-col>
+            <v-col cols="2" class="nav-item">
+              <nuxt-link to="/" exact>lab</nuxt-link>
+            </v-col>
+            <v-col cols="5" class="nav-item">
+              <nuxt-link to="/about" exact>about us</nuxt-link>
+            </v-col>
+          </v-row>
         </v-col>
       </v-row>
       <nuxt />
@@ -64,7 +68,7 @@ export default {
 }
 
 .nav-header {
-  padding-left: 0.5px;
+  padding-top: 5px;
 }
 
 .nav-header-item {
