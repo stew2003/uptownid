@@ -22,7 +22,8 @@ const router = express.Router()
 // handle request to get the gallery
 router.get('/gallery', async (req, res, next) => {
   try {
-    res.send(await galleryService.get())
+    const limit = (req.query.page || 1) * 100
+    res.send(await galleryService.get(limit))
   } catch (err) {
     next(err)
   }

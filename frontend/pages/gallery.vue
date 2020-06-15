@@ -23,19 +23,30 @@ export default {
   components: {
     GalleryEntry
   },
-  async asyncData({ app, error }) {
-    try {
-      const gallery = await app.$axios.$get('/gallery')
-      return { gallery }
-    } catch (err) {
-      error({
-        message: err.response.data.message,
-        statusCode: err.response.status
-      })
+  data() {
+    return {
+      counter: 1,
+      gallery: []
     }
   },
-  mounted() {
+  async mounted() {
     document.getElementById('background').classList.add('white')
+    this.scroll()
+    await this.getGallery()
+  },
+  methods: {
+    scroll() {
+      window.onscroll = async () => {
+        if (window.innerHeight + window.scrollY >= document.body.offsetHeight) {
+          await this.getGallery()
+        }
+      }
+    },
+    async getGallery() {
+      const gallery = await this.$axios.$get(`/gallery?page=${this.counter}`)
+      this.gallery = gallery
+      this.counter++
+    }
   }
 }
 </script>
