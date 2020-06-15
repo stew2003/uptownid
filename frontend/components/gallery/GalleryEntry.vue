@@ -1,6 +1,6 @@
 <template>
-  <v-col cols="6" sm="4">
-    <v-card>
+  <v-col cols="6" sm="4" class="padding">
+    <v-card tile>
       <ServerImage
         :src="entry.path"
         :placeholder="placeholder"
@@ -8,11 +8,11 @@
       />
       <div
         v-if="loaded"
-        style="position: absolute; bottom: 0; left: 0; padding-left: 8px; padding-bottom: 5px; font-size: 1vw;"
+        style="position: absolute; bottom: 0; left: 0; padding-left: 10px; padding-bottom: 7px; font-size: 1vw;"
       >
-        <span v-if="entry.name">Name: {{ entry.name }}</span>
+        <span v-if="entry.name">"{{ entry.name }}"</span>
         <br />
-        <span v-if="entry.user">By: {{ entry.user }}</span>
+        <span>By {{ entry.user ? entry.user : 'Anonymous' }}</span>
       </div>
     </v-card>
   </v-col>
@@ -41,4 +41,11 @@ export default {
 }
 </script>
 
-<style></style>
+<style scoped>
+.padding {
+  padding: 0px;
+  padding-bottom: 4px;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+</style>

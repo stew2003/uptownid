@@ -26,6 +26,12 @@
         :src="$store.state.shoes.curShoe.path"
         style="pointer-events: all;"
       />
+      <ServerImage
+        v-if="watermark"
+        :key="`watermark-${watermark.wmid}`"
+        :src="watermark.path"
+        :style="`${style(watermark)} max-width: none; opacity: 0.5;`"
+      />
     </div>
   </div>
 </template>
@@ -55,6 +61,9 @@ export default {
     },
     shadow() {
       return this.$store.state.shadows.shadow
+    },
+    watermark() {
+      return this.$store.state.watermarks.watermark
     }
   },
   methods: {

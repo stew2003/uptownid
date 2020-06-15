@@ -3,7 +3,7 @@ const Errors = require('../utils/errors')
 const validate = (origin, schema) => {
   return async (req, res, next) => {
     try {
-      console.log(req[origin])
+      if (process.env.NODE_ENV !== 'production') console.log(req[origin])
       await schema.validate(req[origin], {
         abortEarly: false,
         convert: true

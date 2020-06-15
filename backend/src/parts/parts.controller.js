@@ -78,4 +78,24 @@ router.put(
   }
 )
 
+// handlw request to re-order the parts
+router.put(
+  '/parts/reorder',
+  auth.verifyToken,
+  validate('body', schemas.editOrder),
+  async (req, res, next) => {
+    try {
+      const asyncStatements = []
+      for (let i = 0; i < req.body.parts.length; i += 1) {
+        asyncStatements.push(partService.editOrder(req.body.parts[i].pid, i))
+      }
+      await Promise.all(asyncStatements)
+      const parts = await partService.getByShoe(req.body.sid, 1)
+      res.send(parts)
+    } catch (err) {
+      next(new Errors.InternalServerError(err.message))
+    }
+  }
+)
+
 module.exports = router

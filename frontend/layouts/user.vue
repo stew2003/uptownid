@@ -3,15 +3,22 @@
     <Snackbar />
 
     <v-content id="background" class="font">
-      <v-row class="nav font" justify="center">
-        <v-col cols="4" class="pl-3 text-center">
-          <nuxt-link to="/gallery" exact>GALLERY</nuxt-link>
-        </v-col>
-        <v-col cols="3" class="text-center">
-          <nuxt-link to="/" exact>LAB</nuxt-link>
-        </v-col>
-        <v-col cols="4" class="pr-3 text-center">
-          <nuxt-link to="/faq" exact>FAQ</nuxt-link>
+      <v-row justify="center" class="nav-header">
+        <v-img :src="require('~/assets/logo.png')" class="nav-header-item" />
+      </v-row>
+      <v-row justify="center">
+        <v-col cols="12" md="6">
+          <v-row class="nav font" justify="center">
+            <v-col cols="5" class="nav-item">
+              <nuxt-link to="/gallery" exact>gallery</nuxt-link>
+            </v-col>
+            <v-col cols="2" class="nav-item">
+              <nuxt-link to="/" exact>lab</nuxt-link>
+            </v-col>
+            <v-col cols="5" class="nav-item">
+              <nuxt-link to="/about" exact>about us</nuxt-link>
+            </v-col>
+          </v-row>
         </v-col>
       </v-row>
       <nuxt />
@@ -37,8 +44,8 @@ export default {
 
 <style scoped>
 @font-face {
-  font-family: 'Baron Neue';
-  src: url('~assets/BaronNeue.woff') format('opentype');
+  font-family: 'Coolvetica Rg';
+  src: url('~assets/coolvetica-rg.woff') format('opentype');
 }
 
 #background {
@@ -53,29 +60,45 @@ export default {
 }
 
 .font {
-  font-family: 'Baron Neue';
+  font-family: 'Coolvetica Rg';
   color: #cac6c7;
+}
+
+.nav-item {
+  text-align: center;
+  vertical-align: text-top;
+  padding-top: 0;
 }
 
 .nav {
   font-size: 20px;
 }
 
+.nav-header {
+  padding-top: 25px;
+}
+
+.nav-header-item {
+  max-width: 40px;
+}
+
 @media screen and (min-width: 400px) {
   .nav {
     font-size: 30px;
+  }
+
+  .nav-header-item {
+    max-width: 60px;
   }
 }
 
 @media screen and (min-width: 600px) {
   .nav {
-    font-size: 40px;
+    font-size: 50px;
   }
-}
 
-@media screen and (min-width: 950px) {
-  .nav {
-    font-size: 60px;
+  .nav-header-item {
+    max-width: 70px;
   }
 }
 

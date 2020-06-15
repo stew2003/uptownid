@@ -3,12 +3,12 @@
     <template v-slot:activator="{ on }">
       <div
         :style="
-          `position: absolute; left: 50%; top: ${top}%; transform: translateY(${600 *
+          `position: absolute; left: 50%; top: ${top}%; transform: translateY(${470 *
             scale}px) translate(-50%, -50%); text-align: center;`
         "
       >
         <h1 v-on="on" :style="`font-size: ${50 * scale}px;`" class="save">
-          Save Design
+          save design
         </h1>
       </div>
     </template>

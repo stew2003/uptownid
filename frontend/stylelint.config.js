@@ -4,6 +4,7 @@ module.exports = {
   extends: 'stylelint-config-standard',
   rules: {
     'font-family-no-missing-generic-family-keyword': null,
-    'no-empty-source': null
+    'no-empty-source': null,
+    'length-zero-no-unit': null
   }
 }

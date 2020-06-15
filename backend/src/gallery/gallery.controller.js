@@ -14,6 +14,7 @@ const userService = require('../users/users.service')
 const metaService = require('../partMeta/partMeta.service')
 const shoeService = require('../shoes/shoes.service')
 const shadowService = require('../shadows/shadows.services')
+const watermarkService = require('../watermarks/watermarks.services')
 const spaceService = require('../spaces/space.service')
 
 const router = express.Router()
@@ -21,7 +22,8 @@ const router = express.Router()
 // handle request to get the gallery
 router.get('/gallery', async (req, res, next) => {
   try {
-    res.send(await galleryService.get())
+    const limit = (req.query.page || 1) * 100
+    res.send(await galleryService.get(limit))
   } catch (err) {
     next(err)
   }
@@ -51,9 +53,12 @@ router.post(
 
       // get the shadow based on the posted information
       const shadow = await shadowService.getByShoe(req.body.sid)
-      if (!shoe) {
+      if (!shadow) {
         throw new Error('Could not find associated shadow.')
       }
+
+      // get the watermark based on the posted information
+      const watermark = await watermarkService.getByShoe(req.body.sid)
 
       // load in the background image
       const background = await loadImage(
@@ -102,6 +107,24 @@ router.post(
           centerY + meta.y * scale,
           meta.width * scale,
           metaImg.height * (meta.width / metaImg.width) * scale // keep the aspect ratio the same
+        )
+      }
+
+      if (watermark) {
+        // load and draw the watermark
+        const watermarkImg = await loadImage(
+          `https://${process.env.BUCKET}.${process.env.CDN}/${watermark.path}`
+        )
+
+        // change the opacity
+        ctx.globalAlpha = 0.5
+
+        ctx.drawImage(
+          watermarkImg,
+          centerX + watermark.x * scale,
+          centerY + watermark.y * scale,
+          watermark.width * scale,
+          watermarkImg.height * (watermark.width / watermarkImg.width) * scale // keep the aspect ratio the same)
         )
       }
 

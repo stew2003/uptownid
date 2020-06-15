@@ -6,7 +6,7 @@
         <ServerImage :src="shadow.path" :contain="true" />
       </v-col>
       <v-spacer></v-spacer>
-      <v-col cols="3" justify="center" align="center">
+      <v-col cols="3" class="d-flex justify-center align-center">
         <EditShadow />
       </v-col>
     </v-row>

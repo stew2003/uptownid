@@ -2,8 +2,7 @@ import formData from '@/plugins/FormData'
 
 export const state = () => ({
   unsaved: [],
-  saved: [],
-  curPart: null
+  saved: []
 })
 
 export const mutations = {
@@ -13,10 +12,6 @@ export const mutations = {
 
   SET_SAVED_PARTS(state, parts) {
     state.saved = parts
-  },
-
-  SET_CUR_PART(state, part) {
-    state.curPart = part
   },
 
   SAVE_PART(state, newPart) {
@@ -51,19 +46,16 @@ export const actions = {
       const editedPart = await this.$axios.$put('/part', part)
       commit('EDIT_PART', editedPart)
 
-      // if we are editing the current part
-      if (editedPart.pid === state.curPart.pid) {
-        commit(
-          'partMeta/SET_DEFAULT_PART_META',
-          rootState.partMeta.all.find((el) => {
-            return el.pmid === editedPart.defaultPmid
-          }),
-          {
-            root: true
-          }
-        )
-      }
-
+      // set the defaultPartMeta
+      commit(
+        'partMeta/SET_DEFAULT_PART_META',
+        rootState.partMeta.all.find((el) => {
+          return el.pmid === editedPart.defaultPmid
+        }),
+        {
+          root: true
+        }
+      )
       return
     } catch (err) {
       throw err
@@ -76,6 +68,19 @@ export const actions = {
       const { unsaved, saved } = await this.$axios.$get(`/parts?sid=${sid}`)
       commit('SET_UNSAVED_PARTS', unsaved)
       commit('SET_SAVED_PARTS', saved)
+      return
+    } catch (err) {
+      throw err
+    }
+  },
+
+  async reorder({ commit, rootState }, parts) {
+    try {
+      const orderedParts = await this.$axios.$put('/parts/reorder', {
+        sid: rootState.shoes.curShoe.sid,
+        parts
+      })
+      commit('SET_SAVED_PARTS', orderedParts)
       return
     } catch (err) {
       throw err

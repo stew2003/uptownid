@@ -44,7 +44,7 @@
                 "
               >
                 <SvgImage
-                  :id="id"
+                  :id="part.htmlId"
                   :src="this.$store.state.shoes.curShoe.path"
                 />
                 <vue-draggable-resizable
@@ -87,6 +87,12 @@ export default {
     AssetSelect,
     SvgImage
   },
+  props: {
+    part: {
+      type: Object,
+      required: true
+    }
+  },
   data() {
     const defaults = this.$store.state.partMeta.defaultPartMeta
       ? {
@@ -100,7 +106,6 @@ export default {
       dialog: false,
       loading: false,
       defaultShoeWidth: process.env.DEFAULT_SHOE_WIDTH,
-      pid: this.$store.state.parts.curPart.pid,
       oid: 0,
       ...defaults,
       image: null,
@@ -114,13 +119,6 @@ export default {
         (v) => !!v || 'The part needs a price',
         (v) => parseInt(v) >= 0 || 'The part needs a price more that $0'
       ]
-    }
-  },
-  computed: {
-    id() {
-      return this.$store.state.parts.curPart
-        ? this.$store.state.parts.curPart.htmlId
-        : null
     }
   },
   watch: {
@@ -143,7 +141,7 @@ export default {
         try {
           this.loading = true
           await this.$store.dispatch('partMeta/add_part_meta', {
-            pid: this.pid,
+            pid: this.part.pid,
             oid: this.oid,
             x: this.x,
             y: this.y,

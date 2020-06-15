@@ -2,7 +2,7 @@ const pool = require('../utils/connection')
 const Errors = require('../utils/errors')
 
 module.exports = {
-  // add a new part meta
+  // add a new shadows
   create: async ({ sid, x, y, width }) => {
     try {
       const newShadow = await pool.query(
@@ -89,7 +89,7 @@ module.exports = {
     }
   },
 
-  // get all of the rings
+  // get all of the shadows
   getAll: async () => {
     try {
       const shadows = await pool.query('SELECT * FROM Shadows ORDER BY shid;')

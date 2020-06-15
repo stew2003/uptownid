@@ -99,7 +99,7 @@ export default {
 
 <style>
 .activeIcon {
-  filter: drop-shadow(0 0 0.5rem rgb(57, 167, 204));
-  -webkit-filter: drop-shadow(0 0 0.5rem rgb(57, 167, 204));
+  -webkit-filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
 }
 </style>

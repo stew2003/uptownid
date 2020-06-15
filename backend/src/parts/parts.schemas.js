@@ -34,5 +34,20 @@ module.exports = {
       friendlyName: global.friendlyName,
       defaultPmid: global.id
     })
+    .required(),
+
+  editOrder: Joi.object()
+    .keys({
+      sid: global.id,
+      parts: Joi.array()
+        .items(
+          Joi.object()
+            .keys({
+              pid: global.id
+            })
+            .unknown(true)
+        )
+        .required()
+    })
     .required()
 }

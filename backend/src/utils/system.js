@@ -8,6 +8,9 @@ module.exports = {
   // the base path for shadows
   shadowPath: 'shadow',
 
+  // the base path for watermarks
+  watermarkPath: 'watermark',
+
   // the base path for the gallery
   galleryPath: 'gallery'
 }

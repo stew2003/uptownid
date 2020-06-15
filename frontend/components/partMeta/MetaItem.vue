@@ -5,7 +5,7 @@
     </v-list-item-avatar>
     <v-spacer></v-spacer>
     <v-list-item-action>
-      <EditMeta :meta="meta" />
+      <EditMeta :meta="meta" :htmlId="htmlId" />
     </v-list-item-action>
     <v-list-item-action>
       <DeleteMeta :meta="meta" />
@@ -27,6 +27,10 @@ export default {
   props: {
     meta: {
       type: Object,
+      required: true
+    },
+    htmlId: {
+      type: String,
       required: true
     }
   }

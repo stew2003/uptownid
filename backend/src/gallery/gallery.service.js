@@ -57,10 +57,11 @@ module.exports = {
   },
 
   // get the gallery
-  get: async () => {
+  get: async (limit) => {
     try {
       const gallery = await pool.query(
-        'SELECT g.*, u.name AS user FROM Gallery g JOIN Users u ON g.uid = u.uid ORDER BY created DESC;'
+        'SELECT g.*, u.name AS user FROM Gallery g JOIN Users u ON g.uid = u.uid ORDER BY created DESC LIMIT ?;',
+        [limit]
       )
       return gallery
     } catch (err) {
