@@ -1,7 +1,7 @@
 const express = require('express')
 
 const fileUpload = require('express-fileupload')
-const sys = require('../utils/system')
+const config = require('../utils/config')
 const auth = require('../middleware/auth')
 const Errors = require('../utils/errors')
 
@@ -58,7 +58,7 @@ router.post(
       const newPartMeta = await metaService.create(req.body)
 
       // create the path to the image
-      const path = `${sys.shoePath}/${newPartMeta.sid}/${newPartMeta.pid}/${newPartMeta.pmid}/${req.files.image.name}`
+      const path = `${config.basePaths.shoe}/${newPartMeta.sid}/${newPartMeta.pid}/${newPartMeta.pmid}/${req.files.image.name}`
 
       // upload to the digital ocean space
       await spaceService.upload(req.files.image, path)
@@ -86,7 +86,7 @@ router.put(
       const editedPartMeta = await metaService.edit(req.body)
 
       // create the path to the image
-      let path = `${sys.shoePath}/${editedPartMeta.sid}/${editedPartMeta.pid}/${editedPartMeta.pmid}`
+      let path = `${config.basePaths.shoe}/${editedPartMeta.sid}/${editedPartMeta.pid}/${editedPartMeta.pmid}`
 
       // if the image is already somewhere in the system
       if (req.body.image) {

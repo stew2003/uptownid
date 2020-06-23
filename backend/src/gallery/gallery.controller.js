@@ -3,7 +3,7 @@ const express = require('express')
 const { createCanvas, loadImage } = require('canvas')
 const sharp = require('sharp')
 
-const sys = require('../utils/system')
+const config = require('../utils/config')
 const auth = require('../middleware/auth')
 
 const { validate } = require('../middleware/validator')
@@ -62,7 +62,7 @@ router.post(
 
       // load in the background image
       const background = await loadImage(
-        `https://${process.env.BUCKET}.${process.env.CDN}/static/background.png`
+        `https://${config.aws.bucket}.${config.aws.cdn}/static/background.png`
       )
 
       // create the canvas and get the context
@@ -74,18 +74,18 @@ router.post(
 
       // load in the shoe svg
       const svg = await loadImage(
-        `https://${process.env.BUCKET}.${process.env.CDN}/${shoe.path}`
+        `https://${config.aws.bucket}.${config.aws.cdn}/${shoe.path}`
       )
 
       // use the svg to calculate the center of the shoe
       const centerX = canvas.width / 2 - shoeWidth / 2
       const centerY =
         canvas.height / 2 - (svg.height * (shoeWidth / svg.width)) / 2 + offsetY
-      const scale = shoeWidth / process.env.DEFAULT_SHOE_WIDTH
+      const scale = shoeWidth / config.shoe.defaultWidth
 
       // load and draw the shadow
       const shadowImg = await loadImage(
-        `https://${process.env.BUCKET}.${process.env.CDN}/${shadow.path}`
+        `https://${config.aws.bucket}.${config.aws.cdn}/${shadow.path}`
       )
       ctx.drawImage(
         shadowImg,
@@ -99,7 +99,7 @@ router.post(
       for (const meta of partMeta) {
         // eslint-disable-next-line no-await-in-loop
         const metaImg = await loadImage(
-          `https://${process.env.BUCKET}.${process.env.CDN}/${meta.path}`
+          `https://${config.aws.bucket}.${config.aws.cdn}/${meta.path}`
         )
         ctx.drawImage(
           metaImg,
@@ -113,7 +113,7 @@ router.post(
       if (watermark) {
         // load and draw the watermark
         const watermarkImg = await loadImage(
-          `https://${process.env.BUCKET}.${process.env.CDN}/${watermark.path}`
+          `https://${config.aws.bucket}.${config.aws.cdn}/${watermark.path}`
         )
 
         // change the opacity
@@ -149,7 +149,7 @@ router.post(
       })
 
       // create the path to the image
-      const path = `${sys.galleryPath}/gallery-${newEntry.gid}`
+      const path = `${config.basePaths.gallery}/gallery-${newEntry.gid}`
 
       // upload to the digital ocean psace
       await spaceService.upload({ data: resizedImage }, path)

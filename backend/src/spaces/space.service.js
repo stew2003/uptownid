@@ -1,12 +1,13 @@
 const AWS = require('aws-sdk')
 const Errors = require('../utils/errors')
+const config = require('../utils/config')
 
 // Configure client for use with Spaces
-const endpoint = new AWS.Endpoint(process.env.AWS_ENDPOINT)
+const endpoint = new AWS.Endpoint(config.aws.endpoint)
 const s3 = new AWS.S3({
   endpoint,
-  accessKeyId: process.env.AWS_KEY,
-  secretAccessKey: process.env.AWS_SECRET
+  accessKeyId: config.aws.key,
+  secretAccessKey: config.aws.secret
 })
 
 module.exports = {
@@ -16,7 +17,7 @@ module.exports = {
       await s3
         .putObject({
           Body: file.data,
-          Bucket: process.env.BUCKET,
+          Bucket: config.aws.bucket,
           Key: path,
           ACL: 'public-read',
           ContentType: file.mimetype
@@ -39,8 +40,8 @@ module.exports = {
       // move the file to a new upload location
       await s3
         .copyObject({
-          Bucket: process.env.BUCKET,
-          CopySource: `${process.env.BUCKET}/${oldPath}`,
+          Bucket: config.aws.bucket,
+          CopySource: `${config.aws.bucket}/${oldPath}`,
           Key: newPath,
           ACL: 'public-read'
         })
@@ -48,7 +49,7 @@ module.exports = {
 
       // delete the old object
       await s3
-        .deleteObject({ Bucket: process.env.BUCKET, Key: oldPath })
+        .deleteObject({ Bucket: config.aws.bucket, Key: oldPath })
         .promise()
 
       return
@@ -60,7 +61,7 @@ module.exports = {
   // delete a file in the system
   delete: async (path) => {
     try {
-      await s3.deleteObject({ Bucket: process.env.BUCKET, Key: path }).promise()
+      await s3.deleteObject({ Bucket: config.aws.bucket, Key: path }).promise()
       return
     } catch (err) {
       throw new Errors.InternalServerError(err.message)

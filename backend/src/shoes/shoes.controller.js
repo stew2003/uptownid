@@ -4,7 +4,7 @@ const fileUpload = require('express-fileupload')
 const { parse } = require('svgson')
 
 const auth = require('../middleware/auth')
-const sys = require('../utils/system')
+const config = require('../utils/config')
 const Errors = require('../utils/errors')
 
 const { validate } = require('../middleware/validator')
@@ -45,7 +45,7 @@ router.post(
     try {
       // create the new shoe in the db and make a preliminary path based off of the resulting sid
       const newShoe = await shoeService.create(req.body)
-      const path = `${sys.shoePath}/${newShoe.sid}/${req.files.file.name}`
+      const path = `${config.basePaths.shoe}/${newShoe.sid}/${req.files.file.name}`
 
       // upload to the digital ocean space
       await spaceService.upload(req.files.file, path)

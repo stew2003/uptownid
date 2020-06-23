@@ -3,7 +3,7 @@ const express = require('express')
 const fileUpload = require('express-fileupload')
 
 const auth = require('../middleware/auth')
-const sys = require('../utils/system')
+const config = require('../utils/config')
 const Errors = require('../utils/errors')
 
 const { validate } = require('../middleware/validator')
@@ -48,7 +48,7 @@ router.post(
       })
 
       // create the path to the image
-      const path = `${sys.shoePath}/${newPart.sid}/${newPartMeta.pid}/${newPartMeta.pmid}/${req.files.image.name}`
+      const path = `${config.basePaths.shoe}/${newPart.sid}/${newPartMeta.pid}/${newPartMeta.pmid}/${req.files.image.name}`
 
       // upload to the digital ocean space
       await spaceService.upload(req.files.image, path)

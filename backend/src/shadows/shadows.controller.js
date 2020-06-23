@@ -1,7 +1,7 @@
 const express = require('express')
 
 const fileUpload = require('express-fileupload')
-const sys = require('../utils/system')
+const config = require('../utils/config')
 const auth = require('../middleware/auth')
 const Errors = require('../utils/errors')
 
@@ -56,7 +56,7 @@ router.post(
       const newShadow = await shadowService.create(req.body)
 
       // create the path to the image
-      const path = `${sys.shoePath}/${newShadow.sid}/${sys.shadowPath}/${newShadow.shid}/${req.files.image.name}`
+      const path = `${config.basePaths.shoe}/${newShadow.sid}/${config.basePaths.shadow}/${newShadow.shid}/${req.files.image.name}`
 
       // upload to the digital ocean space
       await spaceService.upload(req.files.image, path)
@@ -87,7 +87,7 @@ router.put(
       // if a new file was uploaded
       if (req.files && req.files.image) {
         // create path to the new shadow
-        const path = `${sys.shoePath}/${editedShadow.sid}/${sys.shadowPath}/${editedShadow.shid}/${req.files.image.name}`
+        const path = `${config.basePaths.shoe}/${editedShadow.sid}/${config.basePaths.shadow}/${editedShadow.shid}/${req.files.image.name}`
 
         // delete the old shadow if it existed
         if (editedShadow.path) {

@@ -1,7 +1,7 @@
 const express = require('express')
 
 const fileUpload = require('express-fileupload')
-const sys = require('../utils/system')
+const config = require('../utils/config')
 const auth = require('../middleware/auth')
 const Errors = require('../utils/errors')
 
@@ -56,7 +56,7 @@ router.post(
       const newWatermark = await watermarkService.create(req.body)
 
       // create the path to the image
-      const path = `${sys.shoePath}/${newWatermark.sid}/${sys.watermarkPath}/${newWatermark.wmid}/${req.files.image.name}`
+      const path = `${config.basePaths.shoe}/${newWatermark.sid}/${config.basePaths.watermark}/${newWatermark.wmid}/${req.files.image.name}`
 
       // upload to the digital ocean space
       await spaceService.upload(req.files.image, path)
@@ -87,7 +87,7 @@ router.put(
       // if a new file was uploaded
       if (req.files && req.files.image) {
         // create path to the new watermark
-        const path = `${sys.shoePath}/${editedWatermark.sid}/${sys.watermarkPath}/${editedWatermark.wmid}/${req.files.image.name}`
+        const path = `${config.basePaths.shoe}/${editedWatermark.sid}/${config.basePaths.watermark}/${editedWatermark.wmid}/${req.files.image.name}`
 
         // delete the old watermark if it existed
         if (editedWatermark.path) {

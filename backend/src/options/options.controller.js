@@ -1,7 +1,7 @@
 const express = require('express')
 
 const fileUpload = require('express-fileupload')
-const sys = require('../utils/system')
+const config = require('../utils/config')
 const auth = require('../middleware/auth')
 const Errors = require('../utils/errors')
 
@@ -42,7 +42,7 @@ router.post(
       const newOption = await optionService.create(req.body)
 
       // set the path of the new icon
-      const path = `${sys.optionIconPath}/${newOption.rid}/${newOption.oid}/${req.files.file.name}`
+      const path = `${config.basePaths.option}/${newOption.rid}/${newOption.oid}/${req.files.file.name}`
 
       // upload to the digital ocean space
       await spaceService.upload(req.files.file, path)
@@ -71,7 +71,7 @@ router.put(
       const editedOption = await optionService.edit(req.body)
 
       // create the path to the image
-      let path = `${sys.optionIconPath}/${editedOption.rid}/${editedOption.oid}`
+      let path = `${config.basePaths.option}/${editedOption.rid}/${editedOption.oid}`
 
       // if the image is already somewhere in the system
       if (req.body.file) {

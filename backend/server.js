@@ -1,17 +1,14 @@
-require('dotenv').config()
-
 const express = require('express')
 const bodyParser = require('body-parser')
 const cors = require('cors')
+
+const config = require('./src/utils/config')
 const routes = require('./src/routes')
 
 const app = express()
 
 // configure cors
-app.use(cors())
-
-// configure the static directory
-app.use('/static', express.static('static'))
+app.use(cors({ origin: config.corsOrigin }))
 
 // get body parser ready
 app.use(bodyParser.json({ limit: '5mb' }))
@@ -27,8 +24,8 @@ app.use((err, req, res, next) => {
   res.status(err.status).send({ error: err, message: err.message })
 })
 
-app.listen(process.env.PORT, process.env.HOST, () => {
+app.listen(config.port, config.HOST, () => {
   console.log(
-    `Backend api for UptownIDLab listening on ${process.env.HOST}:${process.env.PORT}`
+    `Backend api for UptownIDLab listening on ${config.host}:${config.port}`
   )
 })
