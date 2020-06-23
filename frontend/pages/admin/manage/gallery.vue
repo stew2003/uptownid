@@ -1,5 +1,10 @@
 <template>
-  <v-container>
+  <v-container
+    style="align-items: start; justify-content: center; width: 95%;"
+    fluid
+    fill-height
+    class="pt-0"
+  >
     <v-row justify="center">
       <GalleryEntry
         v-for="entry in gallery"
@@ -39,7 +44,9 @@ export default {
       }
     },
     async getGallery() {
-      const gallery = await this.$axios.$get(`/gallery?page=${this.counter}`)
+      const gallery = await this.$axios.$get(
+        `/admin/gallery?page=${this.counter}`
+      )
       this.gallery = gallery
       this.counter++
     },

@@ -67,5 +67,18 @@ module.exports = {
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
     }
+  },
+
+  // get the admin version of the gallery
+  getAdmin: async (limit) => {
+    try {
+      const gallery = await pool.query(
+        'SELECT g.*, u.name AS user, u.email AS email FROM Gallery g JOIN Users u ON g.uid = u.uid ORDER BY created DESC LIMIT ?;',
+        [limit]
+      )
+      return gallery
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
   }
 }

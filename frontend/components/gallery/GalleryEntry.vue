@@ -6,10 +6,7 @@
         :placeholder="placeholder"
         @loaded="loaded = true"
       />
-      <div
-        v-if="loaded"
-        style="position: absolute; bottom: 0; left: 0; padding-left: 10px; padding-bottom: 7px; font-size: 1vw;"
-      >
+      <div v-if="loaded" class="tags">
         <span v-if="entry.name">"{{ entry.name }}"</span>
         <br />
         <span>By {{ entry.user ? entry.user : 'Anonymous' }}</span>
@@ -47,5 +44,32 @@ export default {
   padding-bottom: 4px;
   padding-left: 2px;
   padding-right: 2px;
+}
+
+.tags {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding-left: 10px;
+  padding-bottom: 7px;
+  font-size: 2.5vw;
+}
+
+@media screen and (min-width: 600px) {
+  .tags {
+    font-size: 2vw;
+  }
+}
+
+@media screen and (min-width: 800px) {
+  .tags {
+    font-size: 1.5vw;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .tags {
+    font-size: 1vw;
+  }
 }
 </style>
