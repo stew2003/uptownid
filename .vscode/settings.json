@@ -4,8 +4,14 @@
     "editor.codeActionsOnSave": {
         "source.fixAll": true
     },
+    "eslint.validate": [
+      "javascript",
+      "svelte",
+      "vue"
+    ],
     "eslint.workingDirectories": [
-      "frontend",
-      "backend"
+      "admin-frontend",
+      "public-frontend",
+      "api"
     ]
 }

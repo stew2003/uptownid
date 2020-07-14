@@ -1,1 +1,0 @@
-sudo openssl dhparam -out ~/uptownid/dhparam/dhparam-2048.pem 2048
