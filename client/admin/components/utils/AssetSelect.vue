@@ -4,8 +4,7 @@
     :rules="[...rules, ...defaultRules]"
     :items="assets"
     :item-value="selectKey"
-    :disabled="disabled"
-    @input="input"
+    @input="$emit('input', selectedId)"
   >
     <template #selection="{ item }">
       <v-list-item-avatar :size="size" :tile="contain">
@@ -58,10 +57,6 @@ export default {
         return []
       },
     },
-    disabled: {
-      type: Boolean,
-      default: false,
-    },
   },
   data() {
     const data = {}
@@ -105,11 +100,6 @@ export default {
   computed: {
     assets() {
       return this.$store.state[this.type].all
-    },
-  },
-  methods: {
-    input() {
-      this.$emit('input', this.selectedId)
     },
   },
 }

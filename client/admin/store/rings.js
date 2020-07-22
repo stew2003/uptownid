@@ -13,7 +13,7 @@ export const mutations = {
 
   // edit a ring
   EDIT(state, editedRing) {
-    const index = state.findIndex((ring) => ring.rid === editedRing.rig)
+    const index = state.all.findIndex((ring) => ring.rid === editedRing.rid)
     if (index === -1) return
     state.all.splice(index, 1, editedRing)
   },

@@ -10,16 +10,10 @@
       <v-form ref="newOptionForm" lazy-validation>
         <v-row align="end">
           <v-col cols="12" sm="7">
-            <v-text-field
-              v-model="friendlyName"
-              :rules="friendlyNameRules"
-              prepend-icon="mdi-eyedropper-variant"
-              label="Option Name"
-              autocomplete="new"
-            ></v-text-field>
+            <friendly-name-input v-model="friendlyName" label="Option Name" />
           </v-col>
           <v-col cols="12" sm="5">
-            <asset-select v-model="optionRid" type="rings"></asset-select>
+            <asset-select v-model="optionRid" type="rings" />
           </v-col>
         </v-row>
 
@@ -30,8 +24,6 @@
 </template>
 
 <script>
-import { friendlyNameRules } from '@/shared/rules'
-
 export default {
   name: 'NewOptionListItem',
   props: {
@@ -45,8 +37,6 @@ export default {
       loading: false,
 
       friendlyName: '',
-      friendlyNameRules,
-
       optionRid: this.rid,
       file: null,
     }

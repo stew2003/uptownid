@@ -6,6 +6,12 @@
     <v-list-item-content>
       {{ friendlyName }}
     </v-list-item-content>
+    <v-list-item-action>
+      <edit-option-dialog v-bind="$props" />
+    </v-list-item-action>
+    <v-list-item-action>
+      <delete-option-dialog :oid="oid" />
+    </v-list-item-action>
   </v-list-item>
 </template>
 
@@ -14,6 +20,10 @@ export default {
   name: 'OptionListItem',
   props: {
     oid: {
+      type: Number,
+      required: true,
+    },
+    rid: {
       type: Number,
       required: true,
     },

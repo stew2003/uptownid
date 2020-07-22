@@ -10,7 +10,13 @@
       ></v-file-input>
     </v-col>
     <v-col cols="2" class="d-flex justify-center">
-      <v-img :src="preview" max-width="36" contain></v-img>
+      <spaces-image
+        v-if="value && value.isSpacesImage"
+        :path="preview"
+        max-width="36"
+        contain
+      />
+      <v-img v-else :src="preview" max-width="36" contain></v-img>
     </v-col>
   </v-row>
 </template>
@@ -24,6 +30,10 @@ export default {
     // eslint-disable-next-line vue/require-prop-types
     value: {
       required: true,
+    },
+    path: {
+      type: String,
+      default: '',
     },
     mimetype: {
       type: String,
@@ -44,10 +54,14 @@ export default {
       }
     },
   },
+  // set the preview
+  mounted() {
+    this.change(this.value)
+  },
   methods: {
     change(file) {
       if (!file) this.preview = ''
-      else if (!file.isServerImage) {
+      else if (!file.isSpacesImage) {
         // this will take the file information and display is as a base64 image
         const reader = new FileReader()
         reader.readAsDataURL(file)
@@ -59,6 +73,10 @@ export default {
         }
 
         this.$emit('input', file)
+      }
+      // if it is a server image just set the preview to the submitted path
+      else if (this.path) {
+        this.preview = `${this.path}?${new Date().getTime()}`
       }
     },
   },

@@ -1,4 +1,4 @@
-import toFormData from '@/plugins/toFormData'
+import toFormData from '@/shared/toFormData'
 
 export const state = () => ({ all: [] })
 
@@ -15,14 +15,16 @@ export const mutations = {
 
   // edit an option
   EDIT(state, editedOption) {
-    const index = state.findIndex((option) => option.oid === editedOption.oid)
+    const index = state.all.findIndex(
+      (option) => option.oid === editedOption.oid
+    )
     if (index === -1) return
     state.all.splice(index, 1, editedOption)
   },
 
   // delete an option from the state
   DELETE(state, deletedOid) {
-    state.all = state.filter((option) => option.oid !== deletedOid)
+    state.all = state.all.filter((option) => option.oid !== deletedOid)
   },
 }
 
@@ -47,7 +49,7 @@ export const actions = {
 
   // edit an existing option and update the state
   async edit({ commit }, option) {
-    const editedOption = await this.$axios.$put('/option', option)
+    const editedOption = await this.$axios.$put('/option', toFormData(option))
     commit('EDIT', editedOption)
   },
 

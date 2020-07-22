@@ -2,7 +2,7 @@
   <!-- page container -->
   <div>
     <v-row>
-      <ring-item
+      <ring-card
         v-for="ring in rings"
         :key="`ring-${ring.rid}`"
         v-bind="ring"

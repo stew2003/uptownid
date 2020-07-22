@@ -1,11 +1,16 @@
 <template>
   <v-dialog v-model="dialog" persistent max-width="800">
     <template v-slot:activator="{ on, attrs }">
-      <v-row justify="center">
-        <v-btn fab small v-bind="attrs" :color="iconColor" v-on="on">
-          <v-icon>{{ icon }}</v-icon>
-        </v-btn>
-      </v-row>
+      <v-btn
+        fab
+        small
+        v-bind="attrs"
+        :color="iconColor"
+        class="ma-auto"
+        v-on="on"
+      >
+        <v-icon>{{ icon }}</v-icon>
+      </v-btn>
     </template>
     <v-card>
       <template v-if="title">
@@ -22,7 +27,9 @@
       <v-card-actions>
         <v-btn color="error" text @click="dialog = false">Close</v-btn>
         <v-spacer></v-spacer>
-        <v-btn color="success" text @click="$emit('save')">Save</v-btn>
+        <v-btn color="success" text @click="$emit('save')">
+          {{ rightButton }}
+        </v-btn>
       </v-card-actions>
 
       <v-overlay :value="loading" absolute>
@@ -49,6 +56,10 @@ export default {
       type: String,
       required: false,
       default: '',
+    },
+    rightButton: {
+      type: String,
+      default: 'Save',
     },
     loading: {
       type: Boolean,

@@ -1,11 +1,6 @@
 <template>
   <!-- this component renders an image found on the DO space from a relative path -->
-  <v-img
-    :src="src"
-    :contain="contain"
-    :lazy-src="lazySrc"
-    @load="$emit('loaded')"
-  >
+  <v-img :src="src" v-bind="$attrs" @load="$emit('loaded')">
     <!-- circular loading while waiting to load -->
     <template v-slot:placeholder>
       <v-row class="fill-height ma-0" align="center" justify="center">
@@ -25,14 +20,6 @@ export default {
     path: {
       type: String,
       required: true,
-    },
-    contain: {
-      type: Boolean,
-      default: false,
-    },
-    lazySrc: {
-      type: String,
-      default: '',
     },
   },
   computed: {

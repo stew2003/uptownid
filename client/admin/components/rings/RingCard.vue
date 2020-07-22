@@ -5,8 +5,8 @@
       <v-card-title>
         {{ friendlyName }}
         <v-spacer></v-spacer>
-        <!-- <edit-ring :ring="ring" />
-        <delete-ring :ring="ring" /> -->
+        <edit-ring-dialog v-bind="$props" />
+        <delete-ring-dialog :rid="rid" class="ml-5" />
       </v-card-title>
       <v-divider></v-divider>
       <v-card-text>
