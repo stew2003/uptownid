@@ -1,10 +1,11 @@
 <template>
   <loading-dialog
     icon="mdi-delete"
+    icon-color="error"
     title="Delete Option"
     :loading="loading"
     right-button="delete"
-    @save="deleteOption()"
+    @submit="deleteOption()"
   >
     <div class="pt-5">
       Are you sure you want to delete? All parts that reference this color will

@@ -1,9 +1,10 @@
 <template>
   <loading-dialog
     icon="mdi-pencil"
+    icon-color="info"
     title="Edit Option"
     :loading="loading"
-    @save="editOption()"
+    @submit="editOption()"
   >
     <v-form ref="editOptionForm" lazy-validation>
       <v-row align="end">

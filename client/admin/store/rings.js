@@ -20,7 +20,7 @@ export const mutations = {
 
   // delete a ring from the state
   DELETE(state, deletedRid) {
-    state = state.all.filter((ring) => ring.rid !== deletedRid)
+    state.all = state.all.filter((ring) => ring.rid !== deletedRid)
   },
 }
 

@@ -1,9 +1,10 @@
 <template>
   <loading-dialog
     icon="mdi-circle-edit-outline"
+    icon-color="info"
     title="Edit Ring"
     :loading="loading"
-    @save="editRing()"
+    @submit="editRing()"
   >
     <v-form ref="editRingForm" lazy-validation>
       <v-row align="end">

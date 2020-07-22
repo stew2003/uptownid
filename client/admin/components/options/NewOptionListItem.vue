@@ -5,7 +5,7 @@
       icon-color="primary"
       title="New Option"
       :loading="loading"
-      @save="newOption()"
+      @submit="newOption()"
     >
       <v-form ref="newOptionForm" lazy-validation>
         <v-row align="end">

@@ -27,8 +27,8 @@
       <v-card-actions>
         <v-btn color="error" text @click="dialog = false">Close</v-btn>
         <v-spacer></v-spacer>
-        <v-btn color="success" text @click="$emit('save')">
-          {{ rightButton }}
+        <v-btn color="success" text @click="$emit('submit')">
+          {{ rightButton || 'Save' }}
         </v-btn>
       </v-card-actions>
 
@@ -59,7 +59,7 @@ export default {
     },
     rightButton: {
       type: String,
-      default: 'Save',
+      default: '',
     },
     loading: {
       type: Boolean,

@@ -1,12 +1,14 @@
 <template>
   <!-- auto resizing -->
-  <v-col cols="12" sm="6" md="3" xl="2">
+  <ring-card-cols>
     <v-card>
       <v-card-title>
         {{ friendlyName }}
         <v-spacer></v-spacer>
         <edit-ring-dialog v-bind="$props" />
-        <delete-ring-dialog :rid="rid" class="ml-5" />
+        <div class="ml-4">
+          <delete-ring-dialog :rid="rid" />
+        </div>
       </v-card-title>
       <v-divider></v-divider>
       <v-card-text>
@@ -25,7 +27,7 @@
         </v-list>
       </v-card-text>
     </v-card>
-  </v-col>
+  </ring-card-cols>
 </template>
 
 <script>

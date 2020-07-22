@@ -7,7 +7,7 @@
         :key="`ring-${ring.rid}`"
         v-bind="ring"
       />
-      <!-- <add-ring /> -->
+      <new-ring-card />
     </v-row>
   </div>
 </template>
