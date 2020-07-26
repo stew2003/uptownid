@@ -29,6 +29,16 @@ router.get('/gallery', async (req, res, next) => {
   }
 })
 
+// handle request to get admin gallery
+router.get('/admin/gallery', auth.verifyToken, async (req, res, next) => {
+  try {
+    const limit = (req.query.page || 1) * 100
+    res.send(await galleryService.getAdmin(limit))
+  } catch (err) {
+    next(err)
+  }
+})
+
 // handle request to add an image to the gallery
 router.post(
   '/gallery',
