@@ -1,27 +1,25 @@
 <template>
   <!-- auto-resizing -->
-  <ring-card-cols align-self="stretch">
-    <v-card height="100%">
-      <!-- center the icon -->
-      <v-container fill-height>
-        <loading-dialog
-          icon="mdi-plus"
-          icon-color="primary"
-          title="New Ring"
-          :loading="loading"
-          @submit="newRing()"
-        >
-          <v-form ref="newRingForm" lazy-validation>
-            <v-row align="end">
-              <v-col cols="12">
-                <friendly-name-input v-model="friendlyName" label="Ring Name" />
-              </v-col>
-            </v-row>
-          </v-form>
-        </loading-dialog>
-      </v-container>
-    </v-card>
-  </ring-card-cols>
+  <ring-card-container>
+    <!-- center the icon -->
+    <v-container fill-height>
+      <loading-dialog
+        icon="mdi-plus"
+        icon-color="primary"
+        title="New Ring"
+        :loading="loading"
+        @submit="newRing()"
+      >
+        <v-form ref="newRingForm" lazy-validation>
+          <v-row align="end">
+            <v-col cols="12">
+              <friendly-name-input v-model="friendlyName" label="Ring Name" />
+            </v-col>
+          </v-row>
+        </v-form>
+      </loading-dialog>
+    </v-container>
+  </ring-card-container>
 </template>
 
 <script>

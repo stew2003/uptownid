@@ -1,15 +1,9 @@
 <template>
   <!-- page container -->
-  <div>
-    <v-row>
-      <ring-card
-        v-for="ring in rings"
-        :key="`ring-${ring.rid}`"
-        v-bind="ring"
-      />
-      <new-ring-card />
-    </v-row>
-  </div>
+  <v-row>
+    <ring-card v-for="ring in rings" :key="`ring-${ring.rid}`" v-bind="ring" />
+    <new-ring-card />
+  </v-row>
 </template>
 
 <script>

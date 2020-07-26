@@ -1,5 +1,5 @@
 <template>
-  <v-list-item class="px-0">
+  <v-list-item class="px-0 py-1">
     <loading-dialog
       icon="mdi-plus"
       icon-color="primary"

@@ -2,7 +2,7 @@
   <v-text-field
     :value="value"
     :rules="friendlyNameRules"
-    prepend-icon="mdi-eyedropper-variant"
+    prepend-icon="mdi-account"
     v-bind="$attrs"
     @input="$emit('input', $event)"
   ></v-text-field>
