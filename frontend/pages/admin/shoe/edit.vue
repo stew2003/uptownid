@@ -172,12 +172,12 @@ export default {
       this.price = shoe.price
     }
   },
-  async fetch({ store, error }) {
+  async fetch() {
     try {
-      await store.dispatch('options/get_options')
-      await store.dispatch('shoes/get_shoes')
+      await this.$store.dispatch('options/get_options')
+      await this.$store.dispatch('shoes/get_shoes')
     } catch (err) {
-      error({
+      this.$nuxt.error({
         message: err.response.data.message,
         statusCode: err.response.status
       })

@@ -42,9 +42,9 @@
       <v-spacer></v-spacer>
       <v-btn v-if="$auth.loggedIn" @click="logout" text>Logout</v-btn>
     </v-app-bar>
-    <v-content>
+    <v-main>
       <nuxt />
-    </v-content>
+    </v-main>
     <v-footer fixed app>
       <span>&copy; 2019</span>
     </v-footer>
