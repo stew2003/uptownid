@@ -26,12 +26,12 @@ export default {
       return this.$store.state.rings.all
     }
   },
-  async fetch({ store, error }) {
+  async fetch() {
     try {
-      await store.dispatch('options/get_options')
-      await store.dispatch('rings/get_rings')
+      await this.$store.dispatch('options/get_options')
+      await this.$store.dispatch('rings/get_rings')
     } catch (err) {
-      error({
+      this.$nuxt.error({
         message: err.response.data.message,
         statusCode: err.response.status
       })

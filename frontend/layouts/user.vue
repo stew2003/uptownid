@@ -1,6 +1,6 @@
 <template>
   <v-app>
-    <v-content id="background" class="font">
+    <v-main id="background" class="font">
       <v-row justify="center" class="nav-header">
         <v-img :src="require('~/assets/logo.png')" class="nav-header-item" />
       </v-row>
@@ -20,7 +20,7 @@
         </v-col>
       </v-row>
       <nuxt />
-    </v-content>
+    </v-main>
   </v-app>
 </template>
 

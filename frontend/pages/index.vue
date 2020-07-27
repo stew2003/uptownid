@@ -11,22 +11,25 @@ export default {
   components: {
     Editor
   },
-  async fetch({ store, error }) {
+  async fetch() {
     try {
-      store.commit('parts/SET_SAVED_PARTS', [])
-      store.commit('partMeta/SET_PART_META', [])
-      store.commit('options/SET_OPTIONS', [])
-      store.commit('shadows/SET_SHADOW', {})
-      store.commit('shoes/SET_CUR_SHOE', null)
+      this.$store.commit('parts/SET_SAVED_PARTS', [])
+      this.$store.commit('partMeta/SET_PART_META', [])
+      this.$store.commit('options/SET_OPTIONS', [])
+      this.$store.commit('shadows/SET_SHADOW', {})
+      this.$store.commit('shoes/SET_CUR_SHOE', null)
 
-      await store.dispatch('rings/get_rings')
-      await store.dispatch('shoes/get_available_shoes')
+      await this.$store.dispatch('rings/get_rings')
+      await this.$store.dispatch('shoes/get_available_shoes')
 
-      if (store.state.shoes.all.length === 1) {
-        await store.dispatch('shoes/set_shoe', store.state.shoes.all[0].sid)
+      if (this.$store.state.shoes.all.length === 1) {
+        await this.$store.dispatch(
+          'shoes/set_shoe',
+          this.$store.state.shoes.all[0].sid
+        )
       }
     } catch (err) {
-      error({
+      this.$nuxt.error({
         message: err.response.data.message,
         statusCode: err.response.status
       })

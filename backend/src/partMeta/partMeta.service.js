@@ -139,7 +139,6 @@ module.exports = {
         'SELECT pm.*, p.htmlId FROM PartMeta pm JOIN Parts p ON p.pid = pm.pid WHERE pmid IN (SELECT defaultPmid FROM Parts WHERE sid = ?) ORDER BY p.position DESC;',
         [sid]
       )
-      console.log(defaultPartMeta)
       return defaultPartMeta
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
