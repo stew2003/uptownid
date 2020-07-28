@@ -1,22 +1,49 @@
 const express = require('express')
 
 const stripe = require('stripe')(process.env.STRIPE_SECRET)
+const { v4: uuidv4 } = require('uuid')
 
 const Errors = require('../utils/errors')
+const sys = require('../utils/system')
 
 const { validate } = require('../middleware/validator')
 const schemas = require('./payments.schemas')
 
-const paymentService = require('./payments.service')
+const paymentsService = require('./payments.service')
+const galleryService = require('../gallery/gallery.service')
+const spaceService = require('../spaces/space.service')
 
 const router = express.Router()
+
+router.post(
+  '/payments/cart',
+  validate('body', schemas.createCart),
+  async (req, res, next) => {
+    try {
+      const { subtotal, shipping, total } = await paymentsService.total(
+        req.body
+      )
+      const { image } = await galleryService.createImage(req.body)
+
+      // create the path to the image
+      const path = `${sys.purchasePath}/purchase-${uuidv4()}.png`
+
+      // upload to the digital ocean psace
+      await spaceService.upload({ data: image }, path)
+
+      res.send({ subtotal, shipping, total, preview: path })
+    } catch (err) {
+      next(new Error.InternalServerError(err.message))
+    }
+  }
+)
 
 router.post(
   '/payments/payment-intent',
   validate('body', schemas.createPaymentIntent),
   async (req, res, next) => {
     try {
-      const total = await paymentService.total(req.body)
+      const { total } = await paymentsService.total(req.body)
 
       // create a PaymentIntent with the order amount and currency
       const paymentIntent = await stripe.paymentIntents.create({

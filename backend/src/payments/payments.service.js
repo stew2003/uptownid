@@ -23,7 +23,11 @@ module.exports = {
         throw new Error('Could not calculate shoe price.')
       }
 
-      return parseInt(metaTotal[0].total, 10) + parseInt(shoePrice[0].price, 10)
+      const subtotal =
+        parseInt(metaTotal[0].total, 10) + parseInt(shoePrice[0].price, 10)
+      const shipping = 20
+      const total = subtotal + shipping
+      return { subtotal, shipping, total }
     } catch (err) {
       throw new Errors.InternalServerError(err.message)
     }

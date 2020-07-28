@@ -3,11 +3,17 @@
     <template v-slot:activator="{ on }">
       <div
         :style="
-          `position: absolute; left: 50%; top: ${top}%; transform: translateY(${470 *
-            scale}px) translate(-50%, -50%); text-align: center;`
+          `position: absolute; left: 50%; top: ${top}%; transform: translateY(${530 *
+            scale}px) translate(-50%, -50%); text-align: center; display: flex; align-items: center;`
         "
+        class="save"
       >
-        <h1 v-on="on" :style="`font-size: ${50 * scale}px;`" class="save">
+        <div
+          :style="`width: ${50 * scale}px; margin-top: 5px; margin-right: 2px;`"
+        >
+          <ServerImage src="static/saveicon.png" contain />
+        </div>
+        <h1 v-on="on" :style="`font-size: ${50 * scale}px;`">
           save design
         </h1>
       </div>
@@ -79,8 +85,12 @@
 
 <script>
 /* eslint-disable no-console */
+import ServerImage from '@/components/utils/ServerImage.vue'
 
 export default {
+  components: {
+    ServerImage
+  },
   props: {
     scale: {
       type: Number,

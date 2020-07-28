@@ -12,5 +12,8 @@ module.exports = {
   watermarkPath: 'watermark',
 
   // the base path for the gallery
-  galleryPath: 'gallery'
+  galleryPath: 'gallery',
+
+  // the base path for purchase previews
+  purchasePath: 'purchases'
 }
