@@ -49,7 +49,11 @@ router.post(
       const paymentIntent = await stripe.paymentIntents.create({
         amount: total * 100,
         currency: 'usd',
-        payment_method_types: ['card']
+        payment_method_types: ['card'],
+        metadata: {
+          preveiw: req.body.preview,
+          size: req.body.size
+        }
       })
 
       // send publishable key and PaymentIntent details to client

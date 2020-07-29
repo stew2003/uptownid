@@ -2,7 +2,7 @@
   <v-container fluid>
     <template v-if="!$fetchState.pending">
       <v-row justify="center">
-        <v-col cols="12" sm="10" md="8" lg="6">
+        <v-col cols="12" md="10" lg="8">
           <v-row justify="center">
             <v-col class="text-center text-h3 font font-weight-bold">
               <span class="black--text">Order Summary</span>
@@ -11,10 +11,22 @@
 
           <v-divider class="mt-3"></v-divider>
 
-          <v-row justify="center" align="center">
-            <div class="text-right text-h5 mr-5 font">
+          <v-row justify="center" justify-sm="end" align="center">
+            <div class="text-center text-sm-right text-h5 mr-5 font">
               <p class="mb-0">subtotal: ${{ subtotal }}</p>
-              <p class="mb-0">shipping: ${{ shipping }}</p>
+              <v-tooltip bottom>
+                <template v-slot:activator="{ on, attrs }">
+                  <span v-bind="attrs" v-on="on">
+                    shipping (2 - 6 weeks): ${{ shipping }}
+                  </span>
+                </template>
+
+                <span>
+                  This is a truly custom product and so it takes time for our
+                  artists to bring your designs to life. We will get you your
+                  shoe as soon as we can!
+                </span>
+              </v-tooltip>
               <p class="mb-0">tax: --</p>
               <h2
                 class="mt-2 text-h5 text-sm-h4 text-md-h2 font-weight-medium font"
@@ -22,8 +34,68 @@
                 <span class="black--text">total: ${{ total }}</span>
               </h2>
             </div>
-            <v-col cols="6">
+            <v-col cols="12" sm="6">
               <v-card> <ServerImage :src="preview" contain/></v-card>
+            </v-col>
+          </v-row>
+
+          <v-divider></v-divider>
+
+          <v-row>
+            <v-col cols="6" class="text-center text-sm-left text-h5 font">
+              <v-row
+                dense
+                align-content="start"
+                align-content-sm="space-between"
+                style="height: 100%;"
+              >
+                <v-col cols="12">
+                  <h2
+                    class="mt-2 text-h4 text-sm-h3 text-md-h1 font-weight-medium font"
+                  >
+                    <span class="black--text">Choose your size</span>
+                  </h2>
+                  <v-divider class="mt-5"></v-divider>
+                </v-col>
+                <v-col cols="12">
+                  <p class="font text-center text-sm-right">
+                    by purchasing, you have read and accepted our user agreement
+                  </p>
+                  <v-divider class="mt-5"></v-divider>
+                </v-col>
+                <v-col class="mt-3" cols="12">
+                  <v-card
+                    @click="initiateCheckout()"
+                    outlined
+                    class="text-center font py-7"
+                    color="black"
+                  >
+                    <span class="white--text">Checkout</span>
+                  </v-card>
+                </v-col>
+              </v-row>
+            </v-col>
+            <v-col cols="6">
+              <v-row dense>
+                <v-col
+                  v-for="(availableSize, i) in sizes"
+                  :key="`size-${i}`"
+                  @click="size = availableSize"
+                  cols="12"
+                  sm="6"
+                  class="text-center font-weight-light font"
+                >
+                  <v-card
+                    :class="
+                      `${
+                        size === availableSize ? 'black white--text' : ''
+                      } py-2`
+                    "
+                    outlined
+                    >{{ availableSize }}</v-card
+                  >
+                </v-col>
+              </v-row>
             </v-col>
           </v-row>
         </v-col>
@@ -86,10 +158,10 @@
                   v-model="address.postal_code"
                   :rules="zipRules"
                   placeholder="ZIP"
-                  type="number"
                 ></v-text-field>
               </v-col>
             </v-row>
+
             <v-row>
               <v-col id="card-element"> </v-col>
             </v-row>
@@ -139,6 +211,29 @@ export default {
       subtotal: 0,
       shipping: 0,
       total: 0,
+      size: '',
+      sizes: [
+        'M 6 / W 7.5',
+        'M 6.5 / W 8',
+        'M 7 / W 8.5',
+        'M 7.5 / W 9',
+        'M 8 / W 9.5',
+        'M 8.5 / W 10',
+        'M 9 / W 10.5',
+        'M 9.5 / W 11',
+        'M 10 / W 11.5',
+        'M 10.5 / W 12',
+        'M 11 / W 12.5',
+        'M 11.5 / W 13',
+        'M 12 / W 13.5',
+        'M 12.5 / W 14',
+        'M 13 / W 14.5',
+        'M 14 / W 15.5',
+        'M 15 / W 16.5',
+        'M 16 / W 17.5',
+        'M 17 / W 18.5',
+        'M 18 / W 19.5'
+      ],
 
       // stripe info
       stripe: null,
@@ -162,7 +257,7 @@ export default {
         city: '',
         postal_code: null,
         state: '',
-        country: 'USA'
+        country: 'US'
       },
 
       addressRules: [(v) => !!v || 'Address is required'],
@@ -209,6 +304,14 @@ export default {
   },
   methods: {
     async initiateCheckout() {
+      if (!this.sizes.includes(this.size)) {
+        this.$store.commit('snackbar/SHOW', {
+          message: 'Select shoe size first',
+          color: 'error'
+        })
+        return
+      }
+
       this.dialog = true
       this.loading = true
 
@@ -216,7 +319,9 @@ export default {
         '/payments/payment-intent',
         {
           sid: this.$store.state.shoes.curShoe.sid,
-          pmids: this.$store.state.partMeta.all.map((meta) => meta.pmid)
+          pmids: this.$store.state.partMeta.all.map((meta) => meta.pmid),
+          preview: `https://${process.env.BUCKET}.${process.env.CDN}/${this.preview}`,
+          size: this.size
         }
       )
       this.clientSecret = paymentIntent.clientSecret
@@ -237,10 +342,7 @@ export default {
             this.clientSecret,
             {
               payment_method: {
-                card: this.card,
-                billing_details: {
-                  name: this.name
-                }
+                card: this.card
               },
               shipping: {
                 name: this.name,
