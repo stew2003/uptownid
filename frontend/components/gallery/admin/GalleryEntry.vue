@@ -46,9 +46,9 @@ export default {
 <style scoped>
 .padding {
   padding: 0px;
-  padding-bottom: 4px;
-  padding-left: 2px;
-  padding-right: 2px;
+  padding-bottom: 2px;
+  padding-left: 1px;
+  padding-right: 1px;
 }
 
 .tags {
@@ -58,6 +58,7 @@ export default {
   padding-left: 10px;
   padding-bottom: 7px;
   font-size: 2.5vw;
+  color: #cac6c7;
 }
 
 @media screen and (min-width: 600px) {
@@ -75,6 +76,12 @@ export default {
 @media screen and (min-width: 1200px) {
   .tags {
     font-size: 1vw;
+  }
+
+  .padding {
+    padding-bottom: 4px;
+    padding-left: 2px;
+    padding-right: 2px;
   }
 }
 </style>
