@@ -59,7 +59,20 @@
                 </v-col>
                 <v-col cols="12">
                   <p class="font text-center text-sm-right">
-                    by purchasing, you have read and accepted our user agreement
+                    by purchasing, you have read and accepted our
+                    <a
+                      :href="terms"
+                      target="__blank"
+                      class="text-decoration-underline"
+                      >user agreement</a
+                    >
+                    and
+                    <a
+                      :href="privacy"
+                      target="__blank"
+                      class="text-decoration-underline"
+                      >privacy policy</a
+                    >
                   </p>
                   <v-divider class="mt-5"></v-divider>
                 </v-col>
@@ -109,6 +122,8 @@
       <v-card>
         <v-card-title>
           Checkout
+          <v-spacer></v-spacer>
+          <v-img :src="require('~/assets/stripe.svg')" max-width="130px" />
         </v-card-title>
         <v-divider></v-divider>
         <v-form ref="checkout">
@@ -196,8 +211,19 @@ export default {
   components: {
     ServerImage
   },
-  middleware({ store, redirect }) {
-    if (!store.state.shoes.curShoe) {
+  async middleware({ store, redirect, $axios }) {
+    if (store.state.shoes.curShoe && store.state.shoes.curShoe.stock > 0) {
+      const { stock } = await $axios.$get(
+        `/shoe/${store.state.shoes.curShoe.sid}/stock`
+      )
+      if (stock < 1) {
+        this.$store.commit('snackbar/SHOW', {
+          message: 'We are out of stock. Please come back soon.',
+          color: 'error'
+        })
+        redirect('/')
+      }
+    } else {
       redirect('/')
     }
   },
@@ -266,6 +292,14 @@ export default {
       stateRules: [(v) => !!v || 'Address is required.']
     }
   },
+  computed: {
+    terms() {
+      return `https://${process.env.BUCKET}.${process.env.CDN}/static/TERMS%20OF%20USE.pdf`
+    },
+    privacy() {
+      return `https://${process.env.BUCKET}.${process.env.CDN}/static/TERMS%20OF%20USE.pdf`
+    }
+  },
   async fetch() {
     const cart = await this.$axios.$post('/payments/cart', {
       sid: this.$store.state.shoes.curShoe.sid,
@@ -312,6 +346,18 @@ export default {
         return
       }
 
+      const { stock } = await this.$axios.$get(
+        `/shoe/${this.$store.state.shoes.curShoe.sid}/stock`
+      )
+      if (stock < 1) {
+        this.$store.commit('snackbar/SHOW', {
+          message: 'We are out of stock. Please come back soon.',
+          color: 'error'
+        })
+        this.$router.push('/')
+        return
+      }
+
       this.dialog = true
       this.loading = true
 
@@ -338,6 +384,21 @@ export default {
           document.getElementsByClassName('StripeElement--invalid').length === 0
         ) {
           this.loading = true
+
+          const { stock } = await this.$axios.$get(
+            `/shoe/${this.$store.state.shoes.curShoe.sid}/stock`
+          )
+          if (stock < 1) {
+            this.$store.commit('snackbar/SHOW', {
+              message:
+                'We are out of stock. You were not charged. Please come back soon.',
+              color: 'error'
+            })
+            this.loading = false
+            this.$router.push('/')
+            return
+          }
+
           const { paymentIntent, error } = await this.stripe.confirmCardPayment(
             this.clientSecret,
             {
@@ -358,10 +419,12 @@ export default {
               color: 'error'
             })
           } else if (paymentIntent.status === 'succeeded') {
-            this.$store.commit('snackbar/SHOW', {
-              message: 'Payment was successful.',
-              color: 'success'
+            console.log(paymentIntent)
+            this.$store.commit('payments/SET', {
+              shipping: paymentIntent.shipping,
+              preview: this.preview
             })
+            this.$router.push('/success')
           } else if (paymentIntent.status === 'processing') {
             this.$store.commit('snackbar/SHOW', {
               message: 'Payment is processing.',

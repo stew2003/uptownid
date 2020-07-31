@@ -84,7 +84,7 @@ module.exports = {
   getMany: async (pmids) => {
     try {
       const partMeta = await pool.query(
-        'SELECT * FROM PartMeta WHERE pmid IN (?);',
+        'SELECT * FROM PartMeta pm JOIN Parts p ON p.pid = pm.pid WHERE pmid IN (?) ORDER BY p.position DESC;',
         [pmids]
       )
       return partMeta

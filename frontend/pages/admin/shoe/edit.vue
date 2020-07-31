@@ -44,6 +44,17 @@
                   ></v-text-field>
                 </v-col>
               </v-row>
+              <v-row>
+                <v-col cols="12">
+                  <v-text-field
+                    v-model="stock"
+                    :rules="stockRules"
+                    label="Stock"
+                    prepend-icon="mdi-pound"
+                    type="number"
+                  ></v-text-field>
+                </v-col>
+              </v-row>
               <v-row justify="start">
                 <v-col cols="3">
                   <v-switch
@@ -134,12 +145,14 @@ export default {
       isPurchasable: 0,
       friendlyName: '',
       price: 0,
+      stock: 0,
       selectRules: [(v) => !!v || 'Selection is required'],
       nameRules: [(v) => !!v || `Shoe name is required`],
       priceRules: [
         (v) => !!v || 'The shoe needs a price',
         (v) => parseInt(v) > 0 || 'The shoe needs a price more than $0'
       ],
+      stockRules: [(v) => !!v || 'The shoe needs a stock'],
       readyRules: [
         (v) =>
           !(v && this.$store.state.parts.unsaved.length > 0) ||
@@ -170,6 +183,7 @@ export default {
       this.isPurchasable = shoe.isPurchasable
       this.friendlyName = shoe.friendlyName
       this.price = shoe.price
+      this.stock = shoe.stock
     }
   },
   async fetch() {
@@ -212,6 +226,7 @@ export default {
               .split(' ')
               .join('_'),
             price: this.price,
+            stock: this.stock,
             isReady: +this.isReady, // convert to 0/1
             isPurchasable: +this.isPurchasable
           })

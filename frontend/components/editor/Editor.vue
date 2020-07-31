@@ -18,7 +18,11 @@
         @replace-meta="replaceMeta"
       />
       <SaveDesign v-if="curRid != 0" :scale="scale" :top="top" />
-      <Checkout v-if="curRid != 0" :scale="scale" :top="top" />
+      <Checkout
+        v-if="curRid != 0 && $store.state.shoes.curShoe.stock > 0"
+        :scale="scale"
+        :top="top"
+      />
     </template>
     <template v-else-if="$store.state.shoes.all.length > 1">
       <ShoePicker :top="top" />

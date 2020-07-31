@@ -11,6 +11,7 @@ const schemas = require('./payments.schemas')
 
 const paymentsService = require('./payments.service')
 const galleryService = require('../gallery/gallery.service')
+const shoesService = require('../shoes/shoes.service')
 const spaceService = require('../spaces/space.service')
 
 const router = express.Router()
@@ -43,6 +44,11 @@ router.post(
   validate('body', schemas.createPaymentIntent),
   async (req, res, next) => {
     try {
+      // don't sell the shoe if it is out of stock
+      if ((await shoesService.getStock(req.body.sid)) < 1) {
+        throw new Error('Item is out of stock. Please come back again soon.')
+      }
+
       const { total } = await paymentsService.total(req.body)
 
       // create a PaymentIntent with the order amount and currency
@@ -52,7 +58,8 @@ router.post(
         payment_method_types: ['card'],
         metadata: {
           preveiw: req.body.preview,
-          size: req.body.size
+          size: req.body.size,
+          sid: req.body.sid
         }
       })
 
@@ -75,7 +82,8 @@ router.post('/payments/webhook', async (req, res, next) => {
       process.env.STRIPE_WEBHOOK_SECRET
     )
     if (event.type === 'payment_intent.succeeded') {
-      console.log('Payment captured!')
+      await shoesService.sell(event.data.object.metadata.sid)
+      console.log('Payment succeeded.')
     } else if (event.type === 'payment_intent.payment_failed') {
       console.log('Payment failed.')
     }

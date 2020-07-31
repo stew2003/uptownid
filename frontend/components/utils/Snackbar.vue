@@ -1,5 +1,5 @@
 <template>
-  <v-snackbar v-model="showing" :timeout="2000" :color="color" top>
+  <v-snackbar v-model="showing" :timeout="8000" :color="color" top>
     <span class="white--text h6">{{ message }} </span>
 
     <template v-slot:action="{ attrs }">

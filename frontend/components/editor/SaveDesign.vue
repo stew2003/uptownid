@@ -4,18 +4,29 @@
       <div
         :style="
           `position: absolute; left: 50%; top: ${top}%; transform: translateY(${530 *
-            scale}px) translate(-50%, -50%); text-align: center; display: flex; align-items: center;`
+            scale}px) translate(-50%, -50%); text-align: center;`
         "
         class="save"
       >
-        <div
-          :style="`width: ${50 * scale}px; margin-top: 5px; margin-right: 2px;`"
-        >
-          <ServerImage src="static/saveicon.png" contain />
-        </div>
-        <h1 v-on="on" :style="`font-size: ${50 * scale}px;`">
-          save design
-        </h1>
+        <v-hover v-slot:default="{ hover }">
+          <div style="display: flex; align-items: center;">
+            <div
+              :style="
+                `width: ${50 * scale}px; margin-top: 5px; margin-right: 2px;`
+              "
+            >
+              <ServerImage
+                :src="
+                  hover ? 'static/saveiconblue.png' : 'static/saveicongrey.png'
+                "
+                contain
+              />
+            </div>
+            <h1 v-on="on" :style="`font-size: ${50 * scale}px;`">
+              save design
+            </h1>
+          </div>
+        </v-hover>
       </div>
     </template>
     <v-card>
@@ -173,7 +184,7 @@ export default {
 }
 
 .save:hover {
-  color: #4b4848 !important;
+  color: #00b9ff !important;
   cursor: pointer;
 }
 </style>

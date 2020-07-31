@@ -13,6 +13,7 @@ const schemas = require('./shoes.schemas')
 const shoeService = require('./shoes.service')
 const partService = require('../parts/parts.service')
 const spaceService = require('../spaces/space.service')
+const shoesService = require('./shoes.service')
 
 const router = express.Router()
 
@@ -20,6 +21,15 @@ const router = express.Router()
 router.get('/shoes', auth.verifyToken, async (req, res, next) => {
   try {
     res.send(await shoeService.getAll())
+  } catch (err) {
+    next(err)
+  }
+})
+
+// hanlde request to get a shoe's stock
+router.get('/shoe/:sid/stock', async (req, res, next) => {
+  try {
+    res.send({ stock: await shoesService.getStock(req.params.sid) })
   } catch (err) {
     next(err)
   }
