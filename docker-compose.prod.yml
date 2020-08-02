@@ -12,7 +12,7 @@ services:
     ports:
       - 3306:3306
     restart: always
-    command: --secure-file-priv=/var/lib/mysql/outfiles
+    command: --secure-file-priv=/var/lib/mysql
     volumes:
       - mysql_data:/var/lib/mysql
       - ./database/create_db.sql:/docker-entrypoint-initdb.d/create_db.sql
