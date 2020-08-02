@@ -27,7 +27,7 @@ export default {
   },
   data() {
     return {
-      friendlyName: 'Tap anywhere to start'
+      friendlyName: 'tap anywhere to start'
     }
   },
   watch: {
