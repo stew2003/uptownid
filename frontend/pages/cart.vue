@@ -17,7 +17,7 @@
 
           <v-row justify="center" justify-sm="end" align="center">
             <div
-              class="text-center text-sm-right text-h5 text-md-h4 mr-5 font mt-5 mt-sm-5"
+              class="text-center text-sm-right text-h5 mr-5 font mt-5 mt-sm-5"
             >
               <p class="mb-0">subtotal: ${{ subtotal }}</p>
               <v-tooltip bottom>
@@ -33,7 +33,6 @@
                   shoe as soon as we can!
                 </span>
               </v-tooltip>
-              <p class="mb-0">tax: --</p>
               <h2
                 class="mt-2 text-h2 text-sm-h3 text-md-h2 font-weight-medium font"
               >
@@ -66,9 +65,7 @@
                   />
                 </v-col>
                 <v-col cols="12" class="mt-2">
-                  <p
-                    class="font text-center text-body-1 text-sm-subtitle-1 text-md-h6 text-sm-right"
-                  >
+                  <p class="font text-right text-body-1 text-sm-subtitle-1">
                     by purchasing, you have read and accepted our
                     <a
                       :href="terms"
