@@ -27,7 +27,7 @@ export default {
   },
   data() {
     return {
-      friendlyName: 'Touch any part to begin'
+      friendlyName: 'Tap anywhere to start'
     }
   },
   watch: {
