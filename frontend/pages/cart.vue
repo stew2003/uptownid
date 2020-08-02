@@ -9,10 +9,16 @@
             </v-col>
           </v-row>
 
-          <v-divider class="mt-3"></v-divider>
+          <hr
+            class="mt-3"
+            role="seperator"
+            style="height: 0.3rem; color: LightGray; background-color: LightGray; border: none; width: 80%; margin: auto;"
+          />
 
           <v-row justify="center" justify-sm="end" align="center">
-            <div class="text-center text-sm-right text-h5 mr-5 font">
+            <div
+              class="text-center text-sm-right text-h5 text-md-h4 mr-5 font mt-5 mt-sm-5"
+            >
               <p class="mb-0">subtotal: ${{ subtotal }}</p>
               <v-tooltip bottom>
                 <template v-slot:activator="{ on, attrs }">
@@ -29,7 +35,7 @@
               </v-tooltip>
               <p class="mb-0">tax: --</p>
               <h2
-                class="mt-2 text-h5 text-sm-h4 text-md-h2 font-weight-medium font"
+                class="mt-2 text-h2 text-sm-h3 text-md-h2 font-weight-medium font"
               >
                 <span class="black--text">total: ${{ total }}</span>
               </h2>
@@ -39,26 +45,30 @@
             </v-col>
           </v-row>
 
-          <v-divider></v-divider>
+          <hr
+            role="seperator"
+            style="height: 0.3rem; color: LightGray; background-color: LightGray; border: none; width: 80%; margin: auto;"
+          />
 
           <v-row>
-            <v-col cols="6" class="text-center text-sm-left text-h5 font">
-              <v-row
-                dense
-                align-content="start"
-                align-content-sm="space-between"
-                style="height: 100%;"
-              >
+            <v-col cols="6" class="text-center text-sm-left font">
+              <v-row dense align-content="start" style="height: 100%;">
                 <v-col cols="12">
                   <h2
-                    class="mt-2 text-h4 text-sm-h3 text-md-h1 font-weight-medium font"
+                    class="mt-2 text-h4 text-sm-h4 text-md-h3 font-weight-medium text-right font"
                   >
-                    <span class="black--text">Choose your size</span>
+                    <span class="black--text">Choose Your Size</span>
                   </h2>
-                  <v-divider class="mt-5"></v-divider>
+                  <hr
+                    role="seperator"
+                    class="mt-5"
+                    style="height: 0.3rem; color: LightGray; background-color: LightGray; border: none; width: 70%; margin-left: auto;"
+                  />
                 </v-col>
-                <v-col cols="12">
-                  <p class="font text-center text-sm-right">
+                <v-col cols="12" class="mt-2">
+                  <p
+                    class="font text-center text-body-1 text-sm-subtitle-1 text-md-h6 text-sm-right"
+                  >
                     by purchasing, you have read and accepted our
                     <a
                       :href="terms"
@@ -74,7 +84,11 @@
                       >privacy policy</a
                     >
                   </p>
-                  <v-divider class="mt-5"></v-divider>
+                  <hr
+                    class="mt-5"
+                    role="seperator"
+                    style="height: 0.3rem; color: LightGray; background-color: LightGray; border: none; width: 70%; margin-left: auto;"
+                  />
                 </v-col>
                 <v-col class="mt-3" cols="12">
                   <v-card
@@ -419,7 +433,6 @@ export default {
               color: 'error'
             })
           } else if (paymentIntent.status === 'succeeded') {
-            console.log(paymentIntent)
             this.$store.commit('payments/SET', {
               shipping: paymentIntent.shipping,
               preview: this.preview
