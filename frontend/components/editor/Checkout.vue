@@ -16,7 +16,9 @@
 
     <v-dialog v-model="dialog" persistent max-width="400">
       <v-card>
-        <v-card-title>Are you sure you want to checkout?</v-card-title>
+        <v-card-title class="text-h6">
+          Are you sure you want to checkout?
+        </v-card-title>
         <v-divider></v-divider>
         <v-card-text class="mt-5">
           Rubber soles are the only part of the shoe we do not recommend
