@@ -34,6 +34,7 @@ module.exports = {
     shoe: 'shoes',
     shadow: 'shadow',
     watermark: 'watermark',
-    gallery: 'gallery'
+    gallery: 'gallery',
+    purchase: 'purchases'
   }
 }
