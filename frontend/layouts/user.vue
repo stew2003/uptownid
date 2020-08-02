@@ -1,6 +1,8 @@
 <template>
   <v-app>
-    <v-content id="background" class="font">
+    <Snackbar />
+
+    <v-main id="background" class="font">
       <v-row justify="center" class="nav-header">
         <v-img :src="require('~/assets/logo.png')" class="nav-header-item" />
       </v-row>
@@ -20,12 +22,17 @@
         </v-col>
       </v-row>
       <nuxt />
-    </v-content>
+    </v-main>
   </v-app>
 </template>
 
 <script>
+import Snackbar from '@/components/utils/Snackbar.vue'
+
 export default {
+  components: {
+    Snackbar
+  },
   methods: {
     async logout() {
       await this.$auth.logout()
@@ -35,7 +42,7 @@ export default {
 }
 </script>
 
-<style scoped>
+<style>
 @font-face {
   font-family: 'Coolvetica Rg';
   src: url('~assets/coolvetica-rg.woff') format('opentype');
@@ -52,8 +59,17 @@ export default {
   background-image: none !important;
 }
 
-.font {
-  font-family: 'Coolvetica Rg';
+.font,
+.font > div,
+.font > p,
+.font > h1,
+.font > h2,
+.font > h3,
+.font > h4,
+.font > h5,
+.font > h6,
+.font > span {
+  font-family: 'Coolvetica Rg' !important;
   color: #cac6c7;
 }
 

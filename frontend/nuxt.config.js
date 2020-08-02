@@ -71,7 +71,8 @@ export default {
   modules: [
     // Doc: https://axios.nuxtjs.org/usage
     '@nuxtjs/axios',
-    '@nuxtjs/auth'
+    '@nuxtjs/auth',
+    'nuxt-stripe-module'
   ],
   /*
    ** Axios module configuration
@@ -117,6 +118,10 @@ export default {
         }
       }
     }
+  },
+  stripe: {
+    version: 'v3',
+    publishableKey: process.env.STRIPE_PUBLIC
   },
   /*
    ** Build configuration

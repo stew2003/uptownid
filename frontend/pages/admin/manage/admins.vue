@@ -40,11 +40,11 @@ export default {
       return this.$store.state.admins.all
     }
   },
-  async fetch({ store, error }) {
+  async fetch() {
     try {
-      await store.dispatch('admins/get_admins')
+      await this.$store.dispatch('admins/get_admins')
     } catch (err) {
-      error({
+      this.$nuxt.error({
         message: err.response.data.message,
         statusCode: err.response.status
       })

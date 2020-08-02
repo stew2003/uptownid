@@ -1,11 +1,11 @@
 <template>
   <div
     :style="
-      `position: absolute; left: 50%; top: ${top}%; transform: translateY(${230 *
+      `position: absolute; left: 50%; top: ${top}%; transform: translateY(${300 *
         scale}px) translate(-50%, -50%);`
     "
   >
-    <h1 :style="`font-size: ${80 * scale}px;`">${{ total }}</h1>
+    <h1 :style="`font-size: ${50 * scale}px;`">${{ total }}</h1>
   </div>
 </template>
 
@@ -23,10 +23,10 @@ export default {
   },
   computed: {
     total() {
-      let total = 0
-      for (const meta of this.$store.state.partMeta.all) {
+      let total = this.$store.state.shoes.curShoe.price
+      this.$store.state.partMeta.all.forEach((meta) => {
         total += meta.price
-      }
+      })
       return total
     }
   }

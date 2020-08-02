@@ -115,15 +115,15 @@ export default {
       return this.$store.state.shoes.addStep
     }
   },
-  async fetch({ store, error }) {
+  async fetch() {
     try {
-      await store.dispatch('options/get_options')
-      store.commit('shoes/SET_CUR_SHOE', {})
-      store.commit('parts/SET_SAVED_PARTS', [])
-      store.commit('parts/SET_UNSAVED_PARTS', [])
-      store.commit('shadows/SET_SHADOW', null)
+      await this.$store.dispatch('options/get_options')
+      this.$store.commit('shoes/SET_CUR_SHOE', {})
+      this.$store.commit('parts/SET_SAVED_PARTS', [])
+      this.$store.commit('parts/SET_UNSAVED_PARTS', [])
+      this.$store.commit('shadows/SET_SHADOW', null)
     } catch (err) {
-      error({
+      this.$nuxt.error({
         message: err.response.data.message,
         statusCode: err.response.status
       })

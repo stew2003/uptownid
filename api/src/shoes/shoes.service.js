@@ -26,13 +26,23 @@ module.exports = {
     strictName,
     friendlyName,
     price,
+    stock,
     isReady,
     isPurchasable
   }) => {
     try {
       const editedShoe = await pool.query(
-        'UPDATE Shoes SET strictName = ?, friendlyName = ?, price = ?, isReady = ?, isPurchasable =? WHERE sid = ?; SELECT * FROM Shoes WHERE sid = ?;',
-        [strictName, friendlyName, price, isReady, isPurchasable, sid, sid]
+        'UPDATE Shoes SET strictName = ?, friendlyName = ?, price = ?, stock = ?, isReady = ?, isPurchasable =? WHERE sid = ?; SELECT * FROM Shoes WHERE sid = ?;',
+        [
+          strictName,
+          friendlyName,
+          price,
+          stock,
+          isReady,
+          isPurchasable,
+          sid,
+          sid
+        ]
       )
 
       if (!editedShoe[1][0]) {
@@ -87,6 +97,35 @@ module.exports = {
     }
   },
 
+  // get the stock status of a shoe
+  getStock: async (sid) => {
+    try {
+      const shoe = await pool.query('SELECT stock FROM Shoes WHERE sid = ?;', [
+        sid
+      ])
+      if (shoe.length < 1)
+        throw new Error('Cannot find stock associated with that shoe.')
+      return shoe[0].stock
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
+  // sell one of the shoes by decrementing the stock
+  sell: async (sid) => {
+    try {
+      if ((await module.exports.getStock(sid)) < 1) {
+        throw new Error('We are out of stock. Please come back again soon')
+      }
+      await pool.query(
+        'UPDATE Shoes SET stock = stock - 1 WHERE sid = ? AND stock > 0;',
+        [sid]
+      )
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
   // get all of the shoes
   getAll: async () => {
     try {
@@ -101,7 +140,7 @@ module.exports = {
   getAvailable: async () => {
     try {
       const shoes = await pool.query(
-        'SELECT sid, friendlyName, path FROM Shoes WHERE isReady = 1;'
+        'SELECT sid, friendlyName, path, price, stock FROM Shoes WHERE isReady = 1;'
       )
       return shoes
     } catch (err) {

@@ -11,7 +11,19 @@ const app = express()
 app.use(cors({ origin: config.corsOrigin }))
 
 // get body parser ready
-app.use(bodyParser.json({ limit: '5mb' }))
+app.use(
+  bodyParser.json({
+    limit: '5mb',
+    // We need the raw body to verify webhook signatures.
+    // Let's compute it only when hitting the Stripe webhook endpoint.
+    verify: (req, res, buf) => {
+      if (req.originalUrl.startsWith('/payments/webhook')) {
+        req.rawBody = buf.toString()
+      }
+    }
+  })
+)
+
 app.use(bodyParser.urlencoded({ extended: true, limit: '5mb' }))
 
 // configure the router

@@ -28,6 +28,7 @@ module.exports = {
       strictName: global.strictName,
       friendlyName: global.friendlyName,
       price: global.price,
+      stock: global.id,
       isReady: Joi.number()
         .integer()
         .min(0)
