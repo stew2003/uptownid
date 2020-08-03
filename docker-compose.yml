@@ -17,12 +17,13 @@ services:
       - ./database/create_db.sql:/docker-entrypoint-initdb.d/create_db.sql
       - ./database/insert_db.sql:/docker-entrypoint-initdb.d/insert_db.sql
 
-  api:
-    container_name: api_uptownid
+  # legacy backend
+  backend:
+    container_name: backend_uptownid
     depends_on:
       - mysql
     build:
-      context: ./api
+      context: ./backend
       dockerfile: Dockerfile-dev
     environment:
       NODE_ENV: development
@@ -35,8 +36,8 @@ services:
     ports:
       - 8080:8080
     volumes:
-      - ./api:/app
-      - /app/node_modules
+      - ./backend:/app
+      - /backend/node_modules
     command: npm run dev
 
   admin_client:

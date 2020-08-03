@@ -2,7 +2,7 @@
     "eslint.alwaysShowStatus": true,
     "git.ignoreLimitWarning": true,
     "editor.codeActionsOnSave": {
-        "source.fixAll": true
+        "source.fixAll": true,
     },
     "eslint.validate": [
       "javascript",
@@ -12,6 +12,6 @@
     "eslint.workingDirectories": [
       "admin-frontend",
       "public-frontend",
-      "api"
+      "backend"
     ]
 }
