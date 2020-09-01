@@ -10,8 +10,8 @@
       "vue"
     ],
     "eslint.workingDirectories": [
-      "admin-frontend",
-      "public-frontend",
-      "backend"
+      "backend",
+      "client",
+      "frontend"
     ]
 }
