@@ -22,7 +22,11 @@
               <p class="mb-0">subtotal: ${{ subtotal }}</p>
               <v-tooltip bottom>
                 <template v-slot:activator="{ on, attrs }">
-                  <span v-bind="attrs" v-on="on">
+                  <span
+                    v-bind="attrs"
+                    v-on="on"
+                    :class="{ 'text-decoration-line-through': localPickup }"
+                  >
                     shipping (2 - 6 weeks): ${{ shipping }}
                   </span>
                 </template>
@@ -38,6 +42,21 @@
               >
                 <span class="black--text">total: ${{ total }}</span>
               </h2>
+              <v-row>
+                <v-checkbox
+                  v-model="localPickup"
+                  color="black"
+                  label="Local Pickup"
+                  hide-details
+                ></v-checkbox>
+                <v-checkbox
+                  v-model="supplyingShoes"
+                  class="ml-5"
+                  color="black"
+                  label="Supplying Shoes"
+                  hide-details
+                ></v-checkbox>
+              </v-row>
             </div>
             <v-col cols="12" sm="6">
               <v-card> <ServerImage :src="preview" contain/></v-card>
@@ -248,8 +267,15 @@ export default {
       subtotal: 0,
       shipping: 0,
       total: 0,
+      localPickup: false,
+      supplyingShoes: false,
       size: '',
       sizes: [
+        'M 3.5 / W 5',
+        'M 4 / W 5.5',
+        'M 4.5 / W 6',
+        'M 5 / W 6.5',
+        'M 5.5 / W 7',
         'M 6 / W 7.5',
         'M 6.5 / W 8',
         'M 7 / W 8.5',
@@ -308,7 +334,26 @@ export default {
       return `https://${process.env.BUCKET}.${process.env.CDN}/static/TERMS%20OF%20USE.pdf`
     },
     privacy() {
-      return `https://${process.env.BUCKET}.${process.env.CDN}/static/TERMS%20OF%20USE.pdf`
+      return `https://${process.env.BUCKET}.${process.env.CDN}/static/PRIVACY%20POLICY.pdf`
+    }
+  },
+  watch: {
+    localPickup(val) {
+      if (val) {
+        this.total -= this.shipping
+      } else {
+        this.total += this.shipping
+      }
+    },
+    supplyingShoes(val) {
+      const shoePrice = 100
+      if (val) {
+        this.subtotal -= shoePrice
+        this.total -= shoePrice
+      } else {
+        this.subtotal += shoePrice
+        this.total += shoePrice
+      }
     }
   },
   async fetch() {
@@ -378,6 +423,8 @@ export default {
           sid: this.$store.state.shoes.curShoe.sid,
           pmids: this.$store.state.partMeta.all.map((meta) => meta.pmid),
           preview: `https://${process.env.BUCKET}.${process.env.CDN}/${this.preview}`,
+          localPickup: this.localPickup,
+          supplyingShoes: this.supplyingShoes,
           size: this.size
         }
       )

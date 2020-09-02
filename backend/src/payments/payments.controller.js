@@ -59,7 +59,9 @@ router.post(
         metadata: {
           preveiw: req.body.preview,
           size: req.body.size,
-          sid: req.body.sid
+          sid: req.body.sid,
+          localPickup: req.body.localPickup ? 'yes' : 'no',
+          supplyingShoes: req.body.supplyingShoes ? 'yes' : 'no'
         }
       })
 
