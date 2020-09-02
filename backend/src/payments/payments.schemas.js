@@ -7,7 +7,9 @@ module.exports = {
       sid: global.id,
       pmids: Joi.array()
         .items(global.id)
-        .min(1)
+        .min(1),
+      localPickup: Joi.boolean().allow(false).default(false),
+      supplyingShoes: Joi.boolean().allow(false).default(false)
     })
     .required(),
 
@@ -22,6 +24,11 @@ module.exports = {
         .required(),
       size: Joi.string()
         .valid(
+          'M 3.5 / W 5',
+          'M 4 / W 5.5',
+          'M 4.5 / W 6',
+          'M 5 / W 6.5',
+          'M 5.5 / W 7',
           'M 6 / W 7.5',
           'M 6.5 / W 8',
           'M 7 / W 8.5',
@@ -43,7 +50,9 @@ module.exports = {
           'M 17 / W 18.5',
           'M 18 / W 19.5'
         )
-        .required()
+        .required(),
+      supplyingShoes: Joi.boolean().required(),
+      localPickup: Joi.boolean().required()
     })
     .required(),
 

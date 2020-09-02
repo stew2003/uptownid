@@ -3,7 +3,7 @@ const Errors = require('../utils/errors')
 
 module.exports = {
   // find the total cost of a shoe based on a sif and pmids
-  total: async ({ sid, pmids }) => {
+  total: async ({ sid, pmids, localPickup, supplyingShoes }) => {
     try {
       const metaTotal = await pool.query(
         'SELECT SUM(price) AS total FROM PartMeta WHERE pmid IN (?);',
@@ -23,9 +23,11 @@ module.exports = {
         throw new Error('Could not calculate shoe price.')
       }
 
-      const subtotal =
+      let subtotal =
         parseInt(metaTotal[0].total, 10) + parseInt(shoePrice[0].price, 10)
-      const shipping = 20
+      subtotal -= supplyingShoes ? 100 : 0
+
+      const shipping = localPickup ? 0 : 20
       const total = subtotal + shipping
       return { subtotal, shipping, total }
     } catch (err) {

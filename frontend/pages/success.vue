@@ -18,7 +18,7 @@
     </v-row>
     <v-row justify="center">
       <h1 class="font text-h4 text-sm-h3 text-center">
-        <span class="black--text">Your purchace was successful</span>
+        <span class="black--text">Your purchase was successful</span>
       </h1>
     </v-row>
     <v-row justify="center" class="mt-2">
