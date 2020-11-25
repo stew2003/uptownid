@@ -23,8 +23,12 @@ module.exports = {
         throw new Error('Could not calculate shoe price.')
       }
 
-      let subtotal =
-        parseInt(metaTotal[0].total, 10) + parseInt(shoePrice[0].price, 10)
+      // let subtotal =
+      //   parseInt(metaTotal[0].total, 10) + parseInt(shoePrice[0].price, 10)
+
+      // HOLIDAY SALE
+      let subtotal = 150
+
       subtotal -= supplyingShoes ? 100 : 0
 
       const shipping = localPickup ? 0 : 20

@@ -23,11 +23,14 @@ export default {
   },
   computed: {
     total() {
-      let total = this.$store.state.shoes.curShoe.price
-      this.$store.state.partMeta.all.forEach((meta) => {
-        total += meta.price
-      })
-      return total
+      // let total = this.$store.state.shoes.curShoe.price
+      // this.$store.state.partMeta.all.forEach((meta) => {
+      //   total += meta.price
+      // })
+      // return total
+
+      // HOLIDAY SALE
+      return 150
     }
   }
 }
