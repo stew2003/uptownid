@@ -15,5 +15,8 @@ module.exports = {
   galleryPath: 'gallery',
 
   // the base path for purchase previews
-  purchasePath: 'purchases'
+  purchasePath: 'purchases',
+
+  // the base path for the shop previews
+  shopPath: 'shop'
 }

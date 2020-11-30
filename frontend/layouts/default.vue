@@ -74,6 +74,11 @@ export default {
           to: '/admin/manage/options'
         },
         {
+          title: 'Shop',
+          icon: 'mdi-store',
+          to: '/admin/manage/shop'
+        },
+        {
           title: 'Add Shoe',
           icon: 'mdi-plus',
           to: '/admin/shoe/add'

@@ -1,20 +1,34 @@
 const Joi = require('@hapi/joi')
 const global = require('../utils/global.schemas')
 
+const shippingDetails = {
+  localPickup: Joi.boolean()
+    .allow(false)
+    .default(false),
+  supplyingShoes: Joi.boolean()
+    .allow(false)
+    .default(false)
+}
+
 module.exports = {
-  createCart: Joi.object()
+  createEditorCart: Joi.object()
     .keys({
       sid: global.id,
       pmids: Joi.array()
         .items(global.id)
         .min(1),
-      localPickup: Joi.boolean().allow(false).default(false),
-      supplyingShoes: Joi.boolean().allow(false).default(false)
+      ...shippingDetails
     })
     .required(),
 
+  createShopCart: Joi.object().keys({
+    shoid: global.id,
+    ...shippingDetails
+  }),
+
   createPaymentIntent: Joi.object()
     .keys({
+      shoid: global.id,
       sid: global.id,
       pmids: Joi.array()
         .items(global.id)
@@ -54,6 +68,8 @@ module.exports = {
       supplyingShoes: Joi.boolean().required(),
       localPickup: Joi.boolean().required()
     })
+    .with('sid', 'pmids')
+    .xor('sid', 'shoid')
     .required(),
 
   getStatus: Joi.object()

@@ -38,7 +38,10 @@ export default {
     }
   },
   data() {
-    return { loaded: false }
+    return {
+      loaded: false,
+      placeholder: `https://${process.env.BUCKET}.${process.env.CDN}/static/galleryPlaceholder.png`
+    }
   }
 }
 </script>

@@ -11,6 +11,7 @@ const shadowsController = require('./shadows/shadows.controller')
 const watermarksController = require('./watermarks/watermarks.controller')
 const galleryController = require('./gallery/gallery.controller')
 const usersController = require('./users/users.controller')
+const shopController = require('./shop/shop.controller')
 const paymentsController = require('./payments/payments.controller')
 
 const router = express.Router()
@@ -27,6 +28,7 @@ router.use('/', shadowsController)
 router.use('/', watermarksController)
 router.use('/', galleryController)
 router.use('/', usersController)
+router.use('/', shopController)
 router.use('/', paymentsController)
 
 module.exports = router

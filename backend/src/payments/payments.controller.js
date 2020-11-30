@@ -10,6 +10,7 @@ const { validate } = require('../middleware/validator')
 const schemas = require('./payments.schemas')
 
 const paymentsService = require('./payments.service')
+const shopService = require('../shop/shop.service')
 const galleryService = require('../gallery/gallery.service')
 const shoesService = require('../shoes/shoes.service')
 const spaceService = require('../spaces/space.service')
@@ -17,11 +18,11 @@ const spaceService = require('../spaces/space.service')
 const router = express.Router()
 
 router.post(
-  '/payments/cart',
-  validate('body', schemas.createCart),
+  '/payments/cart/editor',
+  validate('body', schemas.createEditorCart),
   async (req, res, next) => {
     try {
-      const { subtotal, shipping, total } = await paymentsService.total(
+      const { subtotal, shipping, total } = await paymentsService.editorTotal(
         req.body
       )
       const { image } = await galleryService.createImage(req.body)
@@ -40,29 +41,64 @@ router.post(
 )
 
 router.post(
+  '/payments/cart/shop',
+  validate('body', schemas.createShopCart),
+  async (req, res, next) => {
+    try {
+      const { subtotal, shipping, total } = await paymentsService.shopTotal(
+        req.body
+      )
+
+      const shopItem = await shopService.get(req.body.shoid)
+
+      res.send({ subtotal, shipping, total, preview: shopItem.path })
+    } catch (err) {
+      next(new Error.InternalServerError(err.message))
+    }
+  }
+)
+
+router.post(
   '/payments/payment-intent',
   validate('body', schemas.createPaymentIntent),
   async (req, res, next) => {
     try {
-      // don't sell the shoe if it is out of stock
-      if ((await shoesService.getStock(req.body.sid)) < 1) {
-        throw new Error('Item is out of stock. Please come back again soon.')
+      const metadata = {
+        preveiw: req.body.preview,
+        size: req.body.size,
+        localPickup: req.body.localPickup ? 'yes' : 'no',
+        supplyingShoes: req.body.supplyingShoes ? 'yes' : 'no'
       }
 
-      const { total } = await paymentsService.total(req.body)
+      let total
+
+      // if it is a custom shoe flow
+      if (req.body.sid) {
+        // don't sell the shoe if it is out of stock
+        if ((await shoesService.getStock(req.body.sid)) < 1) {
+          throw new Error('Item is out of stock. Please come back again soon.')
+        }
+
+        // eslint-disable-next-line prettier/prettier
+        ({ total } = await paymentsService.editorTotal(req.body))
+
+        metadata.sid = req.body.sid
+      }
+
+      // if it is a shop flow
+      if (req.body.shoid) {
+        // eslint-disable-next-line prettier/prettier
+        ({ total } = await paymentsService.shopTotal(req.body))
+
+        metadata.shoid = req.body.shoid
+      }
 
       // create a PaymentIntent with the order amount and currency
       const paymentIntent = await stripe.paymentIntents.create({
         amount: total * 100,
         currency: 'usd',
         payment_method_types: ['card'],
-        metadata: {
-          preveiw: req.body.preview,
-          size: req.body.size,
-          sid: req.body.sid,
-          localPickup: req.body.localPickup ? 'yes' : 'no',
-          supplyingShoes: req.body.supplyingShoes ? 'yes' : 'no'
-        }
+        metadata
       })
 
       // send publishable key and PaymentIntent details to client
