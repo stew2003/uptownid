@@ -9,7 +9,7 @@
       <div v-if="loaded" class="tags">
         <span>"{{ item.name }}"</span>
         <br />
-        <span>{{ item.price }}</span>
+        <span>${{ item.price }}</span>
       </div>
       <div v-if="loaded" class="purchase-button">
         purchase
