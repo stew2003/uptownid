@@ -74,6 +74,7 @@ export default {
   font-size: 2vw;
   padding-left: 8px;
   padding-right: 8px;
+  padding-bottom: 2px;
   background-color: #70dc4f;
   color: white;
 }

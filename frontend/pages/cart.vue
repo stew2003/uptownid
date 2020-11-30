@@ -242,7 +242,11 @@ export default {
     ServerImage
   },
   async middleware({ store, redirect, $axios }) {
-    if (store.state.shoes.curShoe && store.state.shoes.curShoe.stock > 0) {
+    if (store.state.shop.curShopItem) {
+    } else if (
+      store.state.shoes.curShoe &&
+      store.state.shoes.curShoe.stock > 0
+    ) {
       const { stock } = await $axios.$get(
         `/shoe/${store.state.shoes.curShoe.sid}/stock`
       )
@@ -357,10 +361,18 @@ export default {
     }
   },
   async fetch() {
-    const cart = await this.$axios.$post('/payments/cart', {
-      sid: this.$store.state.shoes.curShoe.sid,
-      pmids: this.$store.state.partMeta.all.map((meta) => meta.pmid)
-    })
+    let cart
+
+    if (this.$store.state.shop.curShopItem) {
+      cart = await this.$axios.$post('/payments/cart/shop', {
+        shoid: this.$store.state.shop.curShopItem
+      })
+    } else if (this.$store.state.shoes.curShoe) {
+      cart = await this.$axios.$post('/payments/cart/editor', {
+        sid: this.$store.state.shoes.curShoe.sid,
+        pmids: this.$store.state.partMeta.all.map((meta) => meta.pmid)
+      })
+    }
 
     this.preview = cart.preview
     this.subtotal = cart.subtotal
@@ -373,19 +385,21 @@ export default {
     this.stripe = this.$stripe.import()
     const elements = this.stripe.elements()
     this.card = elements.create('card', {
-      base: {
-        iconColor: '#666ee8',
-        color: '#31325f',
-        fontWeight: 400,
-        fontFamily:
-          '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif',
-        fontSmoothing: 'antialiased',
-        fontSize: '15px',
-        '::placeholder': {
-          color: '#aab7c4'
-        },
-        ':-webkit-autofill': {
-          color: '#666ee8'
+      style: {
+        base: {
+          iconColor: '#666ee8',
+          color: '#31325f',
+          fontWeight: 400,
+          fontFamily:
+            '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif',
+          fontSmoothing: 'antialiased',
+          fontSize: '15px',
+          '::placeholder': {
+            color: '#aab7c4'
+          },
+          ':-webkit-autofill': {
+            color: '#666ee8'
+          }
         }
       }
     })
@@ -402,16 +416,21 @@ export default {
         return
       }
 
-      const { stock } = await this.$axios.$get(
-        `/shoe/${this.$store.state.shoes.curShoe.sid}/stock`
-      )
-      if (stock < 1) {
-        this.$store.commit('snackbar/SHOW', {
-          message: 'We are out of stock. Please come back soon.',
-          color: 'error'
-        })
-        this.$router.push('/')
-        return
+      if (
+        !this.$store.state.shop.curShopItem &&
+        this.$store.state.shoes.curShoe
+      ) {
+        const { stock } = await this.$axios.$get(
+          `/shoe/${this.$store.state.shoes.curShoe.sid}/stock`
+        )
+        if (stock < 1) {
+          this.$store.commit('snackbar/SHOW', {
+            message: 'We are out of stock. Please come back soon.',
+            color: 'error'
+          })
+          this.$router.push('/')
+          return
+        }
       }
 
       this.dialog = true
@@ -420,8 +439,14 @@ export default {
       const paymentIntent = await this.$axios.$post(
         '/payments/payment-intent',
         {
-          sid: this.$store.state.shoes.curShoe.sid,
-          pmids: this.$store.state.partMeta.all.map((meta) => meta.pmid),
+          ...(!this.$store.state.shop.curShopItem &&
+            this.$store.state.shoes.curShoe && {
+              sid: this.$store.state.shoes.curShoe.sid,
+              pmids: this.$store.state.partMeta.all.map((meta) => meta.pmid)
+            }),
+          ...(this.$store.state.shop.curShopItem && {
+            shoid: this.$store.state.shop.curShopItem
+          }),
           preview: `https://${process.env.BUCKET}.${process.env.CDN}/${this.preview}`,
           localPickup: this.localPickup,
           supplyingShoes: this.supplyingShoes,
@@ -443,18 +468,23 @@ export default {
         ) {
           this.loading = true
 
-          const { stock } = await this.$axios.$get(
-            `/shoe/${this.$store.state.shoes.curShoe.sid}/stock`
-          )
-          if (stock < 1) {
-            this.$store.commit('snackbar/SHOW', {
-              message:
-                'We are out of stock. You were not charged. Please come back soon.',
-              color: 'error'
-            })
-            this.loading = false
-            this.$router.push('/')
-            return
+          if (
+            !this.$store.state.shop.curShopItem &&
+            this.$store.state.shoes.curShoe
+          ) {
+            const { stock } = await this.$axios.$get(
+              `/shoe/${this.$store.state.shoes.curShoe.sid}/stock`
+            )
+            if (stock < 1) {
+              this.$store.commit('snackbar/SHOW', {
+                message:
+                  'We are out of stock. You were not charged. Please come back soon.',
+                color: 'error'
+              })
+              this.loading = false
+              this.$router.push('/')
+              return
+            }
           }
 
           const { paymentIntent, error } = await this.stripe.confirmCardPayment(

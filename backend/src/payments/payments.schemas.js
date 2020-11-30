@@ -28,11 +28,12 @@ module.exports = {
 
   createPaymentIntent: Joi.object()
     .keys({
-      shoid: global.id,
-      sid: global.id,
+      shoid: global.id.optional(),
+      sid: global.id.optional(),
       pmids: Joi.array()
         .items(global.id)
-        .min(1),
+        .min(1)
+        .optional(),
       preview: Joi.string()
         .uri()
         .required(),

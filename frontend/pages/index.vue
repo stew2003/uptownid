@@ -13,6 +13,7 @@ export default {
   },
   async fetch() {
     try {
+      this.$store.commit('shop/SET_CUR_SHOP_ITEM', null)
       this.$store.commit('parts/SET_SAVED_PARTS', [])
       this.$store.commit('partMeta/SET_PART_META', [])
       this.$store.commit('options/SET_OPTIONS', [])

@@ -1,12 +1,17 @@
 import formData from '@/plugins/FormData'
 
 export const state = () => ({
-  items: []
+  items: [],
+  curShopItem: null
 })
 
 export const mutations = {
   SET_ITEMS(state, items) {
     state.items = items
+  },
+
+  SET_CUR_SHOP_ITEM(state, shoid) {
+    state.curShopItem = shoid
   },
 
   ADD_ITEM(state, item) {
