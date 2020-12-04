@@ -15,11 +15,11 @@
             <v-col cols="2" class="nav-item">
               <nuxt-link to="/" exact>lab</nuxt-link>
             </v-col>
-            <v-col cols="2" class="nav-item">
+            <!-- <v-col cols="2" class="nav-item">
               <nuxt-link to="/shop" exact>shop</nuxt-link>
-            </v-col>
+            </v-col> -->
             <v-col cols="4" class="nav-item">
-              <nuxt-link to="/about" exact>about us</nuxt-link>
+              <nuxt-link to="/about" exact>info</nuxt-link>
             </v-col>
           </v-row>
         </v-col>
