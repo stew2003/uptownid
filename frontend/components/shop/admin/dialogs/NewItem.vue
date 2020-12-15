@@ -125,8 +125,6 @@ export default {
           this.file = null
           this.filePreview = ''
         } catch (err) {
-          console.log('Error!!')
-          console.error(err)
           this.$nuxt.error({
             message: err.response.data.message,
             statusCode: err.response.status

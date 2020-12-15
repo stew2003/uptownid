@@ -40,7 +40,7 @@ export const mutations = {
 export const actions = {
   async add_item({ commit }, item) {
     try {
-      const newItem = await this.$axios.$post('/store', formData(item), {
+      const newItem = await this.$axios.$post('/shop', formData(item), {
         headers: { 'Content-Type': 'multipart/form-data' }
       })
       commit('ADD_ITEM', newItem)

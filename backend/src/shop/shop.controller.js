@@ -24,13 +24,15 @@ router.get('/shop', async (req, res, next) => {
 
 // handle request to create a new shop item
 router.post(
-  '/store',
+  '/shop',
   auth.verifyToken,
   fileUpload(),
   validate('body', schemas.create),
   validate('files', schemas.png),
   async (req, res, next) => {
     try {
+      console.log("I'm working on it.")
+
       // create the new shop item
       const newShopItem = await shopService.create(req.body)
       const path = `${sys.shopPath}/${newShopItem.shoid}/${req.files.image.name}`
