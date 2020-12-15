@@ -23,12 +23,12 @@ router.use('/', optionsController)
 router.use('/', shoesController)
 router.use('/', partsController)
 router.use('/', partMetaController)
+router.use('/', shopController)
 router.use('/', authsController)
 router.use('/', shadowsController)
 router.use('/', watermarksController)
 router.use('/', galleryController)
 router.use('/', usersController)
-router.use('/', shopController)
 router.use('/', paymentsController)
 
 module.exports = router
