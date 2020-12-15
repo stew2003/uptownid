@@ -2,6 +2,7 @@ const express = require('express')
 
 const fileUpload = require('express-fileupload')
 
+const cors = require('cors')
 const auth = require('../middleware/auth')
 const sys = require('../utils/system')
 
@@ -25,6 +26,7 @@ router.get('/shop', async (req, res, next) => {
 // handle request to create a new shop item
 router.post(
   '/shop',
+  cors(),
   auth.verifyToken,
   fileUpload(),
   validate('body', schemas.create),
