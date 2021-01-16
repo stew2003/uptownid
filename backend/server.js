@@ -8,7 +8,14 @@ const routes = require('./src/routes')
 const app = express()
 
 // configure cors
-app.use(cors())
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      console.log(origin)
+      callback('https://uptownidlab.com')
+    }
+  })
+)
 
 // configure the static directory
 app.use('/static', express.static('static'))
