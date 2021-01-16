@@ -12,7 +12,7 @@ app.use(
   cors({
     origin: (origin, callback) => {
       console.log(origin)
-      callback('https://uptownidlab.com')
+      callback('*')
     }
   })
 )
