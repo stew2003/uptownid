@@ -24,9 +24,23 @@ export default {
   computed: {
     total() {
       let total = this.$store.state.shoes.curShoe.price
+
+      const colors = []
       this.$store.state.partMeta.all.forEach((meta) => {
         total += meta.price
+
+        if (
+          !colors.includes(meta.oid) &&
+          meta.pmid !==
+            this.$store.state.parts.saved.find((part) => part.pid === meta.pid)
+              .defaultPmid
+        ) {
+          colors.push(meta.oid)
+        }
       })
+
+      colors.forEach((color) => (total += 10))
+
       return total
 
       // HOLIDAY SALE
