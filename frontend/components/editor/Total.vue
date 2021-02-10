@@ -21,10 +21,14 @@ export default {
       default: 50
     }
   },
+  data() {
+    return {
+      options: []
+    }
+  },
   computed: {
     total() {
       let total = this.$store.state.shoes.curShoe.price
-
       const colors = []
       this.$store.state.partMeta.all.forEach((meta) => {
         total += meta.price
@@ -36,16 +40,23 @@ export default {
               .defaultPmid
         ) {
           colors.push(meta.oid)
+          const relatedOption = this.options.find(
+            (option) => option.oid === meta.oid
+          )
+          total += this.$store.state.rings.all.find(
+            (ring) => ring.rid === relatedOption.rid
+          ).price
         }
       })
-
-      colors.forEach((color) => (total += 10))
 
       return total
 
       // HOLIDAY SALE
       // return 150
     }
+  },
+  async fetch() {
+    this.options = await this.$axios.$get('/options')
   }
 }
 </script>

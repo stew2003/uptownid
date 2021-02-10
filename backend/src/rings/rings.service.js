@@ -3,11 +3,11 @@ const Errors = require('../utils/errors')
 
 module.exports = {
   // add a new ring
-  create: async ({ strictName, friendlyName }) => {
+  create: async ({ strictName, friendlyName, price }) => {
     try {
       const newRing = await pool.query(
-        'INSERT INTO Rings (strictName, friendlyName) VALUES (?, ?); SELECT * FROM Rings WHERE rid = LAST_INSERT_ID()',
-        [strictName, friendlyName]
+        'INSERT INTO Rings (strictName, friendlyName, price) VALUES (?, ?, ?); SELECT * FROM Rings WHERE rid = LAST_INSERT_ID()',
+        [strictName, friendlyName, price]
       )
       // if the new part does not exist
       if (!newRing[1][0]) {
@@ -21,11 +21,11 @@ module.exports = {
   },
 
   // edit the name of a ring
-  edit: async ({ rid, strictName, friendlyName }) => {
+  edit: async ({ rid, strictName, friendlyName, price }) => {
     try {
       const editedRing = await pool.query(
-        'UPDATE Rings SET strictName = ?, friendlyName = ? WHERE rid = ?; SELECT * FROM Rings WHERE rid = ?;',
-        [strictName, friendlyName, rid, rid]
+        'UPDATE Rings SET strictName = ?, friendlyName = ?, price = ? WHERE rid = ?; SELECT * FROM Rings WHERE rid = ?;',
+        [strictName, friendlyName, price, rid, rid]
       )
       // if the new ring does not exist
       if (!editedRing[1][0]) {

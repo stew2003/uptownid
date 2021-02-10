@@ -5,7 +5,8 @@ module.exports = {
   create: Joi.object()
     .keys({
       strictName: global.strictName,
-      friendlyName: global.friendlyName
+      friendlyName: global.friendlyName,
+      price: global.price
     })
     .required(),
 
@@ -13,7 +14,8 @@ module.exports = {
     .keys({
       rid: global.id,
       strictName: global.strictName,
-      friendlyName: global.friendlyName
+      friendlyName: global.friendlyName,
+      price: global.price
     })
     .required(),
 

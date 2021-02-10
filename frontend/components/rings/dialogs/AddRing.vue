@@ -21,6 +21,17 @@
               </v-text-field>
             </v-col>
           </v-row>
+          <v-row>
+            <v-col cols="12">
+              <v-text-field
+                v-model="price"
+                :rules="priceRules"
+                prepend-icon="mdi-currency-usd"
+                label="Price"
+                type="number"
+              ></v-text-field>
+            </v-col>
+          </v-row>
         </v-card-text>
         <v-divider></v-divider>
         <v-card-actions>
@@ -40,7 +51,9 @@ export default {
       dialog: false,
       loading: false,
       friendlyName: '',
-      nameRules: [(v) => !!v || 'Ring name is required']
+      price: 0,
+      nameRules: [(v) => !!v || 'Ring name is required'],
+      priceRules: [(v) => !!v || 'Ring price is required']
     }
   },
   methods: {
@@ -53,7 +66,8 @@ export default {
               .toLowerCase()
               .split(' ')
               .join('_'),
-            friendlyName: this.friendlyName
+            friendlyName: this.friendlyName,
+            price: this.price
           })
           this.loading = false
           this.dialog = false

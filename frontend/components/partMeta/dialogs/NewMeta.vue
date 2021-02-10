@@ -115,10 +115,7 @@ export default {
         (v) => !!v || 'File is required',
         (v) => (v !== null && v.type === 'image/png') || 'File must be a png'
       ],
-      priceRules: [
-        (v) => !!v || 'The part needs a price',
-        (v) => parseInt(v) >= 0 || 'The part needs a price more that $0'
-      ]
+      priceRules: [(v) => !!v || 'The part needs a price']
     }
   },
   watch: {

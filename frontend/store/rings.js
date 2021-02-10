@@ -11,7 +11,8 @@ export const mutations = {
     state.all.push({
       rid: ring.rid,
       friendlyName: ring.friendlyName,
-      strictName: ring.strictName
+      strictName: ring.strictName,
+      price: ring.price
     })
   },
 

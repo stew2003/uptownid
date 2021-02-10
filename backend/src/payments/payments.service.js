@@ -6,24 +6,21 @@ module.exports = {
   editorTotal: async ({ sid, pmids, localPickup, supplyingShoes }) => {
     try {
       const metaInfo = await pool.query(
-        'SELECT pm.pmid, pm.oid, pm.pid, pm.price, p.defaultPmid as defaultPmid FROM PartMeta as pm JOIN Parts p ON pm.pid = p.pid WHERE pmid IN (?);',
+        'SELECT pm.pmid, pm.oid, pm.pid, pm.price as metaPrice, p.defaultPmid as defaultPmid, r.price as ringPrice FROM PartMeta as pm JOIN Parts p ON pm.pid = p.pid JOIN Options o ON o.oid = pm.oid JOIN Rings r ON r.rid = o.rid WHERE pmid IN (?);',
         [pmids]
       )
 
       let metaTotal = 0
+      let ringTotal = 0
       const colors = []
       metaInfo.forEach((meta) => {
-        metaTotal += parseInt(meta.price, 10)
+        metaTotal += parseInt(meta.metaPrice, 10)
 
         if (!colors.includes(meta.oid) && meta.pmid !== meta.defaultPmid) {
           colors.push(meta.oid)
+          ringTotal += meta.ringPrice
         }
       })
-
-      // eslint-disable-next-line no-unused-vars
-      const colorTotal = colors.reduce((total, color) => {
-        return total + 10
-      }, 0)
 
       const shoePrice = await pool.query(
         'SELECT price FROM Shoes WHERE sid = ?;',
@@ -34,7 +31,7 @@ module.exports = {
         throw new Error('Could not calculate shoe price.')
       }
 
-      let subtotal = metaTotal + colorTotal + parseInt(shoePrice[0].price, 10)
+      let subtotal = metaTotal + ringTotal + parseInt(shoePrice[0].price, 10)
 
       // HOLIDAY SALE
       // let subtotal = 150
