@@ -108,6 +108,23 @@ export const actions = {
     }
   },
 
+  async edit_preview({ commit, state }, preview) {
+    try {
+      const editedShoe = await this.$axios.$put(
+        '/shoe/preview',
+        formData({ preview, sid: state.curShoe.sid }),
+        {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        }
+      )
+
+      commit('EDIT_SHOE', editedShoe)
+      return
+    } catch (err) {
+      throw err
+    }
+  },
+
   async get_shoes({ commit }) {
     try {
       const shoes = await this.$axios.$get('/shoes')

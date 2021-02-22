@@ -50,19 +50,19 @@ router.post(
   auth.verifyToken,
   fileUpload(),
   validate('body', schemas.create),
-  validate('files', schemas.svg),
+  validate('files', schemas.shoeFiles),
   async (req, res, next) => {
     try {
       // create the new shoe in the db and make a preliminary path based off of the resulting sid
       const newShoe = await shoeService.create(req.body)
-      const path = `${sys.shoePath}/${newShoe.sid}/${req.files.file.name}`
+      const svgPath = `${sys.shoePath}/${newShoe.sid}/${req.files.file.name}`
 
       // upload to the digital ocean space
-      await spaceService.upload(req.files.file, path)
+      await spaceService.upload(req.files.file, svgPath)
 
       // edit the path of the newly created shoe
-      await shoeService.editPath(newShoe.sid, path)
-      newShoe.path = path
+      await shoeService.editPath(newShoe.sid, svgPath)
+      newShoe.path = svgPath
 
       const partQueries = []
       let unsavedParts
@@ -115,6 +115,34 @@ router.put(
     try {
       // edit the shoe in the database
       res.send(await shoeService.edit(req.body))
+    } catch (err) {
+      next(new Errors.InternalServerError(err.message))
+    }
+  }
+)
+
+// handle request to edit the shoe's preview (I KNOW THIS ISN'T GREAT ORGANIZATIONALLY)
+router.put(
+  '/shoe/preview',
+  auth.verifyToken,
+  fileUpload(),
+  validate('body', schemas.editPreview),
+  validate('files', schemas.editPreviewFiles),
+  async (req, res, next) => {
+    try {
+      const shoe = await shoesService.get(req.body.sid)
+      const previewPath = `${sys.shoePath}/${req.body.sid}/preview/${req.files.preview.name}`
+
+      // delete the old preview image if it exists
+      if (shoe.preview != null) {
+        await spaceService.delete(shoe.preview)
+      }
+
+      // upload the new preview image
+      await spaceService.upload(req.files.preview, previewPath)
+
+      // edit the shoe in the database
+      res.send(await shoeService.editPreview(req.body.sid, previewPath))
     } catch (err) {
       next(new Errors.InternalServerError(err.message))
     }

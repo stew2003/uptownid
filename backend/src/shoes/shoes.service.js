@@ -67,6 +67,19 @@ module.exports = {
     }
   },
 
+  // edit the preview path of an existing shoe by sid
+  editPreview: async (sid, previewPath) => {
+    try {
+      // apply edit to  shoes table
+      await pool.query(
+        'UPDATE Shoes SET preview = ? WHERE sid = ?; SELECT * FROM Shoes WHERE sid = ?;',
+        [previewPath, sid, sid]
+      )
+    } catch (err) {
+      throw new Errors.InternalServerError(err.message)
+    }
+  },
+
   // delete an existing shoe by sid
   delete: async (sid) => {
     try {
@@ -140,7 +153,7 @@ module.exports = {
   getAvailable: async () => {
     try {
       const shoes = await pool.query(
-        'SELECT sid, friendlyName, path, price, stock FROM Shoes WHERE isReady = 1;'
+        'SELECT sid, friendlyName, path, preview, price, stock FROM Shoes WHERE isReady = 1;'
       )
       return shoes
     } catch (err) {

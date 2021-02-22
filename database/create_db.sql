@@ -23,6 +23,7 @@ CREATE TABLE Shoes (
 	friendlyName VARCHAR(255) NOT NULL,
   price INT UNSIGNED NOT NULL,
 	path VARCHAR(255),
+  preview VARCHAR(255),
   isReady TINYINT(1) DEFAULT 0,
   isPurchasable TINYINT(1) DEFAULT 0,
 	PRIMARY KEY (sid)

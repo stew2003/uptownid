@@ -28,6 +28,11 @@
           </template>
           <template v-if="step === 2">
             <v-card-text>
+              <PreviewItem />
+            </v-card-text>
+          </template>
+          <template v-if="step === 3">
+            <v-card-text>
               <ShadowItem />
               <v-divider></v-divider>
               <WatermarkItem />
@@ -78,6 +83,7 @@
 
 <script>
 import AddAsset from '@/components/assets/AddAsset.vue'
+import PreviewItem from '@/components/shoes/preview/PreviewItem.vue'
 import ShadowItem from '@/components/shadows/ShadowItem.vue'
 import WatermarkItem from '@/components/watermarks/WatermarkItem.vue'
 import Parts from '@/components/parts/Parts.vue'
@@ -86,6 +92,7 @@ export default {
   middleware: ['auth', 'verify'],
   components: {
     AddAsset,
+    PreviewItem,
     ShadowItem,
     WatermarkItem,
     Parts
@@ -144,6 +151,15 @@ export default {
           })
         }
       } else if (this.step === 2) {
+        if (this.$store.state.shoes.curShoe.preview) {
+          this.$store.commit('shoes/INCREMENT_ADD_STEP')
+        } else {
+          this.$store.commit('snackbar/SHOW', {
+            message: 'Add preview first',
+            color: 'warning'
+          })
+        }
+      } else if (this.step === 3) {
         if (this.$store.state.shadows.shadow) {
           this.$store.commit('shoes/INCREMENT_ADD_STEP')
         } else {

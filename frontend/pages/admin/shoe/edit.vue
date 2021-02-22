@@ -78,6 +78,10 @@
           </v-container>
 
           <v-container v-if="step === 3">
+            <PreviewItem />
+          </v-container>
+
+          <v-container v-if="step === 4">
             <v-row>
               <v-col cols="12">
                 <ShadowItem />
@@ -127,6 +131,7 @@ import AssetSelect from '@/components/utils/AssetSelect.vue'
 import Parts from '@/components/parts/Parts.vue'
 import ShadowItem from '@/components/shadows/ShadowItem.vue'
 import WatermarkItem from '@/components/watermarks/WatermarkItem.vue'
+import PreviewItem from '@/components/shoes/preview/PreviewItem.vue'
 
 export default {
   middleware: ['auth', 'verify'],
@@ -134,7 +139,8 @@ export default {
     AssetSelect,
     Parts,
     ShadowItem,
-    WatermarkItem
+    WatermarkItem,
+    PreviewItem
   },
   data() {
     return {
@@ -147,7 +153,7 @@ export default {
       price: 0,
       stock: 0,
       selectRules: [(v) => !!v || 'Selection is required'],
-      nameRules: [(v) => !!v || `Shoe name is required`],
+      nameRules: [(v) => !!v || 'Shoe name is required'],
       priceRules: [
         (v) => !!v || 'The shoe needs a price',
         (v) => parseInt(v) > 0 || 'The shoe needs a price more than $0'

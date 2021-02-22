@@ -10,7 +10,7 @@ module.exports = {
     })
     .required(),
 
-  svg: Joi.object()
+  shoeFiles: Joi.object()
     .keys({
       file: Joi.object()
         .keys({
@@ -43,6 +43,16 @@ module.exports = {
       path: Joi.string().optional()
     })
     .required(),
+
+  editPreview: Joi.object()
+    .keys({
+      sid: global.id
+    })
+    .required(),
+
+  editPreviewFiles: Joi.object().keys({
+    preview: global.png.required()
+  }),
 
   delete: Joi.object()
     .keys({

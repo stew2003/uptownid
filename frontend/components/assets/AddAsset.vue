@@ -98,7 +98,7 @@ export default {
         (v) => !!v || `Row # is required`,
         (v) => parseInt(v) <= 5 || 'There is a maximum of 5 rows'
       ],
-      ringSelectRules: [(v) => !!v || `Ring selection is required`]
+      ringSelectRules: [(v) => !!v || 'Ring selection is required']
     }
   },
   computed: {
