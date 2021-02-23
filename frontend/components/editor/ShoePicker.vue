@@ -4,7 +4,7 @@
       `position: absolute; width: 100%; left: 50%; top: ${top}%; transform: translate(-50%, -50%); text-align: center;`
     "
   >
-    <v-row align="center" justify="center">
+    <v-row align="center" justify="center" style="width: 90%; margin: auto;">
       <v-col
         v-for="shoe in $store.state.shoes.all"
         :key="`shoe-${shoe.sid}`"
@@ -16,7 +16,7 @@
         <v-hover v-slot:default="{ hover }">
           <v-card
             @click="selectShoe(shoe.sid)"
-            :elevation="hover ? 16 : 2"
+            :elevation="hover ? 16 : 0"
             color="transparent"
             style="position: relative; text-align: center;"
           >
