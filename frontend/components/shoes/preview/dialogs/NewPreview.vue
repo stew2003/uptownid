@@ -61,7 +61,7 @@ export default {
   },
   watch: {
     preview(info) {
-      if (info && !info.isServerImage) {
+      if (info) {
         const reader = new FileReader()
         reader.readAsDataURL(this.preview)
         reader.onload = () => {

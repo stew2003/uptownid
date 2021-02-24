@@ -76,7 +76,7 @@ export default {
     preview(info) {
       if (info && !info.isServerImage) {
         const reader = new FileReader()
-        reader.readAsDataURL(this.file)
+        reader.readAsDataURL(this.preview)
         reader.onload = () => {
           this.previewPreview = reader.result
         }
@@ -91,10 +91,8 @@ export default {
       if (this.$refs.editPreview.validate()) {
         try {
           this.loading = true
-          if (!this.preview.isServerImage) {
-            await this.$store.dispatch('shoe/edit_preview', {
-              preview: this.preview
-            })
+          if (this.preview.isServerImage !== true) {
+            await this.$store.dispatch('shoes/edit_preview', this.preview)
           }
           this.loading = false
           this.dialog = false

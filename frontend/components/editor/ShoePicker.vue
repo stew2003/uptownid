@@ -4,25 +4,25 @@
       `position: absolute; width: 100%; left: 50%; top: ${top}%; transform: translate(-50%, -50%); text-align: center;`
     "
   >
-    <v-row align="center" justify="center" style="width: 90%; margin: auto;">
+    <v-row align="center" justify="center" style="width: 80%; margin: auto;">
       <v-col
         v-for="shoe in $store.state.shoes.all"
         :key="`shoe-${shoe.sid}`"
         cols="8"
-        sm="5"
+        sm="6"
         md="4"
-        xl="3"
+        xl="2"
       >
         <v-hover v-slot:default="{ hover }">
           <v-card
             @click="selectShoe(shoe.sid)"
-            :elevation="hover ? 16 : 0"
+            :elevation="hover ? 0 : 0"
             color="transparent"
             style="position: relative; text-align: center;"
           >
             <span
               :src="shoe.path"
-              style="position: absolute; bottom: 0; left: 0; width: 100%; z-index: 100; color: #cac6c7;"
+              style="position: absolute; bottom: -1.2vw; left: 0; width: 100%; z-index: 100; color: #cac6c7;"
               class="resize_font"
             >
               {{ shoe.friendlyName }}
@@ -63,34 +63,29 @@ export default {
 <style scoped>
 .resize_font {
   font-size: 6vw;
-  padding-bottom: 0.8vw;
 }
 
 @media screen and (min-width: 400px) {
   .resize_font {
     font-size: 5.5vw;
-    padding-bottom: 0.7vw;
   }
 }
 
 @media screen and (min-width: 600px) {
   .resize_font {
     font-size: 4vw;
-    padding-bottom: 0.6vw;
   }
 }
 
 @media screen and (min-width: 800px) {
   .resize_font {
     font-size: 3vw;
-    padding-bottom: 0.5vw;
   }
 }
 
 @media screen and (min-width: 1000px) {
   .resize_font {
-    font-size: 2.5vw;
-    padding-bottom: 0.4vw;
+    font-size: 3vw;
   }
 }
 </style>
