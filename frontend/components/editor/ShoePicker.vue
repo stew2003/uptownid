@@ -11,7 +11,7 @@
         cols="8"
         sm="6"
         md="4"
-        xl="2"
+        xl="4"
       >
         <v-hover v-slot:default="{ hover }">
           <v-card
