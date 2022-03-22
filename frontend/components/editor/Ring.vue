@@ -1,17 +1,21 @@
 <template>
   <div>
-    <div
+    <v-tooltip
       v-for="(option, index) in options"
       :key="`optionContainer-${option.oid}`"
-      :style="style(index)"
-      @click="handleClick(option.oid)"
+      bottom
     >
-      <ServerImage
-        :id="`option-${option.oid}`"
-        :src="option.path"
-        :class="`optionIcon ${option.oid === oid ? 'activeIcon' : ''}`"
-      />
-    </div>
+      <template v-slot:activator="{ on }">
+        <div :style="style(index)" @click="handleClick(option.oid)" v-on="on">
+          <ServerImage
+            :id="`option-${option.oid}`"
+            :src="option.path"
+            :class="`optionIcon ${option.oid === oid ? 'activeIcon' : ''}`"
+          />
+        </div>
+      </template>
+      <span>{{ option.friendlyName }}</span>
+    </v-tooltip>
   </div>
 </template>
 
@@ -98,6 +102,7 @@ export default {
 </script>
 
 <style>
+.optionIcon:hover,
 .activeIcon {
   -webkit-filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
   filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
