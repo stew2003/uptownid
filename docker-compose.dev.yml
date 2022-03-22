@@ -4,6 +4,7 @@ services:
   mysql:
     container_name: mysql_uptownid
     image: mysql:5.7
+    platform: linux/x86_64
     environment:
       MYSQL_USER: ${MYSQL_DEV_USER}
       MYSQL_PASSWORD: ${MYSQL_DEV_PASSWORD}
@@ -19,6 +20,7 @@ services:
 
   api:
     container_name: api_uptownid
+    platform: linux/x86_64
     depends_on:
       - mysql
     build:
@@ -41,6 +43,7 @@ services:
 
   frontend:
     container_name: frontend_uptownid
+    platform: linux/x86_64
     depends_on:
       - api
     build:
