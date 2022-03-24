@@ -43,6 +43,8 @@ export default {
         } else {
           this.content = content
         }
+
+        this.$emit('loaded')
       }
     },
     async id(val) {

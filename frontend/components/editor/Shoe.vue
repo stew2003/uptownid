@@ -9,12 +9,23 @@
       :style="`height: auto; width:${600 * scale}px; position: relative;`"
       @click="svgClick"
     >
+      <template v-if="!shoeLoaded">
+        <v-layout fill-height align-center justify-center ma-0>
+          <v-progress-circular
+            indeterminate
+            color="grey lighten-5"
+          ></v-progress-circular>
+        </v-layout>
+      </template>
+
       <ServerImage
         :key="`shadow-${shadow.shid}`"
         :src="shadow.path"
         :style="`${style(shadow)} max-width: none;`"
+        v-show="shoeLoaded"
       />
       <ServerImage
+        v-show="shoeLoaded"
         v-for="meta in partMeta"
         :id="`${meta.htmlId}-img`"
         :key="`meta-${meta.pmid}`"
@@ -24,9 +35,11 @@
       />
       <SvgImage
         :src="$store.state.shoes.curShoe.path"
+        @loaded="shoeLoaded = true"
         style="pointer-events: all;"
       />
       <ServerImage
+        v-show="shoeLoaded"
         v-if="watermark"
         :key="`watermark-${watermark.wmid}`"
         :src="watermark.path"
@@ -55,6 +68,12 @@ export default {
       default: 50
     }
   },
+  data() {
+    return {
+      shoeLoaded: false
+    }
+  },
+
   computed: {
     partMeta() {
       return this.$store.state.partMeta.all
@@ -76,13 +95,19 @@ export default {
       // get rid of any other brightness filters
       const allImg = document.getElementsByClassName('meta')
       for (let i = 0; i < allImg.length; i++) {
-        allImg[i].style.filter = 'brightness(100%)'
+        allImg[i].style.filter = ''
+        allImg[i].style['z-index'] = 1
       }
       // find clicked image
       const img = document.getElementById(`${event.target.id}-img`)
       if (img) {
         // add brightness filter
-        img.style.filter = 'brightness(150%)'
+        img.style.filter = `drop-shadow(0.5px 0.5px 1px white)
+          drop-shadow(-0.5px 0.5px 1px white)
+          drop-shadow(0.5px -0.5px 1px white)
+          drop-shadow(-0.5px -0.5px 1px white)`
+
+        img.style['z-index'] = 100
 
         // find the part associated with the click
         const pid = this.$store.state.parts.saved.find(

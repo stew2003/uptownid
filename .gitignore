@@ -2,6 +2,7 @@
 
 # ignore emails csv
 emails.csv
+images
 
 # Backend user uploaded files
 backend/static/option_icons

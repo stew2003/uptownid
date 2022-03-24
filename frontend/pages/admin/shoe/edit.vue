@@ -105,7 +105,7 @@
             Select
           </v-btn>
           <v-btn
-            v-if="step > 0 && step < 3"
+            v-if="step > 0 && step < 4"
             @click="step++"
             text
             large
@@ -113,7 +113,7 @@
           >
             <v-icon>mdi-chevron-right</v-icon>
           </v-btn>
-          <v-btn v-if="step === 3" @click="step = 0" color="success" text>
+          <v-btn v-if="step === 4" @click="step = 0" color="success" text>
             Done
           </v-btn>
         </v-card-actions>

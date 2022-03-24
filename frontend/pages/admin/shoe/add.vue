@@ -30,6 +30,13 @@
             <v-card-text>
               <PreviewItem />
             </v-card-text>
+            <v-divider></v-divider>
+            <v-card-actions>
+              <v-spacer></v-spacer>
+              <v-btn @click="next" text large color="grey">
+                <v-icon>mdi-chevron-right</v-icon>
+              </v-btn>
+            </v-card-actions>
           </template>
           <template v-if="step === 3">
             <v-card-text>
@@ -45,7 +52,7 @@
               </v-btn>
             </v-card-actions>
           </template>
-          <template v-if="step === 3">
+          <template v-if="step === 4">
             <v-card-text>
               <v-form ref="switches" lazy-validation>
                 <v-row>

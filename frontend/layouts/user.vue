@@ -4,7 +4,10 @@
 
     <v-main id="background" class="font">
       <v-row justify="center" class="nav-header">
-        <v-img :src="require('~/assets/logo.png')" class="nav-header-item" />
+        <v-img
+          :src="require('~/assets/logo.png')"
+          class="nav-header-item"
+        ></v-img>
       </v-row>
       <v-row justify="center">
         <v-col cols="12" md="8">
@@ -88,6 +91,7 @@ export default {
 
 .nav-header {
   padding-top: 25px;
+  height: 40px;
 }
 
 .nav-header-item {
@@ -102,6 +106,10 @@ export default {
   .nav-header-item {
     max-width: 60px;
   }
+
+  .nav-header {
+    height: 60px;
+  }
 }
 
 @media screen and (min-width: 600px) {
@@ -111,6 +119,10 @@ export default {
 
   .nav-header-item {
     max-width: 70px;
+  }
+
+  .nav-header {
+    height: 70px;
   }
 }
 
