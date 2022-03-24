@@ -91,7 +91,7 @@ export default {
 
 .nav-header {
   padding-top: 25px;
-  height: 40px;
+  min-height: 40px;
 }
 
 .nav-header-item {
@@ -108,7 +108,7 @@ export default {
   }
 
   .nav-header {
-    height: 60px;
+    min-height: 60px;
   }
 }
 
@@ -122,7 +122,7 @@ export default {
   }
 
   .nav-header {
-    height: 70px;
+    min-height: 70px;
   }
 }
 
