@@ -3,7 +3,17 @@
     <v-tooltip
       v-for="(option, index) in options"
       :key="`optionContainer-${option.oid}`"
-      bottom
+      :bottom="circleY(index) < 0"
+      :top="circleY(index) > 0"
+      :left="circleY(index) == 0 && circleX(index) > 0"
+      :right="circleY(index) == 0 && circleX(index) < 0"
+      :nudge-left="
+        (circleX(index) < 0 ? -1 : 1) *
+          Math.min(Math.abs(circleX(index) * 0.2), 30)
+      "
+      :nudge-top="circleY(index) < 0 ? 10 : 0"
+      :nudge-bottom="circleY(index) > 0 ? 10 : 0"
+      content-class="tooltip-background"
     >
       <template v-slot:activator="{ on }">
         <div :style="style(index)" @click="handleClick(option.oid)" v-on="on">
@@ -14,7 +24,7 @@
           />
         </div>
       </template>
-      <span>{{ option.friendlyName }}</span>
+      <span class="option-tooltip">{{ option.friendlyName }}</span>
     </v-tooltip>
   </div>
 </template>
@@ -72,17 +82,19 @@ export default {
   },
   methods: {
     circleX(index) {
-      const circleX =
+      const circleX = Math.round(
         this.radius *
-        this.scale *
-        Math.cos(index * ((2 * Math.PI) / this.options.length) - Math.PI / 2)
+          this.scale *
+          Math.cos(index * ((2 * Math.PI) / this.options.length) - Math.PI / 2)
+      )
       return circleX
     },
     circleY(index) {
-      const circleY =
+      const circleY = Math.round(
         this.radius *
-        this.scale *
-        Math.sin(index * ((2 * Math.PI) / this.options.length) - Math.PI / 2)
+          this.scale *
+          Math.sin(index * ((2 * Math.PI) / this.options.length) - Math.PI / 2)
+      )
       return circleY
     },
     style(index) {
@@ -106,5 +118,15 @@ export default {
 .activeIcon {
   -webkit-filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
   filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
+}
+
+.option-tooltip {
+  font-family: 'Coolvetica Rg';
+  font-size: 1.5rem;
+  filter: drop-shadow(2px 1px 4px grey);
+}
+
+.tooltip-background {
+  background-color: rgba(0, 0, 0, 0) !important;
 }
 </style>
