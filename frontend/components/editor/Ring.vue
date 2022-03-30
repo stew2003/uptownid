@@ -15,7 +15,7 @@
         (circleY(index) < 0 ? -1 : 1) *
           Math.min(Math.abs(circleX(index) * 0.2), 30)
       "
-      content-class="tooltip-background"
+      :content-class="circleX(index) < 0 ? 'tooltip-left' : 'tooltip-right'"
     >
       <template v-slot:activator="{ on }">
         <div :style="style(index)" @click="handleClick(option.oid)" v-on="on">
@@ -26,7 +26,11 @@
           />
         </div>
       </template>
-      <span class="option-tooltip">{{ option.friendlyName }}</span>
+      <span
+        class="option-tooltip"
+        style="text-shadow: -0.2px 0.2px 2px rgba(0, 0, 0, 0.3), 0.2px 0.2px 2px rgba(0, 0, 0, 0.3), 0.2px -0.2px 2px rgba(0, 0, 0, 0.3), -0.2px -0.2px 2px rgba(0, 0, 0, 0.3);"
+        >{{ option.friendlyName }}</span
+      >
     </v-tooltip>
   </div>
 </template>
@@ -124,12 +128,16 @@ export default {
 
 .option-tooltip {
   font-family: 'Coolvetica Rg';
-  font-size: 0.75rem;
-  filter: drop-shadow(2px 1px 4px grey);
+  font-size: 1rem;
 }
 
-.tooltip-background {
+.tooltip-left {
   background-color: rgba(0, 0, 0, 0) !important;
   text-align: left;
+}
+
+.tooltip-right {
+  background-color: rgba(0, 0, 0, 0) !important;
+  text-align: right;
 }
 </style>
