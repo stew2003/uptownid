@@ -124,7 +124,7 @@ export default {
 
 .option-tooltip {
   font-family: 'Coolvetica Rg';
-  font-size: 1.5rem;
+  font-size: 0.75rem;
   filter: drop-shadow(2px 1px 4px grey);
 }
 
