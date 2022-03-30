@@ -9,10 +9,12 @@
       :right="circleY(index) == 0 && circleX(index) < 0"
       :nudge-left="
         (circleX(index) < 0 ? -1 : 1) *
+          Math.min(Math.abs(circleX(index) * 0.5), 50)
+      "
+      :nudge-bottom="
+        (circleY(index) < 0 ? -1 : 1) *
           Math.min(Math.abs(circleX(index) * 0.2), 30)
       "
-      :nudge-top="circleY(index) < 0 ? 10 : 0"
-      :nudge-bottom="circleY(index) > 0 ? 10 : 0"
       content-class="tooltip-background"
     >
       <template v-slot:activator="{ on }">
@@ -128,5 +130,6 @@ export default {
 
 .tooltip-background {
   background-color: rgba(0, 0, 0, 0) !important;
+  text-align: left;
 }
 </style>
