@@ -6,26 +6,26 @@
   >
     <div
       :style="
-        `display: flex; position: absolute; transform: translateX(${-470 *
+        `position: absolute; transform: translateX(${-470 *
           scale}px) translate(-50%, -50%);`
       "
     >
       <v-icon @click="prev" :size="80 * scale">mdi-chevron-double-up</v-icon>
     </div>
     <!-- <div style="display: flex;">
-        <h1
-          :style="
-            `margin: auto; text-align: center; padding-bottom: 10px; font-size: ${1.2 *
-              scale *
-              60}px;`
-          "
-        >
-          {{ ring.friendlyName }}
-        </h1>
-      </div> -->
+      <h1
+        :style="
+          `margin: auto; text-align: center; padding-bottom: 10px; font-size: ${1.2 *
+            scale *
+            60}px;`
+        "
+      >
+        {{ ring.friendlyName }}
+      </h1>
+    </div> -->
     <div
       :style="
-        `display: flex; position: absolute; transform: translateX(${470 *
+        `position: absolute; transform: translateX(${470 *
           scale}px) translate(-50%, -50%);`
       "
     >

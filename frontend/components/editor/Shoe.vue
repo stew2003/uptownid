@@ -24,15 +24,17 @@
         :style="`${style(shadow)} max-width: none;`"
         v-show="shoeLoaded"
       />
-      <ServerImage
+      <button
         v-show="shoeLoaded"
         v-for="meta in partMeta"
         :id="`${meta.htmlId}-img`"
         :key="`meta-${meta.pmid}`"
-        :src="meta.path"
         :style="style(meta)"
+        @click="imgClick(meta.htmlId)"
         class="meta"
-      />
+      >
+        <ServerImage :src="meta.path" />
+      </button>
       <SvgImage
         :src="$store.state.shoes.curShoe.path"
         @loaded="shoeLoaded = true"
@@ -91,7 +93,15 @@ export default {
         this.scale}px; left: ${image.x * this.scale}px; width: ${image.width *
         this.scale}px; height: auto; pointer-events: none;`
     },
-    async svgClick(event) {
+    svgClick(event) {
+      this.svgClickId(event.target.id)
+    },
+
+    imgClick(htmlId) {
+      this.svgClickId(htmlId)
+    },
+
+    async svgClickId(id) {
       // get rid of any other brightness filters
       const allImg = document.getElementsByClassName('meta')
       for (let i = 0; i < allImg.length; i++) {
@@ -99,7 +109,7 @@ export default {
         allImg[i].style['z-index'] = 1
       }
       // find clicked image
-      const img = document.getElementById(`${event.target.id}-img`)
+      const img = document.getElementById(`${id}-img`)
       if (img) {
         // add brightness filter
         img.style.filter = `drop-shadow(0.5px 0.5px 1px white)
@@ -110,9 +120,8 @@ export default {
         img.style['z-index'] = 100
 
         // find the part associated with the click
-        const pid = this.$store.state.parts.saved.find(
-          (el) => el.htmlId === event.target.id
-        ).pid
+        const pid = this.$store.state.parts.saved.find((el) => el.htmlId === id)
+          .pid
 
         // find the oid associated with the current partMeta
         const oid = this.$store.state.partMeta.all.find((el) => el.pid === pid)

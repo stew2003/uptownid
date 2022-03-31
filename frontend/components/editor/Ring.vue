@@ -18,13 +18,18 @@
       :content-class="circleX(index) < 0 ? 'tooltip-left' : 'tooltip-right'"
     >
       <template v-slot:activator="{ on }">
-        <div :style="style(index)" @click="handleClick(option.oid)" v-on="on">
+        <button
+          :style="style(index)"
+          @click="handleClick(option.oid)"
+          v-on="on"
+          tabindex="0"
+        >
           <ServerImage
             :id="`option-${option.oid}`"
             :src="option.path"
             :class="`optionIcon ${option.oid === oid ? 'activeIcon' : ''}`"
           />
-        </div>
+        </button>
       </template>
       <span
         class="option-tooltip"
