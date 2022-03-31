@@ -31,6 +31,7 @@
         :key="`meta-${meta.pmid}`"
         :style="style(meta)"
         @click="imgClick(meta.htmlId)"
+        @keyup.enter="imgClick(meta.htmlId)"
         class="meta"
       >
         <ServerImage :src="meta.path" />
