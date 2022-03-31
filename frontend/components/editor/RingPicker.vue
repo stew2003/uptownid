@@ -1,23 +1,18 @@
 <template>
   <div
     :style="
-      `position: absolute; width: 100%; left: 50%; top: ${top}%; transform: translateY(${230 *
-        scale}px) translate(-50%, -50%);`
+      `position: absolute; left: 50%; top: ${top}%; transform: translate(-50%, -50%);`
     "
   >
-    <v-row align-content="center" justify="center">
-      <div style="display: flex;">
-        <v-btn
-          @click="prev"
-          text
-          large
-          style="margin: auto; margin-right: 0;"
-          color="#cac6c7"
-        >
-          <v-icon>mdi-chevron-left</v-icon>
-        </v-btn>
-      </div>
-      <div style="display: flex;">
+    <div
+      :style="
+        `display: flex; position: absolute; transform: translateX(${-470 *
+          scale}px) translate(-50%, -50%);`
+      "
+    >
+      <v-icon @click="prev" :size="80 * scale">mdi-chevron-double-up</v-icon>
+    </div>
+    <!-- <div style="display: flex;">
         <h1
           :style="
             `margin: auto; text-align: center; padding-bottom: 10px; font-size: ${1.2 *
@@ -27,19 +22,15 @@
         >
           {{ ring.friendlyName }}
         </h1>
-      </div>
-      <div style="display: flex;">
-        <v-btn
-          @click="next"
-          text
-          large
-          style="margin: auto; margin-left: 0;"
-          color="#cac6c7"
-        >
-          <v-icon>mdi-chevron-right</v-icon>
-        </v-btn>
-      </div>
-    </v-row>
+      </div> -->
+    <div
+      :style="
+        `display: flex; position: absolute; transform: translateX(${470 *
+          scale}px) translate(-50%, -50%);`
+      "
+    >
+      <v-icon @click="prev" :size="80 * scale">mdi-chevron-double-down</v-icon>
+    </div>
   </div>
 </template>
 

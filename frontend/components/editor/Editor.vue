@@ -70,7 +70,7 @@ export default {
       curRid: 0,
       scale: 3 / 4,
       top: 50,
-      widthLimit: 650,
+      widthLimit: 800,
       heightLimit: 1000,
       loading: false
     }
@@ -101,7 +101,7 @@ export default {
         return
       }
 
-      if (window.innerWidth >= 650 && window.innerHeight >= 1000) {
+      if (window.innerWidth >= 800 && window.innerHeight >= 1000) {
         this.scale = 3 / 4
         this.top = 50
         return
