@@ -3,14 +3,8 @@
     <v-tooltip
       v-for="(option, index) in options"
       :key="`optionContainer-${option.oid}`"
-      :bottom="circleY(index) < 0"
-      :top="circleY(index) > 0"
-      :nudge-left="
-        (circleX(index) < 0 ? -1 : 1) *
-          Math.min(Math.abs(circleX(index) * (scale / 5)))
-      "
-      :nudge-bottom="(circleY(index) < 0 ? -1 : 1) * (15 * scale)"
       content-class="tooltip-box"
+      bottom
     >
       <template v-slot:activator="{ on }">
         <button
@@ -26,17 +20,19 @@
           />
         </button>
       </template>
-      <div class="tooltip-container">
-        <span
-          :style="`font-size: ${20 * scale}px;`"
-          class="option-tooltip width-tooltip"
-          >{{ option.friendlyName }}</span
-        >
-        <span
-          :style="`font-size: ${20 * scale}px;`"
-          class="option-tooltip visible-tooltip"
-          >{{ option.friendlyName }}</span
-        >
+      <div :style="tooltipStyle(index)">
+        <div class="tooltip-container">
+          <span
+            :style="`font-size: ${20 * scale}px;`"
+            class="option-tooltip width-tooltip"
+            >{{ option.friendlyName }}</span
+          >
+          <span
+            :style="`font-size: ${20 * scale}px;`"
+            class="option-tooltip visible-tooltip"
+            >{{ option.friendlyName }}</span
+          >
+        </div>
       </div>
     </v-tooltip>
   </div>
@@ -118,6 +114,15 @@ export default {
         index
       )}px, ${this.circleY(index)}px);`
     },
+    tooltipStyle(index) {
+      const angle = Math.abs(
+        Math.atan(this.circleX(index) / this.circleY(index))
+      )
+
+      return `transform: translate(calc(${(this.circleX(index) < 0 ? 1 : -1) *
+        Math.sin(angle)} * 110%), calc(${(this.circleY(index) < 0 ? 1 : -1) *
+        Math.cos(angle)} * 110%);`
+    },
     handleClick(oid) {
       select(oid)
       this.$emit('replace-meta', oid)
@@ -152,6 +157,8 @@ export default {
 
 .tooltip-box {
   background-color: rgba(0, 0, 0, 0) !important;
+  position: absolute;
+  transform: translate(0, -100%);
 }
 
 .tooltip-container {
@@ -161,5 +168,7 @@ export default {
   width: 100%;
   padding-bottom: 100%; /* 1:1 Aspect Ratio */
   position: relative;
+  text-align: center;
+  top: 0 !important;
 }
 </style>
