@@ -76,7 +76,7 @@ export default {
 .font > h6,
 .font > span {
   font-family: 'Coolvetica Rg' !important;
-  color: #cac6c7;
+  color: #4b4848 !important;
 }
 
 .nav-item {
@@ -128,14 +128,18 @@ export default {
 
 a {
   text-decoration: none;
-  color: #cac6c7 !important;
+  color: #4b4848 !important;
 }
 
 a:hover {
-  color: #4b4848 !important;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  color: black !important;
 }
 
 .nuxt-link-active {
-  color: #4b4848 !important;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  color: black !important;
 }
 </style>

@@ -33,7 +33,7 @@
       </template>
       <span
         class="option-tooltip"
-        style="text-shadow: -0.2px 0.2px 2px rgba(0, 0, 0, 0.3), 0.2px 0.2px 2px rgba(0, 0, 0, 0.3), 0.2px -0.2px 2px rgba(0, 0, 0, 0.3), -0.2px -0.2px 2px rgba(0, 0, 0, 0.3);"
+        style="text-shadow: -0.8px 0.8px 1px rgba(0, 0, 0, 0.3), 0.8px 0.8px 1px rgba(0, 0, 0, 0.3), 0.8px -0.8px 1px rgba(0, 0, 0, 0.3), -0.8px -0.8px 1px rgba(0, 0, 0, 0.3);"
         >{{ option.friendlyName }}</span
       >
     </v-tooltip>
@@ -132,8 +132,9 @@ export default {
 }
 
 .option-tooltip {
-  font-family: 'Coolvetica Rg';
-  font-size: 1rem;
+  font-family: 'Arial';
+  font-size: 20px;
+  font-weight: bold;
 }
 
 .tooltip-left {

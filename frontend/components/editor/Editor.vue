@@ -28,17 +28,6 @@
     <template v-else-if="$store.state.shoes.all.length > 1">
       <ShoePicker :top="top" />
     </template>
-    <template v-else>
-      <div
-        :style="
-          `position: absolute; left: 50%; top: ${top}%; transform: translate(-50%, -50%);`
-        "
-      >
-        <h1 :style="`text-align: center; font-size: ${80 * scale}px;`">
-          Come Back Soon
-        </h1>
-      </div>
-    </template>
   </div>
 </template>
 
