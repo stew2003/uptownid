@@ -106,19 +106,13 @@ export default {
       // get rid of any other brightness filters
       const allImg = document.getElementsByClassName('meta')
       for (let i = 0; i < allImg.length; i++) {
-        allImg[i].style.filter = ''
-        allImg[i].style['z-index'] = 1
+        allImg[i].classList.remove('active-meta')
       }
       // find clicked image
       const img = document.getElementById(`${id}-img`)
       if (img) {
         // add brightness filter
-        img.style.filter = `drop-shadow(0.5px 0.5px 1px white)
-          drop-shadow(-0.5px 0.5px 1px white)
-          drop-shadow(0.5px -0.5px 1px white)
-          drop-shadow(-0.5px -0.5px 1px white)`
-
-        img.style['z-index'] = 100
+        img.classList.add('active-meta')
 
         // find the part associated with the click
         const pid = this.$store.state.parts.saved.find((el) => el.htmlId === id)
@@ -142,4 +136,10 @@ export default {
 }
 </script>
 
-<style></style>
+<style>
+.active-meta {
+  filter: drop-shadow(0.5px 0.5px 1px white) drop-shadow(-0.5px 0.5px 1px white)
+    drop-shadow(0.5px -0.5px 1px white) drop-shadow(-0.5px -0.5px 1px white);
+  z-index: 100;
+}
+</style>

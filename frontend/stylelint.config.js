@@ -5,6 +5,7 @@ module.exports = {
   rules: {
     'font-family-no-missing-generic-family-keyword': null,
     'no-empty-source': null,
-    'length-zero-no-unit': null
+    'length-zero-no-unit': null,
+    'declaration-colon-newline-after': null
   }
 }
