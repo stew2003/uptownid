@@ -5,17 +5,12 @@
       :key="`optionContainer-${option.oid}`"
       :bottom="circleY(index) < 0"
       :top="circleY(index) > 0"
-      :left="circleY(index) == 0 && circleX(index) > 0"
-      :right="circleY(index) == 0 && circleX(index) < 0"
       :nudge-left="
         (circleX(index) < 0 ? -1 : 1) *
-          Math.min(Math.abs(circleX(index) * 0.5), 50)
+          Math.min(Math.abs(circleX(index) * (scale / 5)))
       "
-      :nudge-bottom="
-        (circleY(index) < 0 ? -1 : 1) *
-          Math.min(Math.abs(circleX(index) * 0.2), 30)
-      "
-      :content-class="circleX(index) < 0 ? 'tooltip-left' : 'tooltip-right'"
+      :nudge-bottom="(circleY(index) < 0 ? -1 : 1) * (15 * scale)"
+      content-class="tooltip-box"
     >
       <template v-slot:activator="{ on }">
         <button
@@ -31,11 +26,18 @@
           />
         </button>
       </template>
-      <span
-        class="option-tooltip"
-        style="text-shadow: -0.8px 0.8px 1px rgba(0, 0, 0, 0.3), 0.8px 0.8px 1px rgba(0, 0, 0, 0.3), 0.8px -0.8px 1px rgba(0, 0, 0, 0.3), -0.8px -0.8px 1px rgba(0, 0, 0, 0.3);"
-        >{{ option.friendlyName }}</span
-      >
+      <div class="tooltip-container">
+        <span
+          :style="`font-size: ${20 * scale}px;`"
+          class="option-tooltip width-tooltip"
+          >{{ option.friendlyName }}</span
+        >
+        <span
+          :style="`font-size: ${20 * scale}px;`"
+          class="option-tooltip visible-tooltip"
+          >{{ option.friendlyName }}</span
+        >
+      </div>
     </v-tooltip>
   </div>
 </template>
@@ -133,17 +135,31 @@ export default {
 
 .option-tooltip {
   font-family: 'Arial';
-  font-size: 20px;
   font-weight: bold;
+  padding: 5px;
 }
 
-.tooltip-left {
-  background-color: rgba(0, 0, 0, 0) !important;
-  text-align: left;
+.width-tooltip {
+  opacity: 0;
 }
 
-.tooltip-right {
+.visible-tooltip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.tooltip-box {
   background-color: rgba(0, 0, 0, 0) !important;
-  text-align: right;
+}
+
+.tooltip-container {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  border-radius: 50%;
+  height: 0;
+  width: 100%;
+  padding-bottom: 100%; /* 1:1 Aspect Ratio */
+  position: relative;
 }
 </style>
