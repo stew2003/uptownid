@@ -119,9 +119,13 @@ export default {
         Math.atan(this.circleX(index) / this.circleY(index))
       )
 
-      return `transform: translate(calc(${(this.circleX(index) < 0 ? 1 : -1) *
-        Math.sin(angle)} * 110%), calc(${(this.circleY(index) < 0 ? 1 : -1) *
-        Math.cos(angle)} * 110%);`
+      return `transform: translate(0, -100%) translate(calc(${(this.circleX(
+        index
+      ) < 0
+        ? 1
+        : -1) * Math.sin(angle)} * 100%), calc(${(this.circleY(index) < 0
+        ? 0.9
+        : -1.1) * Math.cos(angle)} * 100%);`
     },
     handleClick(oid) {
       select(oid)
@@ -157,8 +161,7 @@ export default {
 
 .tooltip-box {
   background-color: rgba(0, 0, 0, 0) !important;
-  position: absolute;
-  transform: translate(0, -100%);
+  padding: none;
 }
 
 .tooltip-container {
