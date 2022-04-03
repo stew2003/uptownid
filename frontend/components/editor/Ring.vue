@@ -61,7 +61,6 @@ export default {
   },
   methods: {
     handleClick(oid) {
-      console.log('CLICK!')
       select(oid)
       this.$emit('replace-meta', oid)
     }
