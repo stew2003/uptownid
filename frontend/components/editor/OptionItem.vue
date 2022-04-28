@@ -111,11 +111,12 @@ export default {
       transform-origin: center;
       transform: translate(-50%, -50%) translate(${this.circleX(
         index
-      )}px, ${this.circleY(index)}px) translate(calc(${(this.circleX(index) < 0
-        ? 1
-        : -1) * 50}% + ${this.tooltipLeft(index) *
+      )}px, ${this.circleY(index)}px) translate(calc(${-1 *
+        Math.sign(this.circleX(index)) *
+        (Math.abs(this.circleX(index)) < 20 ? 0 : 1) *
+        50}% + ${this.tooltipLeft(index) *
         this.iconSize *
-        this.scale}px), calc(${(this.circleY(index) < 0 ? -1 : 1) *
+        this.scale}px), calc(${Math.sign(this.circleY(index)) *
         50}% + ${this.tooltipBottom(index) *
         this.iconSize *
         this.scale}px)); font-size: ${20 * this.scale}px;`

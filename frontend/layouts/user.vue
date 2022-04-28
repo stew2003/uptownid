@@ -55,9 +55,10 @@ export default {
 }
 
 #background {
-  background-image: url('~assets/background.png');
+  /* background-image: url('~assets/background.png');
   background-origin: content-box content-box;
-  background-position: center center;
+  background-position: center center; */
+  background-color: black;
 }
 
 .white {
