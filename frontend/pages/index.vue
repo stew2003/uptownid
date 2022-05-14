@@ -14,31 +14,33 @@
                   justify="center"
                   style="position: absolute; left: 0; top: 0; width: 100%;"
                 >
-                  <div
-                    style="width: 10%; display: flex; justify-content: center;"
-                  >
-                    <v-img
+                  <div style="width: 10%;">
+                    <img
                       :src="require('~/assets/uptownsig.png')"
-                      max-width="100"
-                    ></v-img>
+                      style="width: 100%;"
+                    />
                   </div>
                 </v-row>
-                <video
-                  autoplay
-                  loop
-                  muted
-                  style="width: 100%; height: 100%; border: none;"
-                >
-                  <source
-                    :src="require('~/assets/uptownlanding.mp4')"
-                    type="video/mp4"
-                  />
-                </video>
               </div>
+              <video
+                autoplay
+                loop
+                muted
+                style="width: 100%; height: 100%; border: none;"
+              >
+                <source
+                  :src="require('~/assets/uptownlanding.mp4')"
+                  type="video/mp4"
+                />
+              </video>
             </div>
           </v-col>
         </v-row>
-        <v-row justify-space-between class="mb-15">
+        <v-row
+          v-if="!$vuetify.breakpoint.mobile"
+          justify-space-between
+          class="mb-15"
+        >
           <v-col cols="6" lg="3">
             <v-card class="elevation-4 pt-3">
               <v-img
