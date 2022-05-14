@@ -64,10 +64,7 @@
 
 <script>
 export default {
-  layout: 'user',
-  mounted() {
-    document.getElementById('background').classList.add('white')
-  }
+  layout: 'user'
 }
 </script>
 

@@ -1,5 +1,5 @@
 <template>
-  <div style="height: 100%; width: 100%; display: flex; align-items: center;">
+  <div style="width: 100%; display: flex; align-items: center;">
     <template v-if="$store.state.shoes.curShoe">
       <!-- <ColorName :scale="scale" :top="top" :oid="curOid" /> -->
       <!-- <Total v-if="curRid != 0" :scale="scale" :top="top" /> -->

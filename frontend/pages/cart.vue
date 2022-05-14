@@ -380,8 +380,6 @@ export default {
     this.total = cart.total
   },
   mounted() {
-    document.getElementById('background').classList.add('white')
-
     this.stripe = this.$stripe.import()
     const elements = this.stripe.elements()
     this.card = elements.create('card', {

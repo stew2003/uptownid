@@ -30,7 +30,6 @@ export default {
     }
   },
   async mounted() {
-    document.getElementById('background').classList.add('white')
     this.scroll()
     await this.getGallery()
   },

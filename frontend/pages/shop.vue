@@ -40,9 +40,6 @@ export default {
       })
     }
   },
-  mounted() {
-    document.getElementById('background').classList.add('white')
-  },
   methods: {
     checkout(shoid) {
       this.$store.commit('shop/SET_CUR_SHOP_ITEM', shoid)

@@ -1,15 +1,128 @@
 <template>
-  <v-container fluid style="height: 90%;">
-    <Editor />
-  </v-container>
+  <div>
+    <section>
+      <v-container @click="$vuetify.goTo($refs.editor)">
+        <v-row class="mb-5">
+          <v-col class="pb-0">
+            <div class="elevation-4 pb-5" style="background-color: #f6f6f6;">
+              <div style="width: 100%; position: relative;">
+                <video autoplay loop muted style="width: 100%; height: 100%;">
+                  <source
+                    :src="require('~/assets/uptownlanding.mp4')"
+                    type="video/mp4"
+                  />
+                </video>
+              </div>
+            </div>
+          </v-col>
+        </v-row>
+        <v-row justify-space-between class="mb-15">
+          <v-col cols="6" lg="3">
+            <v-card class="elevation-4 pt-3">
+              <v-img
+                :src="require('~/assets/cursors.png')"
+                style="margin: auto;"
+                contain
+                height="80"
+              ></v-img>
+
+              <v-card-title class="pt-0 text-center">
+                <v-row justify="center" class="pa-0">
+                  <v-col class="pa-0">
+                    <div
+                      class="text-body-2 text-sm-subtitle-1 font-weight-bold"
+                    >
+                      Easy Interface
+                    </div>
+                  </v-col>
+                </v-row>
+              </v-card-title>
+            </v-card>
+          </v-col>
+          <v-col cols="6" lg="3">
+            <v-card class="elevation-4 pt-3">
+              <v-img
+                :src="require('~/assets/options.png')"
+                contain
+                height="80"
+                style="margin: auto;"
+              ></v-img>
+
+              <v-card-title class="pt-0 text-center">
+                <v-row justify="center" class="pa-0">
+                  <v-col class="pa-0">
+                    <div
+                      class="text-body-2 text-sm-subtitle-1 font-weight-bold"
+                    >
+                      Adjustable Options
+                    </div>
+                  </v-col>
+                </v-row>
+              </v-card-title>
+            </v-card>
+          </v-col>
+          <v-col cols="6" lg="3">
+            <v-card class="elevation-4 pt-3">
+              <v-img
+                :src="require('~/assets/infinite.png')"
+                contain
+                height="80"
+                style="margin: auto;"
+              ></v-img>
+
+              <v-card-title class="pt-0 text-center">
+                <v-row justify="center" class="pa-0">
+                  <v-col class="pa-0">
+                    <div
+                      class="text-body-2 text-sm-subtitle-1 font-weight-bold"
+                    >
+                      Unlimited Possibility
+                    </div>
+                  </v-col>
+                </v-row>
+              </v-card-title>
+            </v-card>
+          </v-col>
+          <v-col cols="6" lg="3">
+            <v-card class="elevation-4 pt-3">
+              <v-img
+                :src="require('~/assets/phone-icon.png')"
+                contain
+                height="80"
+                style="margin: auto;"
+              ></v-img>
+
+              <v-card-title class="pt-0 text-center">
+                <v-row justify="center" class="pa-0">
+                  <v-col class="pa-0">
+                    <div
+                      class="text-body-2 text-sm-subtitle-1 font-weight-bold"
+                    >
+                      Smartphone Integration
+                    </div>
+                  </v-col>
+                </v-row>
+              </v-card-title>
+            </v-card>
+          </v-col>
+        </v-row>
+      </v-container>
+    </section>
+    <section id="editor-container" ref="editor">
+      <nav-bar />
+      <Editor />
+    </section>
+  </div>
 </template>
 <script>
 import Editor from '@/components/editor/Editor.vue'
+import NavBar from '../components/utils/NavBar.vue'
 
 export default {
   layout: 'user',
   components: {
-    Editor
+    Editor,
+    NavBar
   },
   async fetch() {
     try {
@@ -35,9 +148,17 @@ export default {
         statusCode: err.response.status
       })
     }
-  },
-  mounted() {
-    document.getElementById('background').classList.remove('white')
   }
 }
 </script>
+
+<style scoped>
+#editor-container {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  background-image: url('~assets/background.png');
+  background-origin: content-box content-box;
+  background-position: center center;
+}
+</style>

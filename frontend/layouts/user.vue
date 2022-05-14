@@ -2,31 +2,9 @@
   <v-app>
     <Snackbar />
 
-    <v-main id="background" class="font">
-      <v-row justify="center" class="nav-header">
-        <v-img
-          :src="require('~/assets/logo.png')"
-          class="nav-header-item"
-        ></v-img>
-      </v-row>
-      <v-row justify="center">
-        <v-col cols="12" md="8">
-          <v-row class="nav font" justify="center">
-            <v-col cols="4" class="nav-item">
-              <nuxt-link to="/gallery" exact>gallery</nuxt-link>
-            </v-col>
-            <v-col cols="2" class="nav-item">
-              <nuxt-link to="/" exact>lab</nuxt-link>
-            </v-col>
-            <!-- <v-col cols="2" class="nav-item">
-              <nuxt-link to="/shop" exact>shop</nuxt-link>
-            </v-col> -->
-            <v-col cols="4" class="nav-item">
-              <nuxt-link to="/about" exact>info</nuxt-link>
-            </v-col>
-          </v-row>
-        </v-col>
-      </v-row>
+    <NavBar />
+
+    <v-main class="font white">
       <nuxt />
     </v-main>
   </v-app>
@@ -34,10 +12,12 @@
 
 <script>
 import Snackbar from '@/components/utils/Snackbar.vue'
+import NavBar from '../components/utils/NavBar.vue'
 
 export default {
   components: {
-    Snackbar
+    Snackbar,
+    NavBar
   },
   methods: {
     async logout() {
@@ -52,13 +32,6 @@ export default {
 @font-face {
   font-family: 'Coolvetica Rg';
   src: url('~assets/coolvetica-rg.woff') format('opentype');
-}
-
-#background {
-  background-image: url('~assets/background.png');
-  background-origin: content-box content-box;
-  background-position: center center;
-  /* background-color: black; */
 }
 
 .white {
@@ -91,7 +64,7 @@ export default {
 }
 
 .nav-header {
-  padding-top: 25px;
+  padding-top: 20px;
   min-height: 40px;
 }
 
@@ -129,18 +102,18 @@ export default {
 
 a {
   text-decoration: none;
-  color: #4b4848 !important;
+  color: #cac6c7 !important;
 }
 
 a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  color: black !important;
+  color: #4b4848 !important;
 }
 
 .nuxt-link-active {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  color: black !important;
+  color: #4b4848 !important;
+}
+
+.nav-dark {
+  background-color: #dadada;
 }
 </style>
