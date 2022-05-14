@@ -1,7 +1,11 @@
 <template>
   <div>
     <section>
-      <v-container @click="$vuetify.goTo($refs.editor)" class="mt-15">
+      <v-container
+        @click="$vuetify.goTo($refs.editor)"
+        class="mt-15"
+        style="cursor: pointer;"
+      >
         <v-row class="mb-5">
           <v-col class="pb-0">
             <div class="elevation-4 pb-5" style="background-color: #f6f6f6;">
