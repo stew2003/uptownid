@@ -1,12 +1,30 @@
 <template>
   <div>
     <section>
-      <v-container @click="$vuetify.goTo($refs.editor)">
+      <v-container @click="$vuetify.goTo($refs.editor)" class="mt-15">
         <v-row class="mb-5">
           <v-col class="pb-0">
             <div class="elevation-4 pb-5" style="background-color: #f6f6f6;">
               <div style="width: 100%; position: relative;">
-                <video autoplay loop muted style="width: 100%; height: 100%;">
+                <v-row
+                  justify="center"
+                  style="position: absolute; left: 0; top: 0; width: 100%;"
+                >
+                  <div
+                    style="width: 10%; display: flex; justify-content: center;"
+                  >
+                    <v-img
+                      :src="require('~/assets/uptownsig.png')"
+                      max-width="100"
+                    ></v-img>
+                  </div>
+                </v-row>
+                <video
+                  autoplay
+                  loop
+                  muted
+                  style="width: 100%; height: 100%; border: none;"
+                >
                   <source
                     :src="require('~/assets/uptownlanding.mp4')"
                     type="video/mp4"
@@ -119,7 +137,7 @@ import Editor from '@/components/editor/Editor.vue'
 import NavBar from '../components/utils/NavBar.vue'
 
 export default {
-  layout: 'user',
+  layout: 'home',
   components: {
     Editor,
     NavBar
