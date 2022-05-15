@@ -1,6 +1,7 @@
 <template>
   <div>
     <section
+      v-if="!$vuetify.breakpoint.mobile"
       :style="
         `height: 100vh; min-height: 950px; display: flex; align-content: center;
          background-color: ${$vuetify.breakpoint.mobile ? '#f6f6f6' : 'white'};`
