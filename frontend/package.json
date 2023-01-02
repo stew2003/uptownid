@@ -23,11 +23,11 @@
     "@nuxtjs/auth": "^4.8.4",
     "@nuxtjs/axios": "^5.3.6",
     "@nuxtjs/dotenv": "^1.4.0",
-    "@nuxtjs/vuetify": "^1.0.0",
+    "@nuxtjs/vuetify": "^1.12.3",
     "dom-to-image": "^2.6.0",
     "file-saver": "^2.0.2",
     "nuxt-stripe-module": "^2.0.0",
-    "nuxt": "^2.13.3",
+    "nuxt": "^3.0.0",
     "svgson": "^4.1.0",
     "vue-draggable-resizable": "^2.1.0",
     "vuedraggable": "^2.23.2"
