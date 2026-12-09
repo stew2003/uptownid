@@ -1,5 +1,9 @@
 FROM node:24
 
+# baked into the build: router base path, API URL and OAuth redirect
+ARG PUBLIC_URL
+ENV PUBLIC_URL=$PUBLIC_URL
+
 WORKDIR /app
 
 COPY . .

@@ -7,7 +7,9 @@ const pool = mysql.createPool({
   user: process.env.MYSQL_USER,
   password: process.env.MYSQL_PASSWORD,
   database: process.env.MYSQL_DATABASE,
-  multipleStatements: true
+  multipleStatements: true,
+  // MySQL 8 auth; safe because the DB is only reachable on the internal docker network
+  allowPublicKeyRetrieval: true
 })
 
 // Ping the database to check for common exception errors.

@@ -1,6 +1,14 @@
 import colors from 'vuetify/es5/util/colors'
 require('dotenv').config()
 
+// Public URL the site is served at, e.g. https://smorris.site/uptownid
+// Defaults to http://localhost (served at the root) for local development.
+const publicUrl = (process.env.PUBLIC_URL || 'http://localhost').replace(
+  /\/$/,
+  ''
+)
+const base = new URL(publicUrl).pathname.replace(/\/?$/, '/')
+
 export default {
   mode: 'universal',
   /*
@@ -22,21 +30,24 @@ export default {
         rel: 'icon',
         type: 'image/png',
         sizes: '16x16',
-        href: '/favicon-16x16.png'
+        href: `${base}favicon-16x16.png`
       },
       {
         rel: 'icon',
         type: 'image/png',
         sizes: '32x32',
-        href: '/favicon-32x32.png'
+        href: `${base}favicon-32x32.png`
       },
       {
         rel: 'icon',
         type: 'image/png',
         sizes: '96x96',
-        href: '/favicon-96x96.png'
+        href: `${base}favicon-96x96.png`
       }
     ]
+  },
+  router: {
+    base
   },
   /*
    ** Customize the progress-bar color
@@ -72,8 +83,7 @@ export default {
   modules: [
     // Doc: https://axios.nuxtjs.org/usage
     '@nuxtjs/axios',
-    '@nuxtjs/auth',
-    'nuxt-stripe-module'
+    '@nuxtjs/auth'
   ],
   /*
    ** Axios module configuration
@@ -81,10 +91,7 @@ export default {
    */
   axios: {
     baseURL: 'http://api:8080',
-    browserBaseURL:
-      process.env.NODE_ENV === 'development'
-        ? 'http://localhost/api/v1'
-        : 'https://www.uptownidlab.com/api/v1'
+    browserBaseURL: `${publicUrl}/api/v1`
   },
   /*
    ** Auth module configuration
@@ -92,7 +99,8 @@ export default {
   auth: {
     strategies: {
       google: {
-        client_id: process.env.GOOGLE_CLIENT_ID
+        client_id: process.env.GOOGLE_CLIENT_ID,
+        redirect_uri: `${publicUrl}/login`
       }
     },
     redirect: {
@@ -119,10 +127,6 @@ export default {
         }
       }
     }
-  },
-  stripe: {
-    version: 'v3',
-    publishableKey: process.env.STRIPE_PUBLIC
   },
   /*
    ** Build configuration

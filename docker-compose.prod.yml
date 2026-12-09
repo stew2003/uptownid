@@ -3,14 +3,12 @@ version: "3.3"
 services:
   mysql:
     container_name: mysql
-    image: mysql:5.7
+    image: mysql:8.4
     environment:
       MYSQL_USER: ${MYSQL_PROD_USER}
       MYSQL_PASSWORD: ${MYSQL_PROD_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_PROD_DATABASE}
       MYSQL_ROOT_PASSWORD: ${MYSQL_PROD_ROOT_PASSWORD}
-    ports:
-      - 3306:3306
     restart: always
     command: --secure-file-priv=/var/lib/mysql
     volumes:
@@ -48,47 +46,45 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile-prod
+      args:
+        PUBLIC_URL: ${PUBLIC_URL}
     environment:
       NUXT_PORT: 3000
       NUXT_HOST: 0.0.0.0
       NODE_ENV: production
+      PUBLIC_URL: ${PUBLIC_URL}
     expose:
       - 3000
+    restart: always
     networks:
       - web
     command: npm run start
 
-  nginx:
-    image: nginx:mainline-alpine
-    container_name: nginx
-    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    container_name: caddy
+    restart: always
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS}
+      BASE_PATH: ${BASE_PATH}
     volumes:
-      - ./nginx/prod:/etc/nginx/conf.d
-      - ./nginx/prod/certbot/conf:/etc/letsencrypt
-      - ./nginx/prod/certbot/www:/var/www/certbot
-      - ./dhparam:/etc/ssl/certs #round 3
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
     depends_on:
       - api
       - frontend
     ports:
       - 80:80
-      - 443:443 #round 3
+      - 443:443
+      - 443:443/udp
     networks:
       - web
 
-#  certbot:
-#    image: certbot/certbot
-#    container_name: certbot
-#    volumes:
-#      - ./nginx/prod/certbot/conf:/etc/letsencrypt
-#      - ./nginx/prod/certbot/www:/var/www/certbot
-#    depends_on:
-#      - nginx
-#    # command: certonly --webroot --webroot-path=/var/www/certbot --email stewshadow@gmail.com --agree-tos --no-eff-email --staging -d uptownidlab.com  -d www.uptownidlab.com
-#    command: certonly --webroot --webroot-path=/var/www/certbot --email stewshadow@gmail.com --agree-tos --no-eff-email --force-renewal -d uptownidlab.com -d www.uptownidlab.com -d api.uptownidlab.com #round 2
-
 volumes:
   mysql_data:
+  caddy_data:
+  caddy_config:
 
 networks:
   web:

@@ -3,8 +3,7 @@ version: "3.3"
 services:
   mysql:
     container_name: mysql_uptownid
-    image: mysql:5.7
-    platform: linux/x86_64
+    image: mysql:8.4
     environment:
       MYSQL_USER: ${MYSQL_DEV_USER}
       MYSQL_PASSWORD: ${MYSQL_DEV_PASSWORD}

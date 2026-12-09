@@ -1,0 +1,22 @@
+# Reverse proxy for production. Caddy gets and renews the HTTPS certificate automatically.
+#   SITE_ADDRESS: hostname this server answers on, e.g. uptownid.smorris.site
+#   BASE_PATH:    path the app lives under, e.g. /uptownid
+{$SITE_ADDRESS} {
+	encode gzip
+
+	# API: strip "<base>/api/v1" so Express sees /options, /shop, ...
+	handle_path {$BASE_PATH}/api/v1/* {
+		request_body {
+			max_size 5MB
+		}
+		reverse_proxy api:8080
+	}
+
+	# Visiting the bare hostname goes to the app
+	redir / {$BASE_PATH}/
+
+	# Everything else is the Nuxt app
+	handle {
+		reverse_proxy frontend:3000
+	}
+}
