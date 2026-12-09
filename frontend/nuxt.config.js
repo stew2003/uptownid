@@ -60,7 +60,8 @@ export default {
     // Doc: https://github.com/nuxt-community/eslint-module
     '@nuxtjs/eslint-module',
     // Doc: https://github.com/nuxt-community/stylelint-module
-    '@nuxtjs/stylelint-module',
+    // Disabled: stylelint 10 is incompatible with the PostCSS 8 that Nuxt 2.18 requires
+    // '@nuxtjs/stylelint-module',
     '@nuxtjs/vuetify',
     // Doc: https://github.com/nuxt-community/dotenv-module
     ['@nuxtjs/dotenv', { only: ['DEFAULT_SHOE_WIDTH', 'BUCKET', 'CDN'] }]
