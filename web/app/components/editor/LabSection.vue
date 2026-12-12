@@ -15,10 +15,11 @@ const shoeId = computed(() => {
   return shoes.value.length === 1 ? shoes.value[0]!.id : null
 })
 
-const { data: catalog, error } = await useFetch<ShoeCatalog>(() => `/api/shoes/${shoeId.value}/catalog`, {
-  immediate: shoeId.value != null,
-  watch: [shoeId]
-})
+// Keyed by shoe, so picking one (or switching) fetches its catalog; nothing to fetch until then
+const { data: catalog, error } = await useAsyncData(
+  () => `catalog-${shoeId.value}`,
+  () => (shoeId.value == null ? Promise.resolve(null) : $fetch<ShoeCatalog>(`/api/shoes/${shoeId.value}/catalog`))
+)
 
 function pick(id: number) {
   router.replace({ query: { shoe: id }, hash: '#lab' })
