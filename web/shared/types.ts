@@ -79,4 +79,6 @@ export interface GalleryEntry {
   creatorEmail?: string | null
   imagePath: string
   createdAt: string | Date
+  /** Encoded design (see encodeDesign), for reopening it in the lab; null if its shoe is gone. */
+  design?: string | null
 }

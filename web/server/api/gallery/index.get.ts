@@ -1,4 +1,5 @@
-import { desc, lt } from 'drizzle-orm'
+import { desc, eq, lt } from 'drizzle-orm'
+import { encodeDesign } from '../../../shared/design'
 import { z } from 'zod'
 
 const query = z.object({
@@ -16,15 +17,22 @@ export default defineEventHandler(async (event) => {
       designName: tables.galleryEntries.designName,
       creatorName: tables.galleryEntries.creatorName,
       imagePath: tables.galleryEntries.imagePath,
-      createdAt: tables.galleryEntries.createdAt
+      createdAt: tables.galleryEntries.createdAt,
+      variantIds: tables.galleryEntries.variantIds,
+      published: tables.shoes.published
     })
     .from(tables.galleryEntries)
+    .leftJoin(tables.shoes, eq(tables.shoes.id, tables.galleryEntries.shoeId))
     .where(before ? lt(tables.galleryEntries.id, before) : undefined)
     .orderBy(desc(tables.galleryEntries.id))
     .limit(limit + 1)
 
   return {
-    entries: rows.slice(0, limit),
+    // `design` opens the entry in the lab as a starting point (only while its shoe is published)
+    entries: rows.slice(0, limit).map(({ variantIds, published, ...entry }) => ({
+      ...entry,
+      design: published ? encodeDesign(variantIds) : null
+    })),
     nextCursor: rows.length > limit ? rows[limit - 1]!.id : null
   }
 })

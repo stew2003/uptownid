@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { GalleryEntry } from '~~/shared/types'
+import { NuxtLink } from '#components'
 
 useHead({ title: 'Gallery' })
 
@@ -39,13 +40,19 @@ onBeforeUnmount(() => observer?.disconnect())
     </p>
     <ul class="flex flex-wrap">
       <li v-for="e in entries" :key="e.id" class="tile w-1/2 sm:w-1/3">
-        <div class="relative shadow-[0_2px_1px_-1px_rgba(0,0,0,.2),0_1px_1px_0_rgba(0,0,0,.14),0_1px_3px_0_rgba(0,0,0,.12)]">
-          <img :src="asset(e.imagePath)" :alt="e.designName ?? 'A custom design'" loading="lazy" class="block aspect-[8/5] w-full bg-canvas object-cover">
+        <component
+          :is="e.design ? NuxtLink : 'div'"
+          :to="e.design ? { path: '/', query: { shoe: e.shoeId, d: e.design }, hash: '#lab' } : undefined"
+          :title="e.design ? 'Open in the lab and make it your own' : undefined"
+          class="group relative block overflow-hidden shadow-[0_2px_1px_-1px_rgba(0,0,0,.2),0_1px_1px_0_rgba(0,0,0,.14),0_1px_3px_0_rgba(0,0,0,.12)]"
+        >
+          <img :src="asset(e.imagePath)" :alt="e.designName ?? 'A custom design'" loading="lazy" class="block aspect-[8/5] w-full bg-canvas object-cover transition-transform duration-300 group-hover:scale-[1.02]">
           <div class="tags">
             <span v-if="e.designName">"{{ e.designName }}"</span><br>
             <span>By {{ e.creatorName || 'Anonymous' }}</span>
           </div>
-        </div>
+          <span v-if="e.design" class="remix font-display">edit in lab →</span>
+        </component>
       </li>
     </ul>
     <div ref="end" class="h-px" />
@@ -63,6 +70,20 @@ onBeforeUnmount(() => observer?.disconnect())
   line-height: 1.3;
   color: var(--color-soft);
 }
+/* appears on hover, in the corner opposite the caption */
+.remix {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0 10px 7px 0;
+  font-size: 1.5vw;
+  color: var(--color-body);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.group:hover .remix, .group:focus-visible .remix { opacity: 1; }
+@media (min-width: 1200px) { .remix { font-size: 1vw; } }
+@media (hover: none) { .remix { opacity: 1; } }
 @media (min-width: 600px) { .tags { font-size: 2vw; } }
 @media (min-width: 800px) { .tags { font-size: 1.5vw; } }
 @media (min-width: 1200px) {
