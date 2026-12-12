@@ -130,14 +130,21 @@ turso db tokens create uptownid     # NUXT_DB_AUTH_TOKEN
    - `NUXT_PUBLIC_ASSET_BASE_URL`: `https://f004.backblazeb2.com/file/<bucket>`
      (copy the host from any file's "Friendly URL")
 
-### 3. Seed production
+### 3. Fill production
 
-Run this once from your machine, with the production values in your shell. It
-creates the tables and uploads the demo shoe to the bucket:
+**Copy what you have locally** (the quickest way, and it keeps your gallery):
+this migrates the production database, copies every row from `.data/uptownid.db`
+with the same ids, and uploads everything in `.data/uploads` to the bucket.
 
 ```sh
 export NUXT_DB_URL=… NUXT_DB_AUTH_TOKEN=… NUXT_S3_ENDPOINT=… NUXT_S3_REGION=… \
        NUXT_S3_BUCKET=… NUXT_S3_ACCESS_KEY_ID=… NUXT_S3_SECRET_ACCESS_KEY=…
+npm run db:push-data    # refuses if production already has shoes; --force replaces them
+```
+
+**Or seed from scratch**, with the same variables set:
+
+```sh
 npm run db:migrate && npm run db:seed
 ```
 

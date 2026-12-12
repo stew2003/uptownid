@@ -11,6 +11,7 @@
     "postinstall": "nuxt prepare",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts",
+    "db:push-data": "tsx scripts/push-data.ts",
     "db:seed": "tsx scripts/seed.ts",
     "typecheck": "nuxt typecheck",
     "test": "vitest run"
