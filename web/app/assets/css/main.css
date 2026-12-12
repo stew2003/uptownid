@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Coolvetica';
+  src: url('../fonts/coolvetica-rg.woff') format('woff');
+  font-display: swap;
+}
+
+@theme {
+  --font-display: 'Coolvetica', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-canvas: #f6f6f6;
+  --color-ink: #111111;
+  --color-muted: #6b6b6b;
+  --color-line: #e2e2e2;
+  --color-cyan: #00b9ff;
+  --color-magenta: #ff0099;
+  --color-yellow: #fff200;
+  --color-accent: #ff0099;
+}
+
+@layer base {
+  html {
+    @apply bg-canvas text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-wide;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold
+    transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-primary {
+  @apply btn bg-ink text-white hover:bg-black/80;
+}
+
+@utility btn-ghost {
+  @apply btn border border-line bg-white text-ink hover:border-ink;
+}
+
+@utility btn-danger {
+  @apply btn bg-accent text-white hover:bg-accent/85;
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-white;
+}
+
+@utility field {
+  @apply block w-full rounded-lg border border-line bg-white px-3 py-2 text-sm
+    placeholder:text-muted focus:border-ink focus:outline-none;
+}
+
+@utility label {
+  @apply mb-1 block text-xs font-semibold tracking-wide text-muted uppercase;
+}
