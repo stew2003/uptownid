@@ -90,6 +90,7 @@ else, edit that file before the first deploy, or add them later from the admin p
 ## Part 3: Oracle Cloud VM (~30 min)
 
 ### 3.1 Account
+
 1. Sign up at **cloud.oracle.com**. Oracle requires a card to verify you but won't charge it
    for Always Free resources.
 2. **Choose your home region carefully.** Always Free ARM VMs only run in your home region,
@@ -99,13 +100,23 @@ else, edit that file before the first deploy, or add them later from the admin p
    free, but Oracle stops reclaiming "idle" free VMs, and a nearly idle site will look idle.
    Create a **$1 budget alert** (Billing → Budgets) so any charge emails you.
 
-### 3.2 Create the instance
+### 3.2 Create the network first
+
+If you create the subnet inside the instance form, Oracle greys out "assign public IPv4
+address". So create the network on its own first:
+
+**Networking → Virtual cloud networks → Start VCN Wizard → "Create VCN with Internet
+Connectivity"**. Name it `uptownid-vcn`, keep the defaults, then **Next → Create**.
+
+### 3.3 Create the instance
+
 **Compute → Instances → Create instance**
 - **Image:** Canonical **Ubuntu 24.04**
 - **Shape → Change shape → Ampere → VM.Standard.A1.Flex**: **2 OCPU / 12 GB** is plenty.
   The free limit is 4 OCPU / 24 GB in total across all your ARM VMs.
-- **Networking:** create a new VCN with a **public subnet**, and tick **Assign a public
-  IPv4 address**.
+- **Networking:** under *Select existing virtual cloud network*, choose `uptownid-vcn`.
+  Under *Select existing subnet*, choose **public subnet-uptownid-vcn**. Then tick
+  **Automatically assign public IPv4 address**.
 - **SSH keys:** upload your public key, e.g. `~/.ssh/id_ed25519.pub`. If you don't have one,
   create it with `ssh-keygen -t ed25519`.
 - Boot volume: the default (~47 GB) is fine.
@@ -115,8 +126,10 @@ try again later, or do the Pay As You Go upgrade, which usually fixes it.
 
 📝 `VM_IP` = the instance's public IP address.
 
-### 3.3 Open ports 80/443 in Oracle's firewall
-Go to **Instance → Primary VNIC → Subnet → Security List → Add Ingress Rules**:
+### 3.4 Open ports 80/443 in Oracle's firewall
+
+Go to **Networking → Virtual cloud networks → uptownid-vcn → Security Lists → Default
+Security List for uptownid-vcn → Add Ingress Rules**:
 
 | Source CIDR | Protocol | Dest. port |
 |---|---|---|
@@ -124,7 +137,8 @@ Go to **Instance → Primary VNIC → Subnet → Security List → Add Ingress R
 | `0.0.0.0/0` | TCP | 443 |
 | `0.0.0.0/0` | UDP | 443 (optional, HTTP/3) |
 
-### 3.4 Set up the VM
+### 3.5 Set up the VM
+
 ```sh
 ssh ubuntu@<VM_IP>
 
@@ -288,7 +302,7 @@ dependencies, add `-V` so the containers get fresh `node_modules`.
 
 | Symptom | Likely cause |
 |---|---|
-| Caddy logs show certificate / ACME errors | The DNS record isn't live yet, or port 80/443 is blocked (Security List **and** iptables, Part 3.3–3.4) |
+| Caddy logs show certificate / ACME errors | The DNS record isn't live yet, or port 80/443 is blocked (Security List **and** iptables, Part 3.4–3.5) |
 | `redirect_uri_mismatch` on Google login | The redirect URI in Part 2 must be exactly `https://smorris.site/uptownid/login` |
 | `/uptownid/admin` says "The email used to login is not a real email" | You're not logged in, or the login didn't complete. Log in again from `/uptownid/login` |
 | Logged in but "There is no admin with that email!" | Your Gmail isn't in the `Admins` table (Part 2, last paragraph) |
