@@ -43,6 +43,17 @@ const around = (dx = 0, dy = 0) => ({
 
 // The ring and the buttons appear once a part has been clicked
 const started = ref(false)
+/** Back to just the shoe: no part selected, no ring. */
+function deselect() {
+  d.selectPart(null)
+  started.value = false
+}
+// Clicking anywhere that isn't a part, an icon or a button deselects
+function onBackgroundClick(e: MouseEvent) {
+  if (e.target instanceof Element && e.target.closest('button, a, path[role="button"], dialog')) return
+  deselect()
+}
+
 function selectPart(partId: number) {
   d.selectPart(partId)
   started.value = true
@@ -61,6 +72,7 @@ onBeforeUnmount(() => clearTimeout(urlTimer))
 
 function onKey(e: KeyboardEvent) {
   if (e.target instanceof HTMLElement && e.target.closest('input, textarea, dialog')) return
+  if (e.key === 'Escape') deselect()
   if (d.activePart.value && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
     e.preventDefault()
     d.cycleRing(e.key === 'ArrowUp' ? -1 : 1)
@@ -83,7 +95,7 @@ const variantIds = computed(() => d.chosen.value.map((v) => v.id))
 </script>
 
 <template>
-  <div class="absolute inset-0 overflow-hidden">
+  <div class="absolute inset-0 overflow-hidden" @click="onBackgroundClick">
     <div class="absolute left-1/2" :style="{ ...around(), width: `${600 * scale}px` }">
       <DesignStage
         :shoe="catalog.shoe"
