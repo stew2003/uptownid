@@ -32,9 +32,10 @@ useSeoMeta({ ogTitle: 'UptownID Lab', ogImage })
 <template>
   <div>
     <!-- landing: click anywhere to drop into the lab -->
-    <section class="flex min-h-dvh items-center bg-canvas md:bg-white">
+    <!-- #f7f7f7 matches the video's own background so it blends into the page -->
+    <section class="flex min-h-dvh items-center bg-[#f7f7f7]">
       <div class="mx-auto mt-[60px] w-full max-w-[1185px] cursor-pointer md:px-3" @click="toLab">
-        <div class="relative mb-5 bg-canvas pb-5 md:shadow-[0_2px_4px_-1px_rgba(0,0,0,.2),0_4px_5px_0_rgba(0,0,0,.14),0_1px_10px_0_rgba(0,0,0,.12)]">
+        <div class="relative mb-5">
           <img :src="`${base}uptownsig.png`" alt="UptownID" class="absolute top-0 left-1/2 z-10 w-[10%] -translate-x-1/2">
           <video
             :src="`${base}uptownlanding.mp4`"
@@ -42,7 +43,7 @@ useSeoMeta({ ogTitle: 'UptownID Lab', ogImage })
             loop
             muted
             playsinline
-            class="block h-full w-full"
+            class="block h-full w-full [clip-path:inset(2px_2px_2px_0)]"
             aria-label="A custom Air Force 1 being designed"
           />
         </div>
