@@ -9,7 +9,6 @@ const { data: first } = await useFetch('/api/gallery', { default: () => ({ entri
 const entries = ref<GalleryEntry[]>([...first.value.entries])
 const cursor = ref(first.value.nextCursor)
 const loading = ref(false)
-const open = ref<GalleryEntry | null>(null)
 
 async function loadMore() {
   if (!cursor.value || loading.value) return
@@ -23,51 +22,51 @@ async function loadMore() {
   }
 }
 
-const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+// Infinite scroll, like the original: load the next page when the bottom comes into view
+const end = useTemplateRef<HTMLElement>('end')
+let observer: IntersectionObserver | undefined
+onMounted(() => {
+  observer = new IntersectionObserver(([e]) => { if (e?.isIntersecting) loadMore() }, { rootMargin: '400px' })
+  if (end.value) observer.observe(end.value)
+})
+onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h1 class="text-4xl">Gallery</h1>
-        <p class="mt-1 text-muted">Designs from the community.</p>
-      </div>
-      <NuxtLink to="/design" class="btn-primary">Make your own</NuxtLink>
-    </div>
-
-    <p v-if="!entries.length" class="card p-10 text-center text-muted">
-      Nothing here yet. <NuxtLink to="/design" class="underline">Be the first.</NuxtLink>
+  <div class="mx-auto w-[95%]">
+    <p v-if="!entries.length" class="py-16 text-center font-display text-2xl text-soft">
+      nothing here yet. <NuxtLink to="/" class="underline hover:text-body">be the first.</NuxtLink>
     </p>
-
-    <ul v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <li v-for="e in entries" :key="e.id">
-        <button type="button" class="card group block w-full overflow-hidden text-left" @click="open = e">
-          <img
-            :src="asset(e.imagePath)"
-            :alt="e.designName ?? 'A custom design'"
-            loading="lazy"
-            class="aspect-[8/5] w-full bg-canvas object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-          >
-          <div class="border-t border-line px-4 py-3">
-            <p class="truncate font-medium">{{ e.designName || 'Untitled' }}</p>
-            <p class="truncate text-xs text-muted">
-              by {{ e.creatorName || 'Anonymous' }} · {{ dateFormat.format(new Date(e.createdAt)) }}
-            </p>
+    <ul class="flex flex-wrap">
+      <li v-for="e in entries" :key="e.id" class="tile w-1/2 sm:w-1/3">
+        <div class="relative shadow-[0_2px_1px_-1px_rgba(0,0,0,.2),0_1px_1px_0_rgba(0,0,0,.14),0_1px_3px_0_rgba(0,0,0,.12)]">
+          <img :src="asset(e.imagePath)" :alt="e.designName ?? 'A custom design'" loading="lazy" class="block aspect-[8/5] w-full bg-canvas object-cover">
+          <div class="tags">
+            <span v-if="e.designName">"{{ e.designName }}"</span><br>
+            <span>By {{ e.creatorName || 'Anonymous' }}</span>
           </div>
-        </button>
+        </div>
       </li>
     </ul>
-
-    <div v-if="cursor" class="mt-8 text-center">
-      <button type="button" class="btn-ghost" :disabled="loading" @click="loadMore">{{ loading ? 'Loading…' : 'Load more' }}</button>
-    </div>
-
-    <AppDialog :open="!!open" :title="open?.designName || 'Untitled'" wide @update:open="(v) => !v && (open = null)">
-      <template v-if="open">
-        <img :src="asset(open.imagePath)" :alt="open.designName ?? 'A custom design'" class="w-full rounded-xl bg-canvas">
-        <p class="mt-3 text-sm text-muted">by {{ open.creatorName || 'Anonymous' }}</p>
-      </template>
-    </AppDialog>
+    <div ref="end" class="h-px" />
   </div>
 </template>
+
+<style scoped>
+.tile { padding: 0 1px 2px; }
+.tags {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0 0 7px 10px;
+  font-size: 2.5vw;
+  line-height: 1.3;
+  color: var(--color-soft);
+}
+@media (min-width: 600px) { .tags { font-size: 2vw; } }
+@media (min-width: 800px) { .tags { font-size: 1.5vw; } }
+@media (min-width: 1200px) {
+  .tags { font-size: 1vw; }
+  .tile { padding: 0 2px 4px; }
+}
+</style>

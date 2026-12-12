@@ -1,6 +1,5 @@
 import type { Option, Ring, ShoeCatalog, Variant } from '~~/shared/types'
 import { defaultSelection, designLayers, encodeDesign } from '~~/shared/design'
-import { quoteDesign } from '~~/shared/pricing'
 
 /**
  * Editor state for one shoe: which material each part uses, which part is being
@@ -79,16 +78,7 @@ export function useDesigner(catalog: Ref<ShoeCatalog>, initialVariantIds: number
     selection.value = next
   }
 
-  /** Apply one material to every part that comes in it. */
-  function chooseEverywhere(optionId: number) {
-    const next = new Map(selection.value)
-    for (const v of catalog.value.variants) if (v.optionId === optionId) next.set(v.partId, v.id)
-    selection.value = next
-  }
 
-  function selectRing(ringId: number) {
-    activeRingId.value = ringId
-  }
 
   function cycleRing(step: 1 | -1) {
     const groups = ringsForActivePart.value
@@ -97,15 +87,6 @@ export function useDesigner(catalog: Ref<ShoeCatalog>, initialVariantIds: number
     activeRingId.value = groups[(i + step + groups.length) % groups.length]!.ring.id
   }
 
-  const price = computed(() => {
-    const ringPrice = new Map(catalog.value.rings.map((r) => [r.id, r.price]))
-    const ringPriceByOption = new Map(catalog.value.options.map((o) => [o.id, ringPrice.get(o.ringId) ?? 0]))
-    const defaults = new Set(catalog.value.parts.map((p) => p.defaultVariantId).filter((id): id is number => id != null))
-    return quoteDesign(catalog.value.shoe.basePrice, chosen.value, defaults, ringPriceByOption, {
-      localPickup: true,
-      supplyingShoes: false
-    }).subtotal
-  })
 
   const isDefault = computed(() => {
     const defaults = defaultSelection(catalog.value)
@@ -117,7 +98,6 @@ export function useDesigner(catalog: Ref<ShoeCatalog>, initialVariantIds: number
     chosen,
     layers,
     encoded,
-    price,
     isDefault,
     activePart,
     activePartId,
@@ -128,8 +108,6 @@ export function useDesigner(catalog: Ref<ShoeCatalog>, initialVariantIds: number
     ringById,
     selectPart,
     choose,
-    chooseEverywhere,
-    selectRing,
     cycleRing,
     load,
     reset: () => load([])

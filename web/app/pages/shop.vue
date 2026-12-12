@@ -9,29 +9,50 @@ const { data: items } = await useFetch<ShopItem[]>('/api/shop', { default: () =>
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-    <h1 class="text-4xl">Shop</h1>
-    <p class="mt-1 mb-8 text-muted">Ready-made designs from our artists.</p>
-
-    <p v-if="!items.length" class="card p-10 text-center text-muted">
-      The shop is empty right now, but you can <NuxtLink to="/design" class="underline">design your own</NuxtLink>.
+  <div class="mx-auto w-[95%]">
+    <p v-if="!items.length" class="py-16 text-center font-display text-2xl text-soft">
+      the shop is empty right now. <NuxtLink to="/" class="underline hover:text-body">design your own.</NuxtLink>
     </p>
-
-    <ul v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <li v-for="item in items" :key="item.id">
-        <NuxtLink :to="{ path: '/summary', query: { item: item.id } }" class="card group block overflow-hidden">
-          <img
-            :src="asset(item.imagePath)"
-            :alt="item.name"
-            loading="lazy"
-            class="aspect-square w-full bg-canvas object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-          >
-          <div class="flex items-baseline justify-between gap-3 border-t border-line px-4 py-3">
-            <span class="truncate font-medium">{{ item.name }}</span>
-            <span class="font-display text-lg">{{ formatPrice(item.price) }}</span>
+    <ul class="flex flex-wrap">
+      <li v-for="item in items" :key="item.id" class="tile w-1/2 sm:w-1/3">
+        <NuxtLink :to="{ path: '/cart', query: { item: item.id } }" class="relative block shadow-[0_2px_1px_-1px_rgba(0,0,0,.2),0_1px_1px_0_rgba(0,0,0,.14),0_1px_3px_0_rgba(0,0,0,.12)]">
+          <img :src="asset(item.imagePath)" :alt="item.name" loading="lazy" class="block aspect-square w-full bg-canvas object-cover">
+          <div class="tags">
+            <span>"{{ item.name }}"</span><br>
+            <span>{{ formatPrice(item.price) }}</span>
           </div>
+          <div class="purchase">purchase</div>
         </NuxtLink>
       </li>
     </ul>
   </div>
 </template>
+
+<style scoped>
+.tile { padding: 0 1px 2px; }
+.tags {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0 0 7px 10px;
+  font-size: 2.5vw;
+  line-height: 1.3;
+  color: var(--color-soft);
+}
+.purchase {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: 0 10px 7px 0;
+  padding: 0 8px 2px;
+  font-size: 2vw;
+  background-color: var(--color-go);
+  color: white;
+}
+@media (min-width: 600px) { .tags { font-size: 2vw; } }
+@media (min-width: 800px) { .tags, .purchase { font-size: 1.5vw; } }
+@media (min-width: 1200px) {
+  .tags { font-size: 1vw; }
+  .tile { padding: 0 2px 4px; }
+}
+</style>

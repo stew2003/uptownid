@@ -17,11 +17,18 @@
   --color-magenta: #ff0099;
   --color-yellow: #fff200;
   --color-accent: #ff0099;
+
+  /* the original site's palette */
+  --color-wall: #dadada;
+  --color-soft: #cac6c7;
+  --color-body: #4b4848;
+  --color-answer: #9a9697;
+  --color-go: #70dc4f;
 }
 
 @layer base {
   html {
-    @apply bg-canvas text-ink antialiased;
+    @apply bg-white text-ink antialiased;
   }
   h1,
   h2,

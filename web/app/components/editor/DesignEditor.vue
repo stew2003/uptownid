@@ -1,18 +1,54 @@
 <script setup lang="ts">
 import type { ShoeCatalog } from '~~/shared/types'
 import { decodeDesign } from '~~/shared/design'
-import { formatPrice } from '~~/shared/pricing'
 
+/**
+ * The lab, laid out like the original: everything is positioned around the shoe's
+ * centre and sized from one `scale`, so the whole composition shrinks to fit the window.
+ * Click a part to bring up its materials in a ring; the chevrons switch rings.
+ */
 const props = defineProps<{ catalog: ShoeCatalog }>()
 
 const route = useRoute()
 const router = useRouter()
-const toast = useToast()
 
 const catalog = toRef(props, 'catalog')
 const d = useDesigner(catalog, decodeDesign(route.query.d))
 
-// Keep the design in the URL so it can be shared or bookmarked
+// --- sizing: the original's formula, designed around an 800 x 1000 window
+const scale = ref(3 / 4)
+const top = ref(50)
+function fit() {
+  const w = window.innerWidth
+  const h = window.innerHeight
+  if (w >= 800 && h >= 1000) {
+    scale.value = 3 / 4
+    top.value = 50
+    return
+  }
+  scale.value = Math.min((3 / 4) * (w / 800), (3 / 4) * (h / 1000))
+  top.value = Math.max(50 + (800 - w) / 150, 50 + (1000 - h) / 50)
+}
+onMounted(() => {
+  fit()
+  window.addEventListener('resize', fit)
+})
+onBeforeUnmount(() => window.removeEventListener('resize', fit))
+
+/** Centre something on the shoe, then shift it by (dx, dy) scaled pixels. */
+const around = (dx = 0, dy = 0) => ({
+  top: `${top.value}%`,
+  transform: `translate(-50%, -50%) translate(${dx * scale.value}px, ${dy * scale.value}px)`
+})
+
+// The ring and the buttons appear once a part has been clicked
+const started = ref(false)
+function selectPart(partId: number) {
+  d.selectPart(partId)
+  started.value = true
+}
+
+// --- keep the design in the URL so it can be shared or bookmarked
 let urlTimer: ReturnType<typeof setTimeout> | undefined
 watch(d.encoded, (encoded) => {
   clearTimeout(urlTimer)
@@ -23,25 +59,8 @@ watch(d.encoded, (encoded) => {
 })
 onBeforeUnmount(() => clearTimeout(urlTimer))
 
-const saveOpen = ref(false)
-const variantIds = computed(() => d.chosen.value.map((v) => v.id))
-
-async function share() {
-  const url = window.location.href
-  try {
-    if (navigator.share) await navigator.share({ title: 'My UptownID design', url })
-    else {
-      await navigator.clipboard.writeText(url)
-      toast.show('Link copied', 'success')
-    }
-  } catch {
-    // share sheet dismissed
-  }
-}
-
 function onKey(e: KeyboardEvent) {
   if (e.target instanceof HTMLElement && e.target.closest('input, textarea, dialog')) return
-  if (e.key === 'Escape') d.selectPart(null)
   if (d.activePart.value && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
     e.preventDefault()
     d.cycleRing(e.key === 'ArrowUp' ? -1 : 1)
@@ -49,113 +68,98 @@ function onKey(e: KeyboardEvent) {
 }
 onMounted(() => window.addEventListener('keydown', onKey))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+
+// --- checkout: painted rubber soles wear off, so double-check first (as the original did)
+const soleWarning = ref(false)
+const cartLink = computed(() => ({ path: '/cart', query: { shoe: catalog.value.shoe.id, d: d.encoded.value } }))
+function checkout() {
+  const sole = catalog.value.parts.find((p) => p.svgId === 'sole')
+  if (sole && d.selection.value.get(sole.id) !== sole.defaultVariantId) soleWarning.value = true
+  else navigateTo(cartLink.value)
+}
+
+const saveOpen = ref(false)
+const variantIds = computed(() => d.chosen.value.map((v) => v.id))
 </script>
 
 <template>
-  <div class="mx-auto max-w-5xl">
-    <!-- Stage: the shoe, with material icons around it on wide screens -->
-    <div class="relative mx-auto md:aspect-[5/4] md:max-w-[min(100%,calc((100dvh-10rem)*1.25))]">
-      <div class="md:absolute md:top-1/2 md:left-1/2 md:w-[72%] md:-translate-x-1/2 md:-translate-y-1/2">
-        <DesignStage
-          :shoe="catalog.shoe"
-          :parts="catalog.parts"
-          :layers="d.layers.value"
-          :active-part-id="d.activePartId.value"
-          interactive
-          @select="d.selectPart"
-        />
-      </div>
-
-      <div class="hidden md:block">
-        <OptionPicker
-          v-if="d.activeRing.value"
-          layout="ring"
-          :rings="d.ringsForActivePart.value"
-          :active-ring="d.activeRing.value"
-          :active-option-id="d.activeOptionId.value"
-          @choose="d.choose"
-        />
-        <!-- ring switcher + part name, centered under the shoe -->
-        <div class="absolute inset-x-0 bottom-[14%] flex flex-col items-center gap-1 text-center">
-          <template v-if="d.activePart.value">
-            <p class="text-xs font-semibold tracking-widest text-muted uppercase">{{ d.activePart.value.name }}</p>
-            <div v-if="d.activeRing.value" class="flex items-center gap-2">
-              <button
-                v-if="d.ringsForActivePart.value.length > 1"
-                type="button"
-                class="rounded-full p-1 hover:bg-white"
-                aria-label="Previous material group"
-                @click="d.cycleRing(-1)"
-              >
-                <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6" /></svg>
-              </button>
-              <span class="font-display text-2xl">
-                {{ d.activeRing.value.ring.name }}
-                <span v-if="d.activeRing.value.ring.price" class="text-base text-muted">+{{ formatPrice(d.activeRing.value.ring.price) }}</span>
-              </span>
-              <button
-                v-if="d.ringsForActivePart.value.length > 1"
-                type="button"
-                class="rounded-full p-1 hover:bg-white"
-                aria-label="Next material group"
-                @click="d.cycleRing(1)"
-              >
-                <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6" /></svg>
-              </button>
-            </div>
-          </template>
-          <p v-else class="text-sm text-muted">Click any part of the shoe to customize it</p>
-        </div>
-      </div>
+  <div class="absolute inset-0 overflow-hidden">
+    <div class="absolute left-1/2" :style="{ ...around(), width: `${600 * scale}px` }">
+      <DesignStage
+        :shoe="catalog.shoe"
+        :parts="catalog.parts"
+        :layers="d.layers.value"
+        :active-part-id="d.activePartId.value"
+        interactive
+        @select="selectPart"
+      />
     </div>
 
-    <!-- Mobile controls -->
-    <div class="mt-4 md:hidden">
-      <p v-if="!d.activePart.value" class="text-center text-sm text-muted">Tap any part of the shoe to customize it</p>
-      <template v-else>
-        <p class="mb-2 text-xs font-semibold tracking-widest text-muted uppercase">{{ d.activePart.value.name }}</p>
-        <OptionPicker
-          layout="strip"
-          :rings="d.ringsForActivePart.value"
-          :active-ring="d.activeRing.value"
-          :active-option-id="d.activeOptionId.value"
-          @choose="d.choose"
-          @ring="d.selectRing"
-        />
+    <template v-if="started && d.activeRing.value">
+      <!-- ring switcher: up on the left, down on the right -->
+      <template v-if="d.ringsForActivePart.value.length > 1">
+        <button
+          type="button"
+          class="absolute left-1/2 text-black/55 hover:text-black/80"
+          :style="around(-470)"
+          aria-label="Previous materials"
+          @click="d.cycleRing(-1)"
+        >
+          <svg viewBox="0 0 24 24" :style="{ width: `${80 * scale}px` }" fill="currentColor"><path d="M7.41 18.41 6 17l6-6 6 6-1.41 1.41L12 14.83l-4.59 3.58m0-6L6 11l6-6 6 6-1.41 1.41L12 8.83l-4.59 3.58Z" /></svg>
+        </button>
+        <button
+          type="button"
+          class="absolute left-1/2 text-black/55 hover:text-black/80"
+          :style="around(470)"
+          aria-label="Next materials"
+          @click="d.cycleRing(1)"
+        >
+          <svg viewBox="0 0 24 24" :style="{ width: `${80 * scale}px` }" fill="currentColor"><path d="M16.59 5.59 18 7l-6 6-6-6 1.41-1.41L12 10.17l4.59-4.58m0 6L18 13l-6 6-6-6 1.41-1.41L12 16.17l4.59-4.58Z" /></svg>
+        </button>
       </template>
-    </div>
 
-    <!-- Part chips: an accessible alternative to clicking the shoe, and easier for tiny parts -->
-    <div class="mt-6 flex flex-wrap justify-center gap-1.5">
+      <OptionRing
+        :key="d.activeRing.value.ring.id"
+        :options="d.activeRing.value.options"
+        :active-option-id="d.activeOptionId.value"
+        :scale="scale"
+        :top="top"
+        class="text-body"
+        @choose="d.choose"
+      />
+
       <button
-        v-for="part in catalog.parts"
-        :key="part.id"
         type="button"
-        class="rounded-full border px-3 py-1 text-xs font-medium transition-colors"
-        :class="part.id === d.activePartId.value ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-ink'"
-        :aria-pressed="part.id === d.activePartId.value"
-        @click="d.selectPart(part.id === d.activePartId.value ? null : part.id)"
+        class="absolute left-1/2 flex items-center font-display whitespace-nowrap text-soft transition-colors hover:text-go"
+        :style="around(0, 470)"
+        @click="checkout"
       >
-        {{ part.name }}
+        <span :style="{ fontSize: `${60 * scale}px` }">$</span>
+        <span class="ml-[3px]" :style="{ fontSize: `${50 * scale}px` }">checkout</span>
       </button>
-    </div>
 
-    <!-- Actions -->
-    <div class="card mt-6 flex flex-col items-center gap-4 p-4 sm:flex-row">
-      <div class="text-center sm:text-left">
-        <p class="text-xs font-semibold tracking-widest text-muted uppercase">{{ catalog.shoe.name }}</p>
-        <p class="font-display text-3xl">{{ formatPrice(d.price.value) }}</p>
+      <button
+        type="button"
+        class="absolute left-1/2 flex items-center font-display whitespace-nowrap text-soft transition-colors hover:text-cyan"
+        :style="around(0, 530)"
+        @click="saveOpen = true"
+      >
+        <svg viewBox="0 0 24 24" class="mt-[5px] mr-0.5" :style="{ width: `${50 * scale}px` }" fill="currentColor" aria-hidden="true">
+          <path d="M5 20h14v-2H5v2Zm7-3 6-6-1.41-1.41L13 13.17V3h-2v10.17L7.41 9.59 6 11l6 6Z" />
+        </svg>
+        <span :style="{ fontSize: `${50 * scale}px` }">save design</span>
+      </button>
+    </template>
+
+    <AppDialog v-model:open="soleWarning" title="Are you sure you want to checkout?">
+      <p class="border-y border-line py-5 text-sm text-answer">
+        Rubber soles are the only part of the shoe we do not recommend painting. The finish will come off with repeated wear.
+      </p>
+      <div class="mt-3 flex justify-between text-sm font-semibold tracking-wider uppercase">
+        <button type="button" class="px-3 py-2 uppercase text-red-600 hover:bg-red-50" @click="soleWarning = false">No</button>
+        <NuxtLink :to="cartLink" class="px-3 py-2 uppercase text-green-600 hover:bg-green-50">Yes</NuxtLink>
       </div>
-      <div class="flex flex-wrap justify-center gap-2 sm:ml-auto">
-        <button v-if="!d.isDefault.value" type="button" class="btn-ghost" @click="d.reset()">Reset</button>
-        <button type="button" class="btn-ghost" @click="share">Share</button>
-        <a :href="designImageUrl(catalog.shoe.id, d.encoded.value, true)" class="btn-ghost" download>Download</a>
-        <button type="button" class="btn-ghost" @click="saveOpen = true">Save to gallery</button>
-        <NuxtLink :to="{ path: '/summary', query: { shoe: catalog.shoe.id, d: d.encoded.value } }" class="btn-primary">
-          Order summary
-        </NuxtLink>
-      </div>
-    </div>
+    </AppDialog>
 
     <SaveDesignDialog
       v-model:open="saveOpen"

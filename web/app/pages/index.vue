@@ -1,69 +1,63 @@
 <script setup lang="ts">
-useHead({ title: 'Design your own AF1s' })
+definePageMeta({ layout: 'home' })
+useHead({ title: 'Lab' })
 
+const route = useRoute()
 const base = useRuntimeConfig().app.baseURL
-const asset = useAssetUrl()
-
-// a few recent designs as social proof
-const { data: recent } = await useFetch('/api/gallery', { query: { limit: 4 }, default: () => ({ entries: [], nextCursor: null }) })
 
 const features = [
-  { title: 'Easy interface', body: 'Click a part, pick a material. That’s it.' },
-  { title: 'Endless combinations', body: 'Mix solids, exotics and designer prints on every panel.' },
-  { title: 'Share anything', body: 'Every design gets its own link, image and spot in the gallery.' }
+  { icon: 'cursors.png', title: 'Easy Interface' },
+  { icon: 'options.png', title: 'Adjustable Options' },
+  { icon: 'infinite.png', title: 'Unlimited Possibility' },
+  { icon: 'phone-icon.png', title: 'Smartphone Integration' }
 ]
+
+function toLab() {
+  document.getElementById('lab')?.scrollIntoView({ behavior: 'smooth' })
+}
+// Shared design links land straight in the lab
+onMounted(() => {
+  if (route.hash === '#lab' || route.query.d) document.getElementById('lab')?.scrollIntoView()
+})
+
+// A shared link shows its design as the preview image
+const origin = useRuntimeConfig().public.siteUrl || useRequestURL().origin
+const ogImage = computed(() =>
+  route.query.shoe && route.query.d ? origin + designImageUrl(Number(route.query.shoe), String(route.query.d)) : undefined
+)
+useSeoMeta({ ogTitle: 'UptownID Lab', ogImage })
 </script>
 
 <template>
   <div>
-    <section class="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-16 sm:px-6 md:grid-cols-[1.1fr_1fr] md:pt-16">
-      <div>
-        <div class="mb-6 flex gap-2" aria-hidden="true">
-          <span class="size-4 rounded-full bg-cyan" />
-          <span class="size-4 rounded-full bg-magenta" />
-          <span class="size-4 rounded-full bg-yellow" />
+    <!-- landing: click anywhere to drop into the lab -->
+    <section class="flex min-h-dvh items-center bg-canvas md:bg-white">
+      <div class="mx-auto mt-[60px] w-full max-w-[1185px] cursor-pointer md:px-3" @click="toLab">
+        <div class="relative mb-5 bg-canvas pb-5 md:shadow-[0_2px_4px_-1px_rgba(0,0,0,.2),0_4px_5px_0_rgba(0,0,0,.14),0_1px_10px_0_rgba(0,0,0,.12)]">
+          <img :src="`${base}uptownsig.png`" alt="UptownID" class="absolute top-0 left-1/2 z-10 w-[10%] -translate-x-1/2">
+          <video
+            :src="`${base}uptownlanding.mp4`"
+            autoplay
+            loop
+            muted
+            playsinline
+            class="block h-full w-full"
+            aria-label="A custom Air Force 1 being designed"
+          />
         </div>
-        <h1 class="text-5xl leading-[0.95] sm:text-7xl">Talk with<br>your feet.</h1>
-        <p class="mt-5 max-w-md text-lg text-muted">
-          Design a one-of-one pair of Air Force 1s, panel by panel, in solids, exotics and designer prints.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <NuxtLink to="/design" class="btn-primary px-7 py-3 text-base">Start designing</NuxtLink>
-          <NuxtLink to="/gallery" class="btn-ghost px-7 py-3 text-base">Browse the gallery</NuxtLink>
-        </div>
+        <ul class="mb-[60px] hidden grid-cols-2 gap-6 md:grid lg:grid-cols-4">
+          <li
+            v-for="f in features"
+            :key="f.title"
+            class="rounded bg-white pt-3 pb-4 text-center shadow-[0_2px_4px_-1px_rgba(0,0,0,.2),0_4px_5px_0_rgba(0,0,0,.14),0_1px_10px_0_rgba(0,0,0,.12)]"
+          >
+            <img :src="`${base}${f.icon}`" alt="" class="mx-auto h-20 object-contain">
+            <p class="text-sm font-bold sm:text-base">{{ f.title }}</p>
+          </li>
+        </ul>
       </div>
-      <NuxtLink to="/design" class="block overflow-hidden rounded-3xl bg-white shadow-xl shadow-black/5">
-        <video
-          :src="`${base}uptownlanding.mp4`"
-          autoplay
-          loop
-          muted
-          playsinline
-          class="h-auto w-full"
-          aria-label="A custom Air Force 1 being designed"
-        />
-      </NuxtLink>
     </section>
 
-    <section class="border-y border-line/70 bg-white">
-      <ul class="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:grid-cols-3 sm:px-6">
-        <li v-for="f in features" :key="f.title">
-          <h2 class="text-xl">{{ f.title }}</h2>
-          <p class="mt-1 text-sm text-muted">{{ f.body }}</p>
-        </li>
-      </ul>
-    </section>
-
-    <section v-if="recent.entries.length" class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-      <div class="mb-6 flex items-baseline justify-between">
-        <h2 class="text-3xl">Fresh from the gallery</h2>
-        <NuxtLink to="/gallery" class="text-sm font-medium text-muted hover:text-ink">See all →</NuxtLink>
-      </div>
-      <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
-        <NuxtLink v-for="e in recent.entries" :key="e.id" to="/gallery" class="card overflow-hidden">
-          <img :src="asset(e.imagePath)" :alt="e.designName ?? 'A custom design'" class="aspect-[8/5] w-full object-cover" loading="lazy">
-        </NuxtLink>
-      </div>
-    </section>
+    <LabSection />
   </div>
 </template>

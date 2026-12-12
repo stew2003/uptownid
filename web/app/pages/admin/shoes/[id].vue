@@ -73,7 +73,7 @@ async function uploadPreview(e: Event) {
         :class="catalog.shoe.published ? 'bg-emerald-100 text-emerald-800' : 'bg-white text-muted'"
       >{{ catalog.shoe.published ? 'Published' : 'Draft' }}</span>
       <div class="ml-auto flex gap-2">
-        <NuxtLink v-if="catalog.shoe.published" :to="{ path: '/design', query: { shoe: id } }" target="_blank" class="btn-ghost">Open designer</NuxtLink>
+        <NuxtLink v-if="catalog.shoe.published" :to="{ path: '/', query: { shoe: id }, hash: '#lab' }" target="_blank" class="btn-ghost">Open designer</NuxtLink>
         <button v-if="catalog.shoe.published" type="button" class="btn-ghost" @click="setPublished(false)">Unpublish</button>
         <button v-else type="button" class="btn-primary" :disabled="catalog.problems.length > 0" @click="setPublished(true)">Publish</button>
       </div>

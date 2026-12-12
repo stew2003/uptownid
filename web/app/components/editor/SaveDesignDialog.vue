@@ -1,23 +1,27 @@
 <script setup lang="ts">
+/** Adds the design to the gallery, then downloads a high-res image of it. */
 const open = defineModel<boolean>('open', { required: true })
 const props = defineProps<{ shoeId: number, variantIds: number[], encoded: string }>()
 
 const toast = useToast()
-const asset = useAssetUrl()
 const form = reactive({ designName: '', creatorName: '', creatorEmail: '' })
 const saving = ref(false)
-const saved = ref<{ imagePath: string } | null>(null)
-
-watch(open, (value) => { if (value) saved.value = null })
 
 async function save() {
   saving.value = true
   try {
-    saved.value = await $fetch('/api/gallery', {
+    await $fetch('/api/gallery', {
       method: 'POST',
       body: { shoeId: props.shoeId, variantIds: props.variantIds, ...form }
     })
+    const link = document.createElement('a')
+    link.href = designImageUrl(props.shoeId, props.encoded, true)
+    link.download = 'UptownIDLab.png'
+    link.click()
+
+    open.value = false
     form.designName = ''
+    toast.show('Design Saved', 'success')
   } catch (err) {
     toast.error(err, 'Could not save your design')
   } finally {
@@ -27,32 +31,28 @@ async function save() {
 </script>
 
 <template>
-  <AppDialog v-model:open="open" :title="saved ? 'Saved to the gallery' : 'Save to the gallery'">
-    <div v-if="saved" class="space-y-4">
-      <img :src="asset(saved.imagePath)" alt="Your design" class="w-full rounded-xl bg-canvas">
-      <div class="flex flex-wrap gap-2">
-        <a :href="designImageUrl(shoeId, encoded, true)" class="btn-primary" download>Download image</a>
-        <NuxtLink to="/gallery" class="btn-ghost" @click="open = false">See the gallery</NuxtLink>
-      </div>
-    </div>
-
-    <form v-else class="space-y-4" @submit.prevent="save">
-      <div>
-        <label class="label" for="design-name">Design name</label>
-        <input id="design-name" v-model="form.designName" class="field" maxlength="50" placeholder="Untitled">
-      </div>
-      <div>
-        <label class="label" for="creator-name">Your name</label>
-        <input id="creator-name" v-model="form.creatorName" class="field" maxlength="100" placeholder="Anonymous" autocomplete="name">
-      </div>
-      <div>
-        <label class="label" for="creator-email">Email <span class="normal-case">(optional)</span></label>
-        <input id="creator-email" v-model="form.creatorEmail" type="email" class="field" maxlength="200" autocomplete="email">
-        <p class="mt-1 text-xs text-muted">Never shown publicly or shared. Only used if we need to credit you.</p>
-      </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button type="button" class="btn-ghost" @click="open = false">Cancel</button>
-        <button type="submit" class="btn-primary" :disabled="saving">{{ saving ? 'Saving…' : 'Save design' }}</button>
+  <AppDialog v-model:open="open" title="Save Design" wide>
+    <p class="-mt-2 mb-4 text-sm text-answer">
+      Download a high resolution image of your design and add it to the official UptownID gallery.
+    </p>
+    <form class="space-y-5" @submit.prevent="save">
+      <label class="block">
+        <span class="mb-1 block text-sm text-answer">Design Name (optional)</span>
+        <input v-model="form.designName" class="field" maxlength="50">
+      </label>
+      <label class="block">
+        <span class="mb-1 block text-sm text-answer">Your Name (optional)</span>
+        <input v-model="form.creatorName" class="field" maxlength="100" autocomplete="name">
+      </label>
+      <label class="block">
+        <span class="mb-1 block text-sm text-answer">Your Email (optional, never shown)</span>
+        <input v-model="form.creatorEmail" type="email" class="field" maxlength="200" autocomplete="email">
+      </label>
+      <div class="flex justify-between border-t border-line pt-4 text-sm font-semibold tracking-wider uppercase">
+        <button type="button" class="px-3 py-2 uppercase text-red-600 hover:bg-red-50" @click="open = false">Close</button>
+        <button type="submit" class="px-3 py-2 uppercase text-green-600 hover:bg-green-50 disabled:opacity-50" :disabled="saving">
+          {{ saving ? 'Saving…' : 'Save' }}
+        </button>
       </div>
     </form>
   </AppDialog>

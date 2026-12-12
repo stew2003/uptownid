@@ -15,7 +15,7 @@ onMounted(() => { if (open.value) el.value?.showModal() })
 <template>
   <dialog
     ref="el"
-    class="m-auto w-[calc(100%-2rem)] rounded-2xl bg-white p-0 text-ink shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-sm"
+    class="m-auto w-[calc(100%-2rem)] rounded-2xl bg-white p-0 text-ink shadow-2xl backdrop:bg-black/45"
     :class="wide ? 'max-w-4xl' : 'max-w-md'"
     @close="open = false"
     @click.self="open = false"

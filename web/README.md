@@ -48,7 +48,7 @@ exists in development.
 
 ```text
 app/                 Vue pages, components and composables
-  pages/design.vue     the designer
+  pages/index.vue      landing page and the lab (designer)
   pages/admin/         catalog management
 shared/              Code used by both browser and server
   pricing.ts           the price rules
@@ -71,7 +71,7 @@ The browser and the server renderer stack the layers the same way, using
 `designLayers()` in `shared/design.ts`.
 
 **Design links** list the chosen variant ids in base 36, for example
-`/design?shoe=4&d=1z.2a.3b`.
+`/?shoe=4&d=1z.2a.3b#lab` (old `/design` links redirect there).
 
 **Pricing** is the shoe's base price, plus each chosen image's own price, plus
 each material group's ("ring's") upcharge, charged once per distinct material
