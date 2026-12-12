@@ -26,6 +26,7 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "ag-psd": "^34.2.6",
     "drizzle-kit": "^0.31.11",
     "svg-path-bbox": "^2.1.0",
     "tailwindcss": "^4.3.5",
