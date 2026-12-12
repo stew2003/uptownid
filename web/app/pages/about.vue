@@ -22,19 +22,23 @@ const sections = [
 </script>
 
 <template>
-  <div class="pt-3">
-    <section v-for="s in sections" :key="s.question">
-      <h2 class="question pt-7 text-center font-bold text-soft">{{ s.question }}</h2>
-      <p class="answer mx-auto w-5/6 pt-6 pb-10 text-center text-answer md:w-2/3">{{ s.answer }}</p>
-      <img :src="`${base}${s.image}`" alt="" loading="lazy" class="block w-full">
+  <div class="mx-auto max-w-5xl px-4 pt-6 pb-12 sm:px-6">
+    <section
+      v-for="(s, i) in sections"
+      :key="s.question"
+      class="mb-16 grid items-center gap-8 md:grid-cols-2"
+    >
+      <img
+        :src="`${base}${s.image}`"
+        alt=""
+        loading="lazy"
+        class="aspect-[4/3] w-full rounded-3xl object-cover"
+        :class="i % 2 ? 'md:order-2' : ''"
+      >
+      <div>
+        <h2 class="mb-3 text-4xl text-body">{{ s.question }}</h2>
+        <p class="leading-relaxed text-answer">{{ s.answer }}</p>
+      </div>
     </section>
   </div>
 </template>
-
-<style scoped>
-.question { font-size: 30px; }
-.answer { font-family: Arial, Helvetica, sans-serif; font-size: 12px; }
-@media (min-width: 400px) { .question { font-size: 40px; } .answer { font-size: 16px; } }
-@media (min-width: 600px) { .question { font-size: 60px; } .answer { font-size: 18px; } }
-@media (min-width: 950px) { .question { font-size: 70px; } .answer { font-size: 20px; } }
-</style>

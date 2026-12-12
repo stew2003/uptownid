@@ -15,16 +15,17 @@ const features = [
 function toLab() {
   document.getElementById('lab')?.scrollIntoView({ behavior: 'smooth' })
 }
-// Shared design links land straight in the lab
+// A fresh visit to a shared design link opens on the lab (later navigations: see app/router.options.ts)
 onMounted(() => {
   if (route.hash === '#lab' || route.query.d) document.getElementById('lab')?.scrollIntoView()
 })
 
 // A shared link shows its design as the preview image
 const origin = useRuntimeConfig().public.siteUrl || useRequestURL().origin
-const ogImage = computed(() =>
-  route.query.shoe && route.query.d ? origin + designImageUrl(Number(route.query.shoe), String(route.query.d)) : undefined
-)
+// (built once here in setup: designImageUrl needs the Nuxt instance, which a lazy computed wouldn't have)
+const ogImage = route.query.shoe && route.query.d
+  ? origin + designImageUrl(Number(route.query.shoe), String(route.query.d))
+  : undefined
 useSeoMeta({ ogTitle: 'UptownID Lab', ogImage })
 </script>
 
