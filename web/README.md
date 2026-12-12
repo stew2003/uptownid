@@ -3,7 +3,7 @@
 A custom Air Force 1 designer: pick a material for each part of the shoe, share the
 design as a link, save it to a public gallery, or get a price. It started as a
 high-school project in 2019; this folder is a from-scratch rewrite of it. The
-original Nuxt 2 / Express / MySQL app is still in `../frontend` and `../backend`.
+original Nuxt 2 / Express / MySQL app is on the `master` branch.
 
 Orders are switched off. The summary page shows a price, but nothing is sold.
 
