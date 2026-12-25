@@ -27,7 +27,7 @@
     "dom-to-image": "^2.6.0",
     "file-saver": "^2.0.2",
     "nuxt-stripe-module": "^2.0.0",
-    "nuxt": "^2.13.3",
+    "nuxt": "^4.7.1",
     "svgson": "^4.1.0",
     "vue-draggable-resizable": "^2.1.0",
     "vuedraggable": "^2.23.2"
@@ -44,7 +44,7 @@
     "husky": "^2.6.0",
     "lint-staged": "^8.2.1",
     "prettier": "^1.16.4",
-    "stylelint": "^10.1.0",
+    "stylelint": "^18.3.0",
     "stylelint-config-standard": "^19.0.0"
   }
 }
